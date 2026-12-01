@@ -1,0 +1,9 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Badge.stories";
+import { ComponentContractView } from "../../stories/contracts/ComponentContractView";
+import { previews } from "../../stories/contracts/previews";
+import contract from "../../../context/contracts/badge/badge.contract.json";
+
+<Meta of={Stories} name="Component Contract" />
+
+<Unstyled><ComponentContractView contract={contract} sourcePath="context/contracts/badge/badge.contract.json" preview={previews.badge} /></Unstyled>

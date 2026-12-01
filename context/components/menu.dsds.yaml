@@ -1,0 +1,87 @@
+# Menu usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: menu
+name: Menu
+description: >-
+  A list of actions in a popover, opened from a button. It exists so secondary actions can be tucked away behind one button and still be fully keyboard accessible.
+metadata:
+  owner: Yo Design
+  tags: [action, overlay]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use for a list of actions opened from a button, such as Edit, Copy and Delete.
+      - level: must-not
+        statement: Use to choose a form value.
+        alternatives:
+          - to: select
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Open the Menu from a Button through MenuTrigger.
+        checkedBy: manual
+      - level: must
+        statement: IF the trigger is an iconOnly Button THEN give it an aria-label.
+        checkedBy: manual
+      - level: should
+        statement: Group related items with MenuSection and MenuSeparator.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: "Keyboard support stays as React Aria provides it: ↑ ↓ (Move), Enter / Space (Activate), Esc (Close), Type (Jump to item)."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+            note: WCAG 2.1.1 Keyboard
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: Use only the props and values in the contract menu.contract.json.
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Menu from src/components, never from src/components/Menu directly.
+        checkedBy: manual
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: entering, exiting"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: select
+refs:
+  - href: ../../src/components/Menu/Menu.tsx
+    rel: source
+    role: Menu source, built on react-aria-components/MenuTrigger + Menu
+  - href: ../../src/components/Menu/Menu.stories.tsx
+    rel: demo
+    role: Storybook stories (id overlays-menu)
+specs:
+  - href: ../contracts/menu/menu.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/menu/menu.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

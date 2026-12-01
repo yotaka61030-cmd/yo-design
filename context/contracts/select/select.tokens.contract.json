@@ -1,0 +1,830 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.select.tokens",
+  "component": "ds.select",
+  "name": "Select tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Select reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/TextField/TextField.css",
+        "src/components/Select/Select.css",
+        "src/components/Field/Field.css",
+        "src/components/Popover/Popover.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "control.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "input.background",
+      "type": "color",
+      "value": "{color.background.surface}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-background-surface"
+      },
+      "css": "--input-background",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/background",
+        "id": "VariableID:2:359"
+      },
+      "usedBy": [
+        ".yo-input-wrap { background }"
+      ]
+    },
+    {
+      "name": "input.border.default",
+      "type": "color",
+      "value": "{color.border.strong}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-strong"
+      },
+      "css": "--input-border-default",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/border/default",
+        "id": "VariableID:2:363"
+      },
+      "usedBy": [
+        ".yo-input-wrap { border }"
+      ]
+    },
+    {
+      "name": "input.border.error",
+      "type": "color",
+      "value": "{color.status.danger.border}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-danger-border"
+      },
+      "css": "--input-border-error",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/border/error",
+        "id": "VariableID:2:365"
+      },
+      "usedBy": [
+        ".yo-field[data-invalid] .yo-input-wrap { border-color }",
+        ".yo-field[data-invalid] .yo-input-wrap:has(.yo-input[data-focused]) { box-shadow }",
+        ".yo-select[data-invalid] .yo-select__trigger { border-color }"
+      ]
+    },
+    {
+      "name": "input.border.focus",
+      "type": "color",
+      "value": "{color.border.focus}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-focus"
+      },
+      "css": "--input-border-focus",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/border/focus",
+        "id": "VariableID:2:364"
+      },
+      "usedBy": [
+        ".yo-input-wrap:has(.yo-input[data-focused]) { border-color }",
+        ".yo-input-wrap:has(.yo-input[data-focused]) { box-shadow }",
+        ".yo-select__trigger[data-focus-visible], .yo-select[data-open] .yo-select__trigger { border-color }",
+        ".yo-select__trigger[data-focus-visible], .yo-select[data-open] .yo-select__trigger { box-shadow }"
+      ]
+    },
+    {
+      "name": "input.disabled.background",
+      "type": "color",
+      "value": "{color.action.disabled.background}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-disabled-background"
+      },
+      "css": "--input-disabled-background",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/disabled/background",
+        "id": "VariableID:2:366"
+      },
+      "usedBy": [
+        ".yo-field[data-disabled] .yo-input-wrap { background }"
+      ]
+    },
+    {
+      "name": "input.disabled.foreground",
+      "type": "color",
+      "value": "{color.action.disabled.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-disabled-foreground"
+      },
+      "css": "--input-disabled-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/disabled/foreground",
+        "id": "VariableID:2:367"
+      },
+      "usedBy": [
+        ".yo-field[data-disabled] .yo-input-wrap { color }",
+        ".yo-field[data-disabled] .yo-label { color }"
+      ]
+    },
+    {
+      "name": "input.foreground",
+      "type": "color",
+      "value": "{color.foreground.primary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-primary"
+      },
+      "css": "--input-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/foreground",
+        "id": "VariableID:2:360"
+      },
+      "usedBy": [
+        ".yo-input-wrap { color }"
+      ]
+    },
+    {
+      "name": "input.gap",
+      "type": "dimension",
+      "value": "{spacing.inline.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inline-default"
+      },
+      "css": "--input-gap",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/gap",
+        "id": "VariableID:2:371"
+      },
+      "usedBy": [
+        ".yo-field { gap }",
+        ".yo-input-wrap { gap }"
+      ]
+    },
+    {
+      "name": "input.icon-size",
+      "type": "dimension",
+      "value": "{icon.size.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--icon-size-default"
+      },
+      "css": "--input-icon-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/icon-size",
+        "id": "VariableID:2:384"
+      },
+      "usedBy": [
+        ".yo-select__chevron { --icon-size }"
+      ]
+    },
+    {
+      "name": "input.label",
+      "type": "color",
+      "value": "{color.foreground.secondary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-secondary"
+      },
+      "css": "--input-label",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label",
+        "id": "VariableID:2:362"
+      },
+      "usedBy": [
+        ".yo-label { color }"
+      ]
+    },
+    {
+      "name": "input.label.type.family",
+      "type": "fontFamily",
+      "value": "{type.label.default.family}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-family"
+      },
+      "css": "--input-label-type-family",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/family",
+        "id": "VariableID:2:378"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "input.label.type.letter-spacing",
+      "type": "letterSpacing",
+      "value": "{type.label.default.letter-spacing}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-letter-spacing"
+      },
+      "css": "--input-label-type-letter-spacing",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/letter-spacing",
+        "id": "VariableID:2:383"
+      },
+      "usedBy": [
+        ".yo-label { letter-spacing }"
+      ]
+    },
+    {
+      "name": "input.label.type.line-height",
+      "type": "lineHeight",
+      "value": "{type.label.default.line-height}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-line-height"
+      },
+      "css": "--input-label-type-line-height",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/line-height",
+        "id": "VariableID:2:380"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "input.label.type.size",
+      "type": "fontSize",
+      "value": "{type.label.default.size}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-size"
+      },
+      "css": "--input-label-type-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/size",
+        "id": "VariableID:2:379"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "input.label.type.weight",
+      "type": "fontWeight",
+      "value": "{type.label.default.weight}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-weight"
+      },
+      "css": "--input-label-type-weight",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/weight",
+        "id": "VariableID:2:381"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "input.padding-x",
+      "type": "dimension",
+      "value": "{spacing.control.padding-x.md}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-control-padding-x-md"
+      },
+      "css": "--input-padding-x",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/padding-x",
+        "id": "VariableID:2:369"
+      },
+      "usedBy": [
+        ".yo-input-wrap { padding }"
+      ]
+    },
+    {
+      "name": "input.padding-y",
+      "type": "dimension",
+      "value": "{spacing.control.padding-y.md}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-control-padding-y-md"
+      },
+      "css": "--input-padding-y",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/padding-y",
+        "id": "VariableID:2:370"
+      },
+      "usedBy": [
+        ".yo-input-wrap[data-multiline] .yo-input-adornment { padding-top }",
+        ".yo-select__trigger { padding-block }"
+      ]
+    },
+    {
+      "name": "input.placeholder",
+      "type": "color",
+      "value": "{color.foreground.muted}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-muted"
+      },
+      "css": "--input-placeholder",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/placeholder",
+        "id": "VariableID:2:361"
+      },
+      "usedBy": [
+        ".yo-select__value[data-placeholder] { color }"
+      ]
+    },
+    {
+      "name": "input.radius",
+      "type": "borderRadius",
+      "value": "{radius.control}",
+      "references": {
+        "layer": "semantic",
+        "css": "--radius-control"
+      },
+      "css": "--input-radius",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/radius",
+        "id": "VariableID:2:368"
+      },
+      "usedBy": [
+        ".yo-input-wrap { border-radius }"
+      ]
+    },
+    {
+      "name": "input.type.family",
+      "type": "fontFamily",
+      "value": "{type.body.default.family}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-body-default-family"
+      },
+      "css": "--input-type-family",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/type/family",
+        "id": "VariableID:2:372"
+      },
+      "usedBy": [
+        "via input.type"
+      ]
+    },
+    {
+      "name": "input.type.line-height",
+      "type": "lineHeight",
+      "value": "{type.body.default.line-height}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-body-default-line-height"
+      },
+      "css": "--input-type-line-height",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/type/line-height",
+        "id": "VariableID:2:374"
+      },
+      "usedBy": [
+        "via input.type"
+      ]
+    },
+    {
+      "name": "input.type.size",
+      "type": "fontSize",
+      "value": "{type.body.default.size}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-body-default-size"
+      },
+      "css": "--input-type-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/type/size",
+        "id": "VariableID:2:373"
+      },
+      "usedBy": [
+        "via input.type"
+      ]
+    },
+    {
+      "name": "input.type.weight",
+      "type": "fontWeight",
+      "value": "{type.body.default.weight}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-body-default-weight"
+      },
+      "css": "--input-type-weight",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/type/weight",
+        "id": "VariableID:2:375"
+      },
+      "usedBy": [
+        "via input.type"
+      ]
+    },
+    {
+      "name": "list-item.background.hover",
+      "type": "color",
+      "value": "{color.background.subtle}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-background-subtle"
+      },
+      "css": "--list-item-background-hover",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item[data-focused], .yo-list-item[data-hovered] { background }"
+      ]
+    },
+    {
+      "name": "list-item.danger.foreground",
+      "type": "color",
+      "value": "{color.status.danger.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-danger-foreground"
+      },
+      "css": "--list-item-danger-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item[data-danger] { color }"
+      ]
+    },
+    {
+      "name": "list-item.padding-x",
+      "type": "dimension",
+      "value": "{spacing.inset.sm}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inset-sm"
+      },
+      "css": "--list-item-padding-x",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item { padding }",
+        ".yo-list-empty { padding }",
+        ".yo-list-section-header { padding }"
+      ]
+    },
+    {
+      "name": "list-item.padding-y",
+      "type": "dimension",
+      "value": "{spacing.inline.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inline-default"
+      },
+      "css": "--list-item-padding-y",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item { padding }",
+        ".yo-list-empty { padding }"
+      ]
+    },
+    {
+      "name": "list-item.radius",
+      "type": "borderRadius",
+      "value": "{radius.6}",
+      "references": {
+        "layer": "primitive",
+        "css": "--radius-6"
+      },
+      "css": "--list-item-radius",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item { border-radius }"
+      ],
+      "issues": [
+        "References primitive radius.6 directly; component tokens should reference a semantic token."
+      ]
+    },
+    {
+      "name": "list-item.selected.foreground",
+      "type": "color",
+      "value": "{color.foreground.brand}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-brand"
+      },
+      "css": "--list-item-selected-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item[data-selected] { color }"
+      ]
+    },
+    {
+      "name": "popover.background",
+      "type": "color",
+      "value": "{color.background.raised}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-background-raised"
+      },
+      "css": "--popover-background",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { background }"
+      ]
+    },
+    {
+      "name": "popover.border",
+      "type": "color",
+      "value": "{color.border.subtle}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-subtle"
+      },
+      "css": "--popover-border",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { border }"
+      ]
+    },
+    {
+      "name": "popover.elevation",
+      "type": "shadow",
+      "value": "{elevation.dropdown}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-dropdown"
+      },
+      "css": "--popover-elevation",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { box-shadow }"
+      ]
+    },
+    {
+      "name": "popover.foreground",
+      "type": "color",
+      "value": "{color.foreground.primary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-primary"
+      },
+      "css": "--popover-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { color }",
+        ".yo-list-item { color }"
+      ]
+    },
+    {
+      "name": "popover.padding",
+      "type": "dimension",
+      "value": "{spacing.4}",
+      "references": {
+        "layer": "primitive",
+        "css": "--spacing-4"
+      },
+      "css": "--popover-padding",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { padding }"
+      ],
+      "issues": [
+        "References primitive spacing.4 directly; component tokens should reference a semantic token."
+      ]
+    },
+    {
+      "name": "popover.radius",
+      "type": "borderRadius",
+      "value": "{radius.popover}",
+      "references": {
+        "layer": "semantic",
+        "css": "--radius-popover"
+      },
+      "css": "--popover-radius",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { border-radius }"
+      ]
+    },
+    {
+      "name": "separator.color",
+      "type": "color",
+      "value": "{color.border.subtle}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-subtle"
+      },
+      "css": "--separator-color",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-separator { background }"
+      ]
+    }
+  ],
+  "composites": [
+    {
+      "name": "input.label.type",
+      "css": "--input-label-type",
+      "type": "typography",
+      "value": {
+        "fontWeight": "{input.label.type.weight}",
+        "fontSize": "{input.label.type.size}",
+        "lineHeight": "{input.label.type.line-height}",
+        "fontFamily": "{input.label.type.family}"
+      },
+      "usedBy": [
+        ".yo-label { font }"
+      ]
+    },
+    {
+      "name": "input.type",
+      "css": "--input-type",
+      "type": "typography",
+      "value": {
+        "fontWeight": "{input.type.weight}",
+        "fontSize": "{input.type.size}",
+        "lineHeight": "{input.type.line-height}",
+        "fontFamily": "{input.type.family}"
+      },
+      "usedBy": [
+        ".yo-select__trigger { font }"
+      ]
+    }
+  ],
+  "directSemantic": [
+    {
+      "name": "color.focus.ring",
+      "css": "--color-focus-ring",
+      "usedBy": [
+        ".yo-list-item[data-focus-visible] { box-shadow }"
+      ]
+    },
+    {
+      "name": "color.foreground.disabled",
+      "css": "--color-foreground-disabled",
+      "usedBy": [
+        ".yo-list-item[data-disabled] { color }"
+      ]
+    },
+    {
+      "name": "color.foreground.muted",
+      "css": "--color-foreground-muted",
+      "usedBy": [
+        ".yo-select__chevron { color }",
+        ".yo-description { color }",
+        ".yo-list-empty { color }",
+        ".yo-list-item__kbd { color }",
+        ".yo-list-section-header { color }"
+      ]
+    },
+    {
+      "name": "color.foreground.secondary",
+      "css": "--color-foreground-secondary",
+      "usedBy": [
+        ".yo-input-wrap:has(.yo-input[data-hovered]) { border-color }",
+        ".yo-select__trigger[data-hovered] { border-color }"
+      ]
+    },
+    {
+      "name": "color.status.danger.foreground",
+      "css": "--color-status-danger-foreground",
+      "usedBy": [
+        ".yo-field-error { color }",
+        ".yo-required { color }"
+      ]
+    },
+    {
+      "name": "icon.size.small",
+      "css": "--icon-size-small",
+      "usedBy": [
+        ".yo-list-item { --icon-size }"
+      ]
+    },
+    {
+      "name": "spacing.inline.default",
+      "css": "--spacing-inline-default",
+      "usedBy": [
+        ".yo-list-item { gap }"
+      ]
+    },
+    {
+      "name": "type.body.small",
+      "css": "--type-body-small",
+      "usedBy": [
+        ".yo-list-item { font }",
+        ".yo-list-empty { font }"
+      ]
+    },
+    {
+      "name": "type.caption",
+      "css": "--type-caption",
+      "usedBy": [
+        ".yo-description { font }",
+        ".yo-field-error { font }",
+        ".yo-list-item__kbd { font }"
+      ]
+    },
+    {
+      "name": "type.label.small",
+      "css": "--type-label-small",
+      "usedBy": [
+        ".yo-list-section-header { font }"
+      ]
+    }
+  ],
+  "directPrimitive": [
+    {
+      "name": "spacing.2",
+      "css": "--spacing-2",
+      "usedBy": [
+        ".yo-list-section-header { padding }"
+      ]
+    },
+    {
+      "name": "spacing.4",
+      "css": "--spacing-4",
+      "usedBy": [
+        ".yo-list-separator { margin }"
+      ]
+    },
+    {
+      "name": "spacing.6",
+      "css": "--spacing-6",
+      "usedBy": [
+        ".yo-list-section-header { padding }"
+      ]
+    },
+    {
+      "name": "type.weight.500",
+      "css": "--type-weight-500",
+      "usedBy": [
+        ".yo-list-item[data-selected] { font-weight }"
+      ]
+    }
+  ],
+  "unused": [],
+  "excluded": []
+}

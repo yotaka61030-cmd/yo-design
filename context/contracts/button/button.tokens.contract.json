@@ -1,0 +1,746 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.button.tokens",
+  "component": "ds.button",
+  "name": "Button tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Button reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Button/Button.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "button.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "button.disabled.background",
+      "type": "color",
+      "value": "{color.action.disabled.background}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-disabled-background"
+      },
+      "css": "--button-disabled-background",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/disabled/background",
+        "id": "VariableID:2:341"
+      },
+      "usedBy": [
+        ".yo-button { background } when .yo-button[data-disabled]",
+        ".yo-button[data-hovered] { background } when .yo-button[data-disabled]",
+        ".yo-button[data-pressed] { background } when .yo-button[data-disabled]"
+      ]
+    },
+    {
+      "name": "button.disabled.foreground",
+      "type": "color",
+      "value": "{color.action.disabled.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-disabled-foreground"
+      },
+      "css": "--button-disabled-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/disabled/foreground",
+        "id": "VariableID:2:342"
+      },
+      "usedBy": [
+        ".yo-button { color } when .yo-button[data-disabled]"
+      ]
+    },
+    {
+      "name": "button.focus-ring",
+      "type": "color",
+      "value": "{color.focus.ring}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-focus-ring"
+      },
+      "css": "--button-focus-ring",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/focus-ring",
+        "id": "VariableID:2:345"
+      },
+      "usedBy": [
+        ".yo-button[data-focus-visible] { outline }"
+      ]
+    },
+    {
+      "name": "button.gap",
+      "type": "dimension",
+      "value": "{spacing.inline.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inline-default"
+      },
+      "css": "--button-gap",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/gap",
+        "id": "VariableID:2:344"
+      },
+      "usedBy": [
+        ".yo-button__content { gap }"
+      ]
+    },
+    {
+      "name": "button.icon-size",
+      "type": "dimension",
+      "value": "{icon.size.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--icon-size-default"
+      },
+      "css": "--button-icon-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/icon-size",
+        "id": "VariableID:2:358"
+      },
+      "usedBy": [
+        ".yo-button__content { --icon-size }"
+      ]
+    },
+    {
+      "name": "button.lg.padding-x",
+      "type": "dimension",
+      "value": "{spacing.control.padding-x.lg}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-control-padding-x-lg"
+      },
+      "css": "--button-lg-padding-x",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/lg/padding-x",
+        "id": "VariableID:2:350"
+      },
+      "usedBy": [
+        ".yo-button { padding } when .yo-button[data-size=\"lg\"]"
+      ]
+    },
+    {
+      "name": "button.lg.padding-y",
+      "type": "dimension",
+      "value": "{spacing.control.padding-y.lg}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-control-padding-y-lg"
+      },
+      "css": "--button-lg-padding-y",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/lg/padding-y",
+        "id": "VariableID:2:351"
+      },
+      "usedBy": [
+        ".yo-button { padding } when .yo-button[data-size=\"lg\"]"
+      ]
+    },
+    {
+      "name": "button.md.padding-x",
+      "type": "dimension",
+      "value": "{spacing.control.padding-x.md}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-control-padding-x-md"
+      },
+      "css": "--button-md-padding-x",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/md/padding-x",
+        "id": "VariableID:2:348"
+      },
+      "usedBy": [
+        ".yo-button { padding }"
+      ]
+    },
+    {
+      "name": "button.md.padding-y",
+      "type": "dimension",
+      "value": "{spacing.control.padding-y.md}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-control-padding-y-md"
+      },
+      "css": "--button-md-padding-y",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/md/padding-y",
+        "id": "VariableID:2:349"
+      },
+      "usedBy": [
+        ".yo-button { padding }"
+      ]
+    },
+    {
+      "name": "button.primary.background.default",
+      "type": "color",
+      "value": "{color.action.primary.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-primary-default"
+      },
+      "css": "--button-primary-background-default",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/primary/background/default",
+        "id": "VariableID:2:333"
+      },
+      "usedBy": [
+        ".yo-button { background }"
+      ]
+    },
+    {
+      "name": "button.primary.background.hover",
+      "type": "color",
+      "value": "{color.action.primary.hover}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-primary-hover"
+      },
+      "css": "--button-primary-background-hover",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/primary/background/hover",
+        "id": "VariableID:2:334"
+      },
+      "usedBy": [
+        ".yo-button[data-hovered] { background }"
+      ]
+    },
+    {
+      "name": "button.primary.background.pressed",
+      "type": "color",
+      "value": "{color.action.primary.pressed}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-primary-pressed"
+      },
+      "css": "--button-primary-background-pressed",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/primary/background/pressed",
+        "id": "VariableID:2:335"
+      },
+      "usedBy": [
+        ".yo-button[data-pressed] { background }"
+      ]
+    },
+    {
+      "name": "button.primary.foreground",
+      "type": "color",
+      "value": "{color.action.primary.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-primary-foreground"
+      },
+      "css": "--button-primary-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/primary/foreground",
+        "id": "VariableID:2:336"
+      },
+      "usedBy": [
+        ".yo-button { color }"
+      ]
+    },
+    {
+      "name": "button.radius",
+      "type": "borderRadius",
+      "value": "{radius.control}",
+      "references": {
+        "layer": "semantic",
+        "css": "--radius-control"
+      },
+      "css": "--button-radius",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/radius",
+        "id": "VariableID:2:343"
+      },
+      "usedBy": [
+        ".yo-button { border-radius }"
+      ]
+    },
+    {
+      "name": "button.secondary.background.default",
+      "type": "color",
+      "value": "{color.action.secondary.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-secondary-default"
+      },
+      "css": "--button-secondary-background-default",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/secondary/background/default",
+        "id": "VariableID:2:337"
+      },
+      "usedBy": [
+        ".yo-button { background } when .yo-button[data-variant=\"secondary\"]"
+      ]
+    },
+    {
+      "name": "button.secondary.background.hover",
+      "type": "color",
+      "value": "{color.action.secondary.hover}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-secondary-hover"
+      },
+      "css": "--button-secondary-background-hover",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/secondary/background/hover",
+        "id": "VariableID:2:338"
+      },
+      "usedBy": [
+        ".yo-button[data-hovered] { background } when .yo-button[data-variant=\"secondary\"]"
+      ]
+    },
+    {
+      "name": "button.secondary.background.pressed",
+      "type": "color",
+      "value": "{color.action.secondary.pressed}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-secondary-pressed"
+      },
+      "css": "--button-secondary-background-pressed",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/secondary/background/pressed",
+        "id": "VariableID:2:339"
+      },
+      "usedBy": [
+        ".yo-button[data-pressed] { background } when .yo-button[data-variant=\"secondary\"]"
+      ]
+    },
+    {
+      "name": "button.secondary.foreground",
+      "type": "color",
+      "value": "{color.action.secondary.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-secondary-foreground"
+      },
+      "css": "--button-secondary-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/secondary/foreground",
+        "id": "VariableID:2:340"
+      },
+      "usedBy": [
+        ".yo-button { color } when .yo-button[data-variant=\"secondary\"]"
+      ]
+    },
+    {
+      "name": "button.sm.padding-x",
+      "type": "dimension",
+      "value": "{spacing.control.padding-x.sm}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-control-padding-x-sm"
+      },
+      "css": "--button-sm-padding-x",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/sm/padding-x",
+        "id": "VariableID:2:346"
+      },
+      "usedBy": [
+        ".yo-button { padding } when .yo-button[data-size=\"sm\"]"
+      ]
+    },
+    {
+      "name": "button.sm.padding-y",
+      "type": "dimension",
+      "value": "{spacing.control.padding-y.sm}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-control-padding-y-sm"
+      },
+      "css": "--button-sm-padding-y",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/sm/padding-y",
+        "id": "VariableID:2:347"
+      },
+      "usedBy": [
+        ".yo-button { padding } when .yo-button[data-size=\"sm\"]"
+      ]
+    },
+    {
+      "name": "button.type.family",
+      "type": "fontFamily",
+      "value": "{type.button.family}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-button-family"
+      },
+      "css": "--button-type-family",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/type/family",
+        "id": "VariableID:2:352"
+      },
+      "usedBy": [
+        "via button.type"
+      ]
+    },
+    {
+      "name": "button.type.letter-spacing",
+      "type": "letterSpacing",
+      "value": "{type.button.letter-spacing}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-button-letter-spacing"
+      },
+      "css": "--button-type-letter-spacing",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/type/letter-spacing",
+        "id": "VariableID:2:357"
+      },
+      "usedBy": [
+        ".yo-button { letter-spacing }"
+      ]
+    },
+    {
+      "name": "button.type.line-height",
+      "type": "lineHeight",
+      "value": "{type.button.line-height}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-button-line-height"
+      },
+      "css": "--button-type-line-height",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/type/line-height",
+        "id": "VariableID:2:354"
+      },
+      "usedBy": [
+        "via button.type"
+      ]
+    },
+    {
+      "name": "button.type.size",
+      "type": "fontSize",
+      "value": "{type.button.size}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-button-size"
+      },
+      "css": "--button-type-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/type/size",
+        "id": "VariableID:2:353"
+      },
+      "usedBy": [
+        "via button.type"
+      ]
+    },
+    {
+      "name": "button.type.weight",
+      "type": "fontWeight",
+      "value": "{type.button.weight}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-button-weight"
+      },
+      "css": "--button-type-weight",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "button/type/weight",
+        "id": "VariableID:2:355"
+      },
+      "usedBy": [
+        "via button.type"
+      ]
+    },
+    {
+      "name": "button.danger.background.default",
+      "type": "color",
+      "value": "{color.status.danger.solid}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-danger-solid"
+      },
+      "css": "--button-danger-background-default",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button { background } when .yo-button[data-variant=\"danger\"]"
+      ]
+    },
+    {
+      "name": "button.danger.background.hover",
+      "type": "color",
+      "value": "{color.danger.600}",
+      "references": {
+        "layer": "primitive",
+        "css": "--color-danger-600"
+      },
+      "css": "--button-danger-background-hover",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button[data-hovered] { background } when .yo-button[data-variant=\"danger\"]"
+      ],
+      "issues": [
+        "References primitive color.danger.600 directly; component tokens should reference a semantic token."
+      ]
+    },
+    {
+      "name": "button.danger.background.pressed",
+      "type": "color",
+      "value": "{color.danger.900}",
+      "references": {
+        "layer": "primitive",
+        "css": "--color-danger-900"
+      },
+      "css": "--button-danger-background-pressed",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button[data-pressed] { background } when .yo-button[data-variant=\"danger\"]"
+      ],
+      "issues": [
+        "References primitive color.danger.900 directly; component tokens should reference a semantic token."
+      ]
+    },
+    {
+      "name": "button.danger.foreground",
+      "type": "color",
+      "value": "{color.status.danger.on-solid}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-danger-on-solid"
+      },
+      "css": "--button-danger-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button { color } when .yo-button[data-variant=\"danger\"]"
+      ]
+    },
+    {
+      "name": "button.ghost.background.default",
+      "type": "color",
+      "value": "{color.transparent}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-transparent"
+      },
+      "css": "--button-ghost-background-default",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button { background } when .yo-button[data-variant=\"ghost\"]"
+      ]
+    },
+    {
+      "name": "button.ghost.background.hover",
+      "type": "color",
+      "value": "{color.action.secondary.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-secondary-default"
+      },
+      "css": "--button-ghost-background-hover",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button[data-hovered] { background } when .yo-button[data-variant=\"ghost\"]"
+      ]
+    },
+    {
+      "name": "button.ghost.background.pressed",
+      "type": "color",
+      "value": "{color.action.secondary.hover}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-secondary-hover"
+      },
+      "css": "--button-ghost-background-pressed",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button[data-pressed] { background } when .yo-button[data-variant=\"ghost\"]"
+      ]
+    },
+    {
+      "name": "button.ghost.foreground",
+      "type": "color",
+      "value": "{color.foreground.primary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-primary"
+      },
+      "css": "--button-ghost-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button { color } when .yo-button[data-variant=\"ghost\"]"
+      ]
+    },
+    {
+      "name": "button.outline.background.default",
+      "type": "color",
+      "value": "{color.transparent}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-transparent"
+      },
+      "css": "--button-outline-background-default",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button { background } when .yo-button[data-variant=\"outline\"]"
+      ]
+    },
+    {
+      "name": "button.outline.background.hover",
+      "type": "color",
+      "value": "{color.action.secondary.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-secondary-default"
+      },
+      "css": "--button-outline-background-hover",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button[data-hovered] { background } when .yo-button[data-variant=\"outline\"]"
+      ]
+    },
+    {
+      "name": "button.outline.background.pressed",
+      "type": "color",
+      "value": "{color.action.secondary.hover}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-secondary-hover"
+      },
+      "css": "--button-outline-background-pressed",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button[data-pressed] { background } when .yo-button[data-variant=\"outline\"]"
+      ]
+    },
+    {
+      "name": "button.outline.border",
+      "type": "color",
+      "value": "{color.border.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-default"
+      },
+      "css": "--button-outline-border",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button { border } when .yo-button[data-variant=\"outline\"]"
+      ]
+    },
+    {
+      "name": "button.outline.foreground",
+      "type": "color",
+      "value": "{color.foreground.primary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-primary"
+      },
+      "css": "--button-outline-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-button { color } when .yo-button[data-variant=\"outline\"]"
+      ]
+    }
+  ],
+  "composites": [
+    {
+      "name": "button.type",
+      "css": "--button-type",
+      "type": "typography",
+      "value": {
+        "fontWeight": "{button.type.weight}",
+        "fontSize": "{button.type.size}",
+        "lineHeight": "{button.type.line-height}",
+        "fontFamily": "{button.type.family}"
+      },
+      "usedBy": [
+        ".yo-button { font }"
+      ]
+    }
+  ],
+  "directSemantic": [],
+  "directPrimitive": [
+    {
+      "name": "radius.full",
+      "css": "--radius-full",
+      "usedBy": [
+        ".yo-button__spinner { border-radius }"
+      ]
+    }
+  ],
+  "unused": [],
+  "excluded": [
+    {
+      "figma": "button/type/style",
+      "id": "VariableID:2:356",
+      "reason": "Font style name (e.g. \"SemiBold\") is not a valid CSS value; the weight token covers it."
+    }
+  ]
+}

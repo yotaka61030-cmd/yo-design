@@ -1,0 +1,96 @@
+# Dialog usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: dialog
+name: Dialog
+description: >-
+  A modal window for focused tasks and confirmations. Traps focus, returns it to the trigger on close, and closes with Escape. It exists so focused tasks and confirmations trap focus, close with Escape and return focus to the trigger.
+metadata:
+  owner: Yo Design
+  tags: [overlay]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use for a focused task or a confirmation that must be answered before going on.
+      - level: should-not
+        statement: Use for a short hint on hover or focus.
+        alternatives:
+          - to: tooltip
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Always set a title. It is the dialog's accessible name.
+        checkedBy: manual
+      - level: must
+        statement: IF the dialog confirms a destructive action THEN set role to alertdialog and use a danger Button for the confirm action.
+        checkedBy: manual
+      - level: should
+        statement: Put the actions in footer, with at most one primary Button.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+      - refs:
+          - to: shared-a11y#touch-target
+            rel: same-as
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: IF title is set THEN the component needs an accessible name.
+        checkedBy: manual
+      - level: must
+        statement: "Keyboard support stays as React Aria provides it: Esc (Close), Tab / Shift+Tab (Cycle focus inside)."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+            note: WCAG 2.1.1 Keyboard
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: "Use only the props and values in the contract dialog.contract.json. In code the prop names are: dismissable → isDismissable."
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Dialog from src/components, never from src/components/Dialog directly.
+        checkedBy: manual
+      - level: must
+        statement: Open the Dialog through DialogTrigger, or control it with isOpen and onOpenChange.
+        checkedBy: assisted
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: entering, exiting"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: tooltip
+refs:
+  - href: ../../src/components/Dialog/Dialog.tsx
+    rel: source
+    role: Dialog source, built on react-aria-components/ModalOverlay + Modal + Dialog
+  - href: ../../src/components/Dialog/Dialog.stories.tsx
+    rel: demo
+    role: Storybook stories (id overlays-dialog)
+specs:
+  - href: ../contracts/dialog/dialog.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/dialog/dialog.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

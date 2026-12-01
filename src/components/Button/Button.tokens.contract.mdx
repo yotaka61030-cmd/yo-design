@@ -1,0 +1,8 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Button.stories";
+import { TokenContractView } from "../../stories/contracts/TokenContractView";
+import contract from "../../../context/contracts/button/button.tokens.contract.json";
+
+<Meta of={Stories} name="Token Contract" />
+
+<Unstyled><TokenContractView contract={contract} sourcePath="context/contracts/button/button.tokens.contract.json" /></Unstyled>

@@ -1,0 +1,96 @@
+# RadioGroup usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: radiogroup
+name: RadioGroup
+description: >-
+  Picks exactly one option from a short list. Arrow keys move between options. It exists so a single choice from a few options is visible all at once, with arrow-key navigation.
+metadata:
+  owner: Yo Design
+  tags: [form, selection]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use to pick exactly one option from a short list where seeing every option helps.
+      - level: should-not
+        statement: Use for a long list of options.
+        alternatives:
+          - to: select
+        checkedBy: manual
+      - level: must-not
+        statement: Use when the user can pick more than one option.
+        alternatives:
+          - to: checkbox
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Set a group label.
+        checkedBy: manual
+      - level: must
+        statement: IF the group is required and nothing is selected on submit THEN set isInvalid and an errorMessage.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+      - refs:
+          - to: shared-a11y#target-size-min
+            rel: same-as
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: "Keyboard support stays as React Aria provides it: ↑ ↓ ← → (Move and select), Tab (Enter / leave the group)."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+            note: WCAG 2.1.1 Keyboard
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: "Use only the props and values in the contract radiogroup.contract.json. In code the prop names are: required → isRequired, invalid → isInvalid, disabled → isDisabled."
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import RadioGroup from src/components, never from src/components/RadioGroup directly.
+        checkedBy: manual
+      - level: must
+        statement: IF a list has more options than fit on one screen THEN ask whether to use a Select. NEEDS CLARIFICATION, the system has no option-count limit yet.
+        checkedBy: assisted
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: hover, focus-visible, selected, invalid, disabled"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: select
+  - to: checkbox
+refs:
+  - href: ../../src/components/RadioGroup/RadioGroup.tsx
+    rel: source
+    role: RadioGroup source, built on react-aria-components/RadioGroup
+  - href: ../../src/components/RadioGroup/RadioGroup.stories.tsx
+    rel: demo
+    role: Storybook stories (id forms-radiogroup)
+specs:
+  - href: ../contracts/radiogroup/radiogroup.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/radiogroup/radiogroup.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

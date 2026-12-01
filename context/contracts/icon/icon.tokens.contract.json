@@ -1,0 +1,73 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.icon.tokens",
+  "component": "ds.icon",
+  "name": "Icon tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Icon reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": []
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "icon.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "icon.size",
+      "type": "dimension",
+      "value": "{icon.size.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--icon-size-default"
+      },
+      "css": "--icon-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "icon/size",
+        "id": "VariableID:2:460"
+      },
+      "usedBy": [
+        "Icon.tsx svg { width, height } (default when no size prop)"
+      ]
+    }
+  ],
+  "composites": [],
+  "directSemantic": [],
+  "directPrimitive": [],
+  "unused": [
+    {
+      "name": "icon.color",
+      "css": "--icon-color",
+      "origin": "figma"
+    }
+  ],
+  "excluded": [
+    {
+      "figma": "icon/family",
+      "id": "VariableID:2:458",
+      "reason": "Pass-through string token; not needed in CSS."
+    },
+    {
+      "figma": "icon/style",
+      "id": "VariableID:2:459",
+      "reason": "Font style name (e.g. \"SemiBold\") is not a valid CSS value; the weight token covers it."
+    }
+  ]
+}

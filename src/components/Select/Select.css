@@ -1,0 +1,20 @@
+.yo-select__trigger {
+  justify-content: space-between;
+  padding-block: calc(var(--input-padding-y) - 1px);
+  font: var(--input-type);
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+.yo-select__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yo-select__value[data-placeholder] { color: var(--input-placeholder); }
+.yo-select__chevron { color: var(--color-foreground-muted); transition: transform 150ms ease; --icon-size: var(--input-icon-size); }
+.yo-select[data-open] .yo-select__chevron { transform: rotate(180deg); }
+.yo-select__trigger[data-hovered] { border-color: var(--color-foreground-secondary); }
+.yo-select__trigger[data-focus-visible],
+.yo-select[data-open] .yo-select__trigger {
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 1px var(--input-border-focus);
+}
+.yo-select[data-invalid] .yo-select__trigger { border-color: var(--input-border-error); }
+.yo-select[data-disabled] .yo-select__trigger { cursor: not-allowed; }

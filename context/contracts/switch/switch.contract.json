@@ -1,0 +1,188 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.switch",
+  "name": "Switch",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Turns a setting on or off immediately. Use a Checkbox when the change needs a Save step.",
+  "tokenContract": "./switch.tokens.contract.json",
+  "semantics": {
+    "element": "label > input[type=checkbox]",
+    "role": "switch"
+  },
+  "props": [
+    {
+      "name": "children",
+      "description": "Label text next to the switch.",
+      "type": "text",
+      "default": "Label",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "children"
+        }
+      }
+    },
+    {
+      "name": "selected",
+      "description": "On state (controlled). Use defaultSelected for uncontrolled.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "On"
+        },
+        "code": {
+          "prop": "isSelected",
+          "dataAttribute": "data-selected"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents interaction and communicates unavailability.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Disabled"
+        },
+        "code": {
+          "prop": "isDisabled",
+          "dataAttribute": "data-disabled"
+        }
+      }
+    },
+    {
+      "name": "onChange",
+      "description": "Called with the new on/off state.",
+      "type": "event",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "onChange"
+        }
+      }
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "selected",
+    "disabled"
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "gap": "{control.gap}",
+        "color": "{control.label}",
+        "font": "{type.body.small}"
+      },
+      "states": {
+        "disabled": {
+          "color": "{control.disabled.foreground}",
+          "cursor": "not-allowed"
+        }
+      },
+      "layout": {
+        "display": "inline-flex",
+        "direction": "row",
+        "align": "center"
+      },
+      "parts": {
+        "track": {
+          "element": "span",
+          "a11y": {
+            "ariaHidden": true
+          },
+          "tokens": {
+            "width": "{switch.track.width}",
+            "height": "{switch.track.height}",
+            "border-radius": "{radius.full}",
+            "background-color": "{switch.track.background}"
+          },
+          "states": {
+            "hover": {
+              "background-color": "{color.border.strong}"
+            },
+            "selected": {
+              "background-color": "{control.checked.background}"
+            },
+            "selected:hover": {
+              "background-color": "{control.checked.background.hover}"
+            },
+            "focus-visible": {
+              "outline-color": "{color.focus.ring}",
+              "outline-width": "2px",
+              "outline-offset": "2px"
+            },
+            "disabled": {
+              "background-color": "{control.disabled.background}"
+            }
+          }
+        },
+        "thumb": {
+          "element": "span",
+          "description": "Inset 2px inside the track; slides right when on.",
+          "tokens": {
+            "size": "calc({switch.track.height} - 4px)",
+            "border-radius": "{radius.full}",
+            "background-color": "{switch.thumb}",
+            "box-shadow": "{elevation.subtle}"
+          },
+          "states": {
+            "selected": {
+              "transform": "translateX(calc({switch.track.width} - {switch.track.height}))"
+            },
+            "disabled": {
+              "box-shadow": "none",
+              "opacity": "0.7"
+            }
+          }
+        },
+        "label": {
+          "element": "span",
+          "content": {
+            "prop": "children"
+          },
+          "visibleWhen": {
+            "prop": "children"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "minHitArea": 24,
+    "keyboard": [
+      [
+        "Space",
+        "Toggle"
+      ]
+    ]
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Switch component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Switch",
+      "export": "Switch",
+      "primitive": "react-aria-components/Switch"
+    },
+    "storybook": {
+      "id": "forms-switch"
+    }
+  }
+}

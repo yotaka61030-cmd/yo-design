@@ -1,0 +1,239 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.switch.tokens",
+  "component": "ds.switch",
+  "name": "Switch tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Switch reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Checkbox/Checkbox.css",
+        "src/components/Switch/Switch.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "switch.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "control.checked.background",
+      "type": "color",
+      "value": "{color.action.primary.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-primary-default"
+      },
+      "css": "--control-checked-background",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-switch[data-selected] .yo-switch__track { background }"
+      ]
+    },
+    {
+      "name": "control.checked.background.hover",
+      "type": "color",
+      "value": "{color.action.primary.hover}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-primary-hover"
+      },
+      "css": "--control-checked-background-hover",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-switch[data-hovered][data-selected] .yo-switch__track { background }"
+      ]
+    },
+    {
+      "name": "control.disabled.background",
+      "type": "color",
+      "value": "{color.action.disabled.background}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-disabled-background"
+      },
+      "css": "--control-disabled-background",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-switch[data-disabled] .yo-switch__track { background }"
+      ]
+    },
+    {
+      "name": "control.disabled.foreground",
+      "type": "color",
+      "value": "{color.action.disabled.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-disabled-foreground"
+      },
+      "css": "--control-disabled-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-switch[data-disabled] { color }"
+      ]
+    },
+    {
+      "name": "control.gap",
+      "type": "dimension",
+      "value": "{spacing.inline.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inline-default"
+      },
+      "css": "--control-gap",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox, .yo-radio, .yo-switch { gap }"
+      ]
+    },
+    {
+      "name": "control.label",
+      "type": "color",
+      "value": "{color.foreground.primary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-primary"
+      },
+      "css": "--control-label",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox, .yo-radio, .yo-switch { color }"
+      ]
+    },
+    {
+      "name": "switch.thumb",
+      "type": "color",
+      "value": "{color.neutral.0}",
+      "references": {
+        "layer": "primitive",
+        "css": "--color-neutral-0"
+      },
+      "css": "--switch-thumb",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-switch__thumb { background }"
+      ],
+      "issues": [
+        "References primitive color.neutral.0 directly; component tokens should reference a semantic token."
+      ]
+    },
+    {
+      "name": "switch.track.background",
+      "type": "color",
+      "value": "{color.border.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-default"
+      },
+      "css": "--switch-track-background",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-switch__track { background }"
+      ]
+    },
+    {
+      "name": "switch.track.height",
+      "type": "dimension",
+      "value": "20px",
+      "references": {
+        "layer": "literal"
+      },
+      "css": "--switch-track-height",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-switch__track { height }",
+        ".yo-switch__thumb { width }",
+        ".yo-switch__thumb { height }",
+        ".yo-switch[data-selected] .yo-switch__thumb { transform }"
+      ],
+      "issues": [
+        "Hard-coded value 20px; add a semantic token (and a Figma variable) for it."
+      ]
+    },
+    {
+      "name": "switch.track.width",
+      "type": "dimension",
+      "value": "36px",
+      "references": {
+        "layer": "literal"
+      },
+      "css": "--switch-track-width",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-switch__track { width }",
+        ".yo-switch[data-selected] .yo-switch__thumb { transform }"
+      ],
+      "issues": [
+        "Hard-coded value 36px; add a semantic token (and a Figma variable) for it."
+      ]
+    }
+  ],
+  "composites": [],
+  "directSemantic": [
+    {
+      "name": "color.border.strong",
+      "css": "--color-border-strong",
+      "usedBy": [
+        ".yo-switch[data-hovered]:not([data-selected]) .yo-switch__track { background }"
+      ]
+    },
+    {
+      "name": "color.focus.ring",
+      "css": "--color-focus-ring",
+      "usedBy": [
+        ".yo-switch[data-focus-visible] .yo-switch__track { outline }"
+      ]
+    },
+    {
+      "name": "elevation.subtle",
+      "css": "--elevation-subtle",
+      "usedBy": [
+        ".yo-switch__thumb { box-shadow }"
+      ]
+    },
+    {
+      "name": "type.body.small",
+      "css": "--type-body-small",
+      "usedBy": [
+        ".yo-checkbox, .yo-radio, .yo-switch { font }"
+      ]
+    }
+  ],
+  "directPrimitive": [
+    {
+      "name": "radius.full",
+      "css": "--radius-full",
+      "usedBy": [
+        ".yo-switch__track { border-radius }",
+        ".yo-switch__thumb { border-radius }"
+      ]
+    }
+  ],
+  "unused": [],
+  "excluded": []
+}

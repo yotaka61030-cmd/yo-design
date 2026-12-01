@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contract.schema.json",
+  "title": "Component contract",
+  "type": "object",
+  "required": ["id", "name", "version", "status", "semantics", "props", "states", "anatomy", "a11y", "anchors"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ds\\.[a-z][a-z0-9-]*$" },
+    "name": { "type": "string" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "status": { "enum": ["draft", "beta", "stable", "deprecated"] },
+    "description": { "type": "string" },
+    "tokenContract": { "type": "string" },
+    "semantics": { "type": "object", "required": ["element"], "properties": { "element": { "type": "string" }, "role": { "type": "string" } } },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "bindings"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "type": { "oneOf": [{ "enum": ["boolean", "text", "number", "event", "node"] }, { "type": "object", "required": ["enum"], "properties": { "enum": { "type": "array", "items": { "type": "string" } } } }] },
+          "default": {},
+          "bindings": {
+            "type": "object",
+            "required": ["code"],
+            "properties": {
+              "figma": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["kind", "property"], "properties": { "kind": { "enum": ["VARIANT", "BOOLEAN", "TEXT", "INSTANCE_SWAP"] }, "property": { "type": "string" }, "values": { "type": "object" } } }] },
+              "code": { "type": "object", "required": ["prop"], "properties": { "prop": { "type": "string" }, "dataAttribute": { "type": "string" } } }
+            }
+          }
+        }
+      }
+    },
+    "states": { "type": "array", "items": { "type": "string" } },
+    "figmaStatePreviews": { "type": "boolean" },
+    "anatomy": { "type": "object", "required": ["root"], "additionalProperties": { "$ref": "#/$defs/part" } },
+    "a11y": { "type": "object", "properties": { "focusVisible": { "type": "boolean" }, "minHitArea": { "type": "number" }, "contrast": { "enum": ["AA", "AAA"] } } },
+    "anchors": { "type": "object", "properties": { "figma": { "type": "object" }, "code": { "type": "object", "required": ["importPath", "export"] } } }
+  },
+  "$defs": {
+    "tokenMap": { "type": "object", "additionalProperties": { "type": "string" } },
+    "part": {
+      "type": "object",
+      "properties": {
+        "tokens": { "$ref": "#/$defs/tokenMap" },
+        "variants": { "type": "object", "additionalProperties": { "$ref": "#/$defs/tokenMap" } },
+        "states": { "type": "object", "additionalProperties": { "$ref": "#/$defs/tokenMap" } },
+        "layout": { "type": "object" },
+        "parts": { "type": "object", "additionalProperties": { "$ref": "#/$defs/part" } }
+      }
+    }
+  }
+}

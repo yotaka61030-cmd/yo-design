@@ -1,0 +1,37 @@
+.yo-tabs { display: flex; flex-direction: column; gap: var(--spacing-stack-default); }
+.yo-tabs[data-orientation="vertical"] { flex-direction: row; }
+.yo-tablist {
+  display: flex;
+  gap: var(--tabs-gap);
+  border-bottom: 1px solid var(--tabs-border);
+  overflow-x: auto;
+  scrollbar-width: thin; /* visible affordance that more tabs exist */
+}
+.yo-tablist[data-orientation="vertical"] { flex: none; max-width: min(240px, 45%); overflow: visible; flex-direction: column; gap: 0; border-bottom: 0; border-inline-end: 1px solid var(--tabs-border); }
+.yo-tab {
+  position: relative;
+  padding: var(--tabs-padding-y) 0;
+  font: var(--type-label-default);
+  color: var(--tabs-foreground);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: color 120ms ease;
+}
+.yo-tablist[data-orientation="vertical"] .yo-tab { white-space: normal; overflow-wrap: anywhere; padding: var(--spacing-8) var(--spacing-16) var(--spacing-8) 0; }
+.yo-tab[data-hovered] { color: var(--tabs-foreground-hover); }
+.yo-tab[data-selected] { color: var(--tabs-foreground-selected); }
+.yo-tab[data-selected]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--tabs-indicator);
+}
+.yo-tablist[data-orientation="vertical"] .yo-tab[data-selected]::after { inset: 0 -1px 0 auto; width: 2px; height: auto; }
+.yo-tab[data-focus-visible] { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; border-radius: var(--radius-4); }
+.yo-tab[data-disabled] { color: var(--color-foreground-disabled); cursor: not-allowed; }
+.yo-tabs[data-orientation="vertical"] .yo-tabpanel { flex: 1; min-width: 0; }
+.yo-tabpanel { outline: none; border-radius: var(--radius-4); }
+.yo-tabpanel[data-focus-visible] { outline: 2px solid var(--color-focus-ring); outline-offset: 4px; }

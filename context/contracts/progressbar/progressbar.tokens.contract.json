@@ -1,0 +1,257 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.progressbar.tokens",
+  "component": "ds.progressbar",
+  "name": "ProgressBar tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the ProgressBar reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/ProgressBar/ProgressBar.css",
+        "src/components/Field/Field.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "progress.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "input.label",
+      "type": "color",
+      "value": "{color.foreground.secondary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-secondary"
+      },
+      "css": "--input-label",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label",
+        "id": "VariableID:2:362"
+      },
+      "usedBy": [
+        ".yo-label { color }"
+      ]
+    },
+    {
+      "name": "input.label.type.family",
+      "type": "fontFamily",
+      "value": "{type.label.default.family}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-family"
+      },
+      "css": "--input-label-type-family",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/family",
+        "id": "VariableID:2:378"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "input.label.type.letter-spacing",
+      "type": "letterSpacing",
+      "value": "{type.label.default.letter-spacing}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-letter-spacing"
+      },
+      "css": "--input-label-type-letter-spacing",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/letter-spacing",
+        "id": "VariableID:2:383"
+      },
+      "usedBy": [
+        ".yo-label { letter-spacing }"
+      ]
+    },
+    {
+      "name": "input.label.type.line-height",
+      "type": "lineHeight",
+      "value": "{type.label.default.line-height}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-line-height"
+      },
+      "css": "--input-label-type-line-height",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/line-height",
+        "id": "VariableID:2:380"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "input.label.type.size",
+      "type": "fontSize",
+      "value": "{type.label.default.size}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-size"
+      },
+      "css": "--input-label-type-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/size",
+        "id": "VariableID:2:379"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "input.label.type.weight",
+      "type": "fontWeight",
+      "value": "{type.label.default.weight}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-weight"
+      },
+      "css": "--input-label-type-weight",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/weight",
+        "id": "VariableID:2:381"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "progress.fill",
+      "type": "color",
+      "value": "{color.action.primary.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-primary-default"
+      },
+      "css": "--progress-fill",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-progress__fill { background }"
+      ]
+    },
+    {
+      "name": "progress.height",
+      "type": "dimension",
+      "value": "8px",
+      "references": {
+        "layer": "literal"
+      },
+      "css": "--progress-height",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-progress__track { height }"
+      ],
+      "issues": [
+        "Hard-coded value 8px; add a semantic token (and a Figma variable) for it."
+      ]
+    },
+    {
+      "name": "progress.radius",
+      "type": "borderRadius",
+      "value": "{radius.full}",
+      "references": {
+        "layer": "primitive",
+        "css": "--radius-full"
+      },
+      "css": "--progress-radius",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-progress__track { border-radius }"
+      ],
+      "issues": [
+        "References primitive radius.full directly; component tokens should reference a semantic token."
+      ]
+    },
+    {
+      "name": "progress.track",
+      "type": "color",
+      "value": "{color.background.subtle}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-background-subtle"
+      },
+      "css": "--progress-track",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-progress__track { background }"
+      ]
+    }
+  ],
+  "composites": [
+    {
+      "name": "input.label.type",
+      "css": "--input-label-type",
+      "type": "typography",
+      "value": {
+        "fontWeight": "{input.label.type.weight}",
+        "fontSize": "{input.label.type.size}",
+        "lineHeight": "{input.label.type.line-height}",
+        "fontFamily": "{input.label.type.family}"
+      },
+      "usedBy": [
+        ".yo-label { font }"
+      ]
+    }
+  ],
+  "directSemantic": [
+    {
+      "name": "color.foreground.primary",
+      "css": "--color-foreground-primary",
+      "usedBy": [
+        ".yo-progress__value { color }"
+      ]
+    },
+    {
+      "name": "spacing.inline.default",
+      "css": "--spacing-inline-default",
+      "usedBy": [
+        ".yo-progress { gap }",
+        ".yo-progress__header { gap }"
+      ]
+    },
+    {
+      "name": "type.label.default",
+      "css": "--type-label-default",
+      "usedBy": [
+        ".yo-progress__value { font }"
+      ]
+    }
+  ],
+  "directPrimitive": [],
+  "unused": [],
+  "excluded": []
+}

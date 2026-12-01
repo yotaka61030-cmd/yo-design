@@ -1,0 +1,104 @@
+# Button usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: button
+name: Button
+description: >-
+  Triggers an action or event. Use one primary button per context. It exists so every action looks and behaves the same, with keyboard, touch and screen reader support from React Aria.
+metadata:
+  owner: Yo Design
+  tags: [action]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use to trigger an action on the current page, such as save, submit or open a dialog.
+      - level: must-not
+        statement: Use a Button to go to another page or site.
+        alternatives:
+          - to: link
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: A screen or section has at most one button with the primary variant.
+        checkedBy: manual
+      - level: must
+        statement: An iconOnly button has an aria-label.
+        checkedBy: manual
+      - level: should
+        statement: Use the danger variant only for actions that delete data or can't be undone.
+        checkedBy: manual
+      - level: may
+        statement: Put one Icon before the label inside children.
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+      - refs:
+          - to: shared-a11y#touch-target
+            rel: same-as
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: IF iconOnly is set THEN the component needs an aria-label.
+        checkedBy: manual
+      - level: must
+        statement: "Keyboard support stays as React Aria provides it: Enter (Activate), Space (Activate)."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+            note: WCAG 2.1.1 Keyboard
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: "Use only the props and values in the contract button.contract.json. In code the prop names are: disabled → isDisabled, loading → isPending."
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Button from src/components, never from src/components/Button directly.
+        checkedBy: manual
+      - level: must
+        statement: IF the action is async THEN set isPending (the loading prop) while it runs ELSE leave it unset. Don't set isDisabled for loading; a pending button stays focusable and announces its busy state.
+        checkedBy: assisted
+      - level: must
+        statement: IF the choice between the secondary, outline and ghost variants matters THEN ask a person. NEEDS CLARIFICATION, the system has no rule yet for when to use each.
+        checkedBy: assisted
+      - level: must-not
+        statement: Set button colors, padding or radius with className or style. If no variant fits, ask.
+        checkedBy: manual
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: hover, pressed, focus-visible, disabled, loading"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: link
+refs:
+  - href: ../../src/components/Button/Button.tsx
+    rel: source
+    role: Button source, built on react-aria-components/Button
+  - href: ../../src/components/Button/Button.stories.tsx
+    rel: demo
+    role: Storybook stories (id actions-button)
+specs:
+  - href: ../contracts/button/button.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/button/button.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

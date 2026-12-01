@@ -1,0 +1,115 @@
+# Icon in DSDS format
+# Each icon name is a value of the name trait, with the meaning it should carry.
+# AI picks icons by meaning, not by looks. Props and tokens are in the contract (see specs).
+
+kind: component
+id: icon
+name: Icon
+description: >-
+  One inline SVG icon from the system's own set, drawn in the Solar Linear style (1.5px stroke, rounded caps). It exists to help text read faster. Each icon has one meaning across the whole system.
+
+metadata:
+  owner: Yo Design
+  tags: [visual, icon]
+  since: "1.0.0"
+  status: {status: draft}
+
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use next to text to make it faster to read, inside a Button, or to show a status.
+      - level: should-not
+        statement: Use an icon on its own as something pressable. Put it in a Button with iconOnly and an aria-label.
+        alternatives:
+          - to: button
+        checkedBy: manual
+
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Use the Icon component with a name from the name trait only.
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: An icon takes the color of the text next to it (currentColor). Size comes from --icon-size or an icon.size token.
+        checkedBy: manual
+      - refs:
+          - to: shared-a11y#color-not-only
+            rel: same-as
+      - level: must-not
+        statement: Draw your own SVG or pull an icon from another set.
+        checkedBy: manual
+
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - level: must
+        statement: IF the icon carries meaning on its own THEN set label ELSE leave label unset so it stays decorative (aria-hidden).
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content
+            note: WCAG 1.1.1 Non-text Content
+        checkedBy: manual
+      - level: must
+        statement: An icon inside a Button is decorative. Give the Button the aria-label instead.
+        checkedBy: manual
+
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: IF no icon has the meaning the task needs THEN use text only, and tell a person which icon is missing. Don't reuse an icon with a different meaning.
+        checkedBy: assisted
+
+alternatives:
+  - to: button
+
+refs:
+  - href: ../../src/components/Icon/Icon.tsx
+    rel: source
+    role: Icon source and the full list of paths (iconNames)
+  - href: ../../src/components/Icon/Icon.stories.tsx
+    rel: demo
+    role: Storybook stories (id layout-display-icon)
+
+specs:
+  - href: ../contracts/icon/icon.contract.json
+    role: "Component contract: props, a11y, Figma and code bindings"
+  - href: ../contracts/icon/icon.tokens.contract.json
+    role: "Token contract: every token the icon reads (generated)"
+
+traits:
+  - traitType: variant
+    kind: enum
+    id: name
+    description: Which icon. Each one has a single meaning.
+    values:
+      - id: chevron-down
+        description: Open a list or expand a section, such as in Select and Accordion
+      - id: check
+        description: Selected or done, such as a checked Checkbox or a selected item
+      - id: minus
+        description: Partly selected (indeterminate Checkbox), or remove one
+      - id: close
+        description: Close a dialog, popover or banner
+      - id: plus
+        description: Add or create a new item
+      - id: info
+        description: More information about something
+      - id: search
+        description: Search
+      - id: more
+        description: More actions, the trigger of a Menu
+      - id: trash
+        description: Delete
+      - id: edit
+        description: Edit
+      - id: copy
+        description: Copy to the clipboard

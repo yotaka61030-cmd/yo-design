@@ -1,0 +1,195 @@
+/*
+ * Yo Design — Tier 1: Primitives
+ * Source: Figma variables collection "01 · Primitives" (mode: Base)
+ *
+ * Raw values. Don't use these directly in components; use the
+ * semantic tokens (semantic.css) or component tokens (components.css).
+ */
+
+:root {
+  /* color / brand */
+  --color-brand-50: #fff8eb;
+  --color-brand-100: #fff0d1;
+  --color-brand-200: #ffdba3;
+  --color-brand-300: #ffc36b;
+  --color-brand-400: #ffae38;
+  --color-brand-500: #ff9808;
+  --color-brand-600: #e67e00;
+  --color-brand-700: #b85e00;
+  --color-brand-800: #914900;
+  --color-brand-900: #753b05;
+  --color-brand-950: #431c00;
+
+  /* color / neutral */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+  --color-neutral-1000: #000000;
+
+  /* color / success */
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-300: #86efac;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+  --color-success-900: #14532d;
+  --color-success-950: #052e16;
+
+  /* color / warning */
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-300: #fcd34d;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-900: #78350f;
+  --color-warning-950: #451a03;
+
+  /* color / danger */
+  --color-danger-50: #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-300: #fca5a5;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+  --color-danger-900: #7f1d1d;
+  --color-danger-950: #450a0a;
+
+  /* color / info */
+  --color-info-50: #eff6ff;
+  --color-info-100: #dbeafe;
+  --color-info-300: #93c5fd;
+  --color-info-500: #3b82f6;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+  --color-info-900: #1e3a8a;
+  --color-info-950: #172554;
+
+  /* color / utility */
+  --color-transparent: #00000000;
+  --color-shadow: #00000029;
+  --color-overlay: #0000008f;
+
+  /* spacing */
+  --spacing-0: 0;
+  --spacing-1: 1px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+
+  /* radius */
+  --radius-0: 0;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-full: 9999px;
+
+  /* type / family (system fallbacks added for the web) */
+  --type-family-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  /* type / size */
+  --type-size-12: 12px;
+  --type-size-14: 14px;
+  --type-size-16: 16px;
+  --type-size-18: 18px;
+  --type-size-20: 20px;
+  --type-size-24: 24px;
+  --type-size-32: 32px;
+  --type-size-40: 40px;
+  --type-size-48: 48px;
+  --type-size-56: 56px;
+
+  /* type / line-height */
+  --type-line-height-16: 16px;
+  --type-line-height-20: 20px;
+  --type-line-height-24: 24px;
+  --type-line-height-28: 28px;
+  --type-line-height-32: 32px;
+  --type-line-height-40: 40px;
+  --type-line-height-48: 48px;
+  --type-line-height-56: 56px;
+  --type-line-height-64: 64px;
+
+  /* type / weight */
+  --type-weight-400: 400;
+  --type-weight-500: 500;
+  --type-weight-600: 600;
+  --type-weight-700: 700;
+
+  /* type / letter-spacing */
+  --type-letter-spacing-normal: 0;
+  --type-letter-spacing-tight: -0.5px;
+
+  /* elevation (shadow parts) */
+  --elevation-0-x: 0;
+  --elevation-0-y: 0;
+  --elevation-0-blur: 0;
+  --elevation-0-spread: 0;
+
+  --elevation-1-x: 0;
+  --elevation-1-y: 1px;
+  --elevation-1-blur: 2px;
+  --elevation-1-spread: 0;
+
+  --elevation-2-x: 0;
+  --elevation-2-y: 2px;
+  --elevation-2-blur: 6px;
+  --elevation-2-spread: -1px;
+
+  --elevation-3-x: 0;
+  --elevation-3-y: 4px;
+  --elevation-3-blur: 12px;
+  --elevation-3-spread: -2px;
+
+  --elevation-4-x: 0;
+  --elevation-4-y: 8px;
+  --elevation-4-blur: 24px;
+  --elevation-4-spread: -4px;
+
+  --elevation-5-x: 0;
+  --elevation-5-y: 16px;
+  --elevation-5-blur: 48px;
+  --elevation-5-spread: -8px;
+
+  /* icon */
+  --icon-family: "Solar";
+  --icon-style: "Linear";
+  --icon-size-16: 16px;
+  --icon-size-20: 20px;
+  --icon-size-24: 24px;
+  --icon-size-32: 32px;
+
+  /* composite: box-shadow values (generated from elevation parts) */
+  --elevation-0: var(--elevation-0-x) var(--elevation-0-y) var(--elevation-0-blur) var(--elevation-0-spread) var(--color-shadow);
+  --elevation-1: var(--elevation-1-x) var(--elevation-1-y) var(--elevation-1-blur) var(--elevation-1-spread) var(--color-shadow);
+  --elevation-2: var(--elevation-2-x) var(--elevation-2-y) var(--elevation-2-blur) var(--elevation-2-spread) var(--color-shadow);
+  --elevation-3: var(--elevation-3-x) var(--elevation-3-y) var(--elevation-3-blur) var(--elevation-3-spread) var(--color-shadow);
+  --elevation-4: var(--elevation-4-x) var(--elevation-4-y) var(--elevation-4-blur) var(--elevation-4-spread) var(--color-shadow);
+  --elevation-5: var(--elevation-5-x) var(--elevation-5-y) var(--elevation-5-blur) var(--elevation-5-spread) var(--color-shadow);
+}

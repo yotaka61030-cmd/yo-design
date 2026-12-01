@@ -1,0 +1,107 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.link.tokens",
+  "component": "ds.link",
+  "name": "Link tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Link reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Link/Link.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "link.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "link.focus-ring",
+      "type": "color",
+      "value": "{color.focus.ring}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-focus-ring"
+      },
+      "css": "--link-focus-ring",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-link[data-focus-visible] { outline }"
+      ]
+    },
+    {
+      "name": "link.foreground",
+      "type": "color",
+      "value": "{color.action.link.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-link-default"
+      },
+      "css": "--link-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-link { color }"
+      ]
+    },
+    {
+      "name": "link.foreground.hover",
+      "type": "color",
+      "value": "{color.action.link.hover}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-link-hover"
+      },
+      "css": "--link-foreground-hover",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-link[data-hovered] { color }"
+      ]
+    }
+  ],
+  "composites": [],
+  "directSemantic": [
+    {
+      "name": "color.foreground.disabled",
+      "css": "--color-foreground-disabled",
+      "usedBy": [
+        ".yo-link[data-disabled] { color }"
+      ]
+    }
+  ],
+  "directPrimitive": [
+    {
+      "name": "radius.2",
+      "css": "--radius-2",
+      "usedBy": [
+        ".yo-link { border-radius }"
+      ]
+    },
+    {
+      "name": "type.weight.500",
+      "css": "--type-weight-500",
+      "usedBy": [
+        ".yo-link[data-variant=\"standalone\"] { font-weight }"
+      ]
+    }
+  ],
+  "unused": [],
+  "excluded": []
+}

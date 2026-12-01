@@ -1,0 +1,84 @@
+# Switch usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: switch
+name: Switch
+description: >-
+  Turns a setting on or off immediately. Use a Checkbox when the change needs a Save step. It exists so settings that apply right away look different from form choices that need a Save step.
+metadata:
+  owner: Yo Design
+  tags: [form, selection]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use to turn a setting on or off immediately.
+      - level: must-not
+        statement: Use when the change only applies after a Save or Submit step.
+        alternatives:
+          - to: checkbox
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Every switch has a visible label in children that names the setting, not the action.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+      - refs:
+          - to: shared-a11y#target-size-min
+            rel: same-as
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: "Keyboard support stays as React Aria provides it: Space (Toggle)."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+            note: WCAG 2.1.1 Keyboard
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: "Use only the props and values in the contract switch.contract.json. In code the prop names are: selected → isSelected, disabled → isDisabled."
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Switch from src/components, never from src/components/Switch directly.
+        checkedBy: manual
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: hover, focus-visible, selected, disabled"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: checkbox
+refs:
+  - href: ../../src/components/Switch/Switch.tsx
+    rel: source
+    role: Switch source, built on react-aria-components/Switch
+  - href: ../../src/components/Switch/Switch.stories.tsx
+    rel: demo
+    role: Storybook stories (id forms-switch)
+specs:
+  - href: ../contracts/switch/switch.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/switch/switch.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

@@ -1,0 +1,134 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.avatar",
+  "name": "Avatar",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "A picture of a person, with initials as a fallback when there's no image or it fails to load.",
+  "tokenContract": "./avatar.tokens.contract.json",
+  "semantics": {
+    "element": "span",
+    "role": "img"
+  },
+  "props": [
+    {
+      "name": "name",
+      "description": "Person's name. Used for the accessible label and the initials.",
+      "type": "text",
+      "default": "Ava Chen",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Name"
+        },
+        "code": {
+          "prop": "name"
+        }
+      }
+    },
+    {
+      "name": "src",
+      "description": "Image URL. Falls back to initials if missing or broken.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Image"
+        },
+        "code": {
+          "prop": "src"
+        }
+      }
+    },
+    {
+      "name": "size",
+      "description": "Diameter: sm 32px, md 40px, lg 56px.",
+      "type": {
+        "enum": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "default": "md",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Size",
+          "values": {
+            "sm": "Small",
+            "md": "Medium",
+            "lg": "Large"
+          }
+        },
+        "code": {
+          "prop": "size",
+          "dataAttribute": "data-size"
+        }
+      }
+    }
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "size": "{avatar.size.{size}}",
+        "border-radius": "{radius.full}",
+        "background-color": "{avatar.background}",
+        "color": "{avatar.foreground}",
+        "font": "{type.label.default}"
+      },
+      "variants": {
+        "size=sm": {
+          "font": "{type.label.small}"
+        },
+        "size=lg": {
+          "font": "{type.heading.h4}"
+        }
+      },
+      "layout": {
+        "display": "inline-grid",
+        "align": "center",
+        "justify": "center"
+      },
+      "parts": {
+        "image": {
+          "element": "img",
+          "description": "object-fit: cover; alt=\"\" because the root has the label.",
+          "visibleWhen": {
+            "prop": "src"
+          }
+        },
+        "initials": {
+          "element": "span",
+          "description": "First letters of the first and last name.",
+          "a11y": {
+            "ariaHidden": true
+          },
+          "hiddenWhen": {
+            "prop": "src"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA"
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Avatar component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Avatar",
+      "export": "Avatar"
+    },
+    "storybook": {
+      "id": "layout-display-avatar"
+    }
+  }
+}

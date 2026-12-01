@@ -1,0 +1,95 @@
+.yo-button {
+  --_bg: var(--button-primary-background-default);
+  --_bg-hover: var(--button-primary-background-hover);
+  --_bg-pressed: var(--button-primary-background-pressed);
+  --_fg: var(--button-primary-foreground);
+  --_border: transparent;
+  --_px: var(--button-md-padding-x);
+  --_py: var(--button-md-padding-y);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--_py) - 1px) calc(var(--_px) - 1px);
+  border: 1px solid var(--_border);
+  border-radius: var(--button-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: var(--button-type);
+  letter-spacing: var(--button-type-letter-spacing);
+  max-width: 100%;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+.yo-button__content {
+  min-width: 0;
+  overflow-wrap: break-word; /* keeps whole words as the min width, unlike "anywhere" */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--button-gap);
+  --icon-size: var(--button-icon-size);
+}
+
+.yo-button[data-hovered] { background: var(--_bg-hover); }
+.yo-button[data-pressed] { background: var(--_bg-pressed); transform: scale(0.98); }
+.yo-button[data-focus-visible] { outline: 2px solid var(--button-focus-ring); outline-offset: 2px; }
+
+/* variants */
+.yo-button[data-variant="secondary"] {
+  --_bg: var(--button-secondary-background-default);
+  --_bg-hover: var(--button-secondary-background-hover);
+  --_bg-pressed: var(--button-secondary-background-pressed);
+  --_fg: var(--button-secondary-foreground);
+}
+.yo-button[data-variant="outline"] {
+  --_bg: var(--button-outline-background-default);
+  --_bg-hover: var(--button-outline-background-hover);
+  --_bg-pressed: var(--button-outline-background-pressed);
+  --_fg: var(--button-outline-foreground);
+  --_border: var(--button-outline-border);
+}
+.yo-button[data-variant="ghost"] {
+  --_bg: var(--button-ghost-background-default);
+  --_bg-hover: var(--button-ghost-background-hover);
+  --_bg-pressed: var(--button-ghost-background-pressed);
+  --_fg: var(--button-ghost-foreground);
+}
+.yo-button[data-variant="danger"] {
+  --_bg: var(--button-danger-background-default);
+  --_bg-hover: var(--button-danger-background-hover);
+  --_bg-pressed: var(--button-danger-background-pressed);
+  --_fg: var(--button-danger-foreground);
+}
+
+/* sizes */
+.yo-button[data-size="sm"] { --_px: var(--button-sm-padding-x); --_py: var(--button-sm-padding-y); }
+.yo-button[data-size="lg"] { --_px: var(--button-lg-padding-x); --_py: var(--button-lg-padding-y); }
+.yo-button[data-icon-only] { --_px: var(--_py); }
+.yo-button[data-full-width] { width: 100%; }
+
+/* disabled & pending */
+.yo-button[data-disabled] {
+  --_bg: var(--button-disabled-background);
+  --_bg-hover: var(--button-disabled-background);
+  --_bg-pressed: var(--button-disabled-background);
+  --_fg: var(--button-disabled-foreground);
+  --_border: transparent;
+  cursor: not-allowed;
+  transform: none;
+}
+.yo-button[data-pending] { cursor: progress; }
+.yo-button[data-pending] .yo-button__content { visibility: hidden; }
+.yo-button__spinner {
+  position: absolute;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: var(--radius-full);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: yo-spin 700ms linear infinite;
+}

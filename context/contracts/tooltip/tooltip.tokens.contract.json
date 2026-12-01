@@ -1,0 +1,361 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.tooltip.tokens",
+  "component": "ds.tooltip",
+  "name": "Tooltip tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Tooltip reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Tooltip/Tooltip.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "tooltip.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "tooltip.background",
+      "type": "color",
+      "value": "{color.background.inverse}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-background-inverse"
+      },
+      "css": "--tooltip-background",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/background",
+        "id": "VariableID:2:442"
+      },
+      "usedBy": [
+        ".yo-tooltip { background }",
+        ".yo-tooltip__arrow svg { fill }"
+      ]
+    },
+    {
+      "name": "tooltip.elevation.blur",
+      "type": "dimension",
+      "value": "{elevation.dropdown.blur}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-dropdown-blur"
+      },
+      "css": "--tooltip-elevation-blur",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/elevation/blur",
+        "id": "VariableID:2:455"
+      },
+      "usedBy": [
+        "via tooltip.elevation"
+      ]
+    },
+    {
+      "name": "tooltip.elevation.color",
+      "type": "color",
+      "value": "{elevation.color}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-color"
+      },
+      "css": "--tooltip-elevation-color",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/elevation/color",
+        "id": "VariableID:2:457"
+      },
+      "usedBy": [
+        "via tooltip.elevation"
+      ]
+    },
+    {
+      "name": "tooltip.elevation.spread",
+      "type": "dimension",
+      "value": "{elevation.dropdown.spread}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-dropdown-spread"
+      },
+      "css": "--tooltip-elevation-spread",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/elevation/spread",
+        "id": "VariableID:2:456"
+      },
+      "usedBy": [
+        "via tooltip.elevation"
+      ]
+    },
+    {
+      "name": "tooltip.elevation.x",
+      "type": "dimension",
+      "value": "{elevation.dropdown.x}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-dropdown-x"
+      },
+      "css": "--tooltip-elevation-x",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/elevation/x",
+        "id": "VariableID:2:453"
+      },
+      "usedBy": [
+        "via tooltip.elevation"
+      ]
+    },
+    {
+      "name": "tooltip.elevation.y",
+      "type": "dimension",
+      "value": "{elevation.dropdown.y}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-dropdown-y"
+      },
+      "css": "--tooltip-elevation-y",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/elevation/y",
+        "id": "VariableID:2:454"
+      },
+      "usedBy": [
+        "via tooltip.elevation"
+      ]
+    },
+    {
+      "name": "tooltip.foreground",
+      "type": "color",
+      "value": "{color.foreground.inverse}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-inverse"
+      },
+      "css": "--tooltip-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/foreground",
+        "id": "VariableID:2:443"
+      },
+      "usedBy": [
+        ".yo-tooltip { color }"
+      ]
+    },
+    {
+      "name": "tooltip.padding-x",
+      "type": "dimension",
+      "value": "{spacing.inset.sm}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inset-sm"
+      },
+      "css": "--tooltip-padding-x",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/padding-x",
+        "id": "VariableID:2:445"
+      },
+      "usedBy": [
+        ".yo-tooltip { padding }"
+      ]
+    },
+    {
+      "name": "tooltip.padding-y",
+      "type": "dimension",
+      "value": "{spacing.inset.xs}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inset-xs"
+      },
+      "css": "--tooltip-padding-y",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/padding-y",
+        "id": "VariableID:2:446"
+      },
+      "usedBy": [
+        ".yo-tooltip { padding }"
+      ]
+    },
+    {
+      "name": "tooltip.radius",
+      "type": "borderRadius",
+      "value": "{radius.control}",
+      "references": {
+        "layer": "semantic",
+        "css": "--radius-control"
+      },
+      "css": "--tooltip-radius",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/radius",
+        "id": "VariableID:2:444"
+      },
+      "usedBy": [
+        ".yo-tooltip { border-radius }"
+      ]
+    },
+    {
+      "name": "tooltip.type.family",
+      "type": "fontFamily",
+      "value": "{type.body.small.family}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-body-small-family"
+      },
+      "css": "--tooltip-type-family",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/type/family",
+        "id": "VariableID:2:447"
+      },
+      "usedBy": [
+        "via tooltip.type"
+      ]
+    },
+    {
+      "name": "tooltip.type.letter-spacing",
+      "type": "letterSpacing",
+      "value": "{type.body.small.letter-spacing}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-body-small-letter-spacing"
+      },
+      "css": "--tooltip-type-letter-spacing",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/type/letter-spacing",
+        "id": "VariableID:2:452"
+      },
+      "usedBy": [
+        ".yo-tooltip { letter-spacing }"
+      ]
+    },
+    {
+      "name": "tooltip.type.line-height",
+      "type": "lineHeight",
+      "value": "{type.body.small.line-height}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-body-small-line-height"
+      },
+      "css": "--tooltip-type-line-height",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/type/line-height",
+        "id": "VariableID:2:449"
+      },
+      "usedBy": [
+        "via tooltip.type"
+      ]
+    },
+    {
+      "name": "tooltip.type.size",
+      "type": "fontSize",
+      "value": "{type.body.small.size}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-body-small-size"
+      },
+      "css": "--tooltip-type-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/type/size",
+        "id": "VariableID:2:448"
+      },
+      "usedBy": [
+        "via tooltip.type"
+      ]
+    },
+    {
+      "name": "tooltip.type.weight",
+      "type": "fontWeight",
+      "value": "{type.body.small.weight}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-body-small-weight"
+      },
+      "css": "--tooltip-type-weight",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "tooltip/type/weight",
+        "id": "VariableID:2:450"
+      },
+      "usedBy": [
+        "via tooltip.type"
+      ]
+    }
+  ],
+  "composites": [
+    {
+      "name": "tooltip.elevation",
+      "css": "--tooltip-elevation",
+      "type": "shadow",
+      "value": {
+        "x": "{tooltip.elevation.x}",
+        "y": "{tooltip.elevation.y}",
+        "blur": "{tooltip.elevation.blur}",
+        "spread": "{tooltip.elevation.spread}",
+        "color": "{tooltip.elevation.color}"
+      },
+      "usedBy": [
+        ".yo-tooltip { box-shadow }"
+      ]
+    },
+    {
+      "name": "tooltip.type",
+      "css": "--tooltip-type",
+      "type": "typography",
+      "value": {
+        "fontWeight": "{tooltip.type.weight}",
+        "fontSize": "{tooltip.type.size}",
+        "lineHeight": "{tooltip.type.line-height}",
+        "fontFamily": "{tooltip.type.family}"
+      },
+      "usedBy": [
+        ".yo-tooltip { font }"
+      ]
+    }
+  ],
+  "directSemantic": [],
+  "directPrimitive": [],
+  "unused": [],
+  "excluded": [
+    {
+      "figma": "tooltip/type/style",
+      "id": "VariableID:2:451",
+      "reason": "Font style name (e.g. \"SemiBold\") is not a valid CSS value; the weight token covers it."
+    }
+  ]
+}

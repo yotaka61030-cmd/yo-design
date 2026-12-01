@@ -1,0 +1,96 @@
+# Select usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: select
+name: Select
+description: >-
+  Chooses one option from a collapsible list, with type-ahead and full keyboard support. It exists so picking one value from a long list takes little space and works with type-ahead and the keyboard.
+metadata:
+  owner: Yo Design
+  tags: [form, selection]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use to choose one value from a list too long to show as radio buttons.
+      - level: should-not
+        statement: Use for a short list where seeing every option helps.
+        alternatives:
+          - to: radiogroup
+        checkedBy: manual
+      - level: must-not
+        statement: Use to show a list of actions.
+        alternatives:
+          - to: menu
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Always set a visible label.
+        checkedBy: manual
+      - level: must
+        statement: IF the value is invalid THEN set isInvalid and an errorMessage.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+      - refs:
+          - to: shared-a11y#touch-target
+            rel: same-as
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: "Keyboard support stays as React Aria provides it: Space / Enter / ↓ (Open), ↑ ↓ (Move), Enter (Select), Esc (Close), Type (Jump to item)."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+            note: WCAG 2.1.1 Keyboard
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: "Use only the props and values in the contract select.contract.json. In code the prop names are: open → isOpen, required → isRequired, invalid → isInvalid, disabled → isDisabled."
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Select from src/components, never from src/components/Select directly.
+        checkedBy: manual
+      - level: must
+        statement: Build options with SelectItem from src/components. Don't use a native select element.
+        checkedBy: assisted
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: hover, focus-visible, open, invalid, disabled"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: radiogroup
+  - to: menu
+refs:
+  - href: ../../src/components/Select/Select.tsx
+    rel: source
+    role: Select source, built on react-aria-components/Select
+  - href: ../../src/components/Select/Select.stories.tsx
+    rel: demo
+    role: Storybook stories (id forms-select)
+specs:
+  - href: ../contracts/select/select.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/select/select.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

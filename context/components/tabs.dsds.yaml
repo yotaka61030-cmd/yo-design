@@ -1,0 +1,84 @@
+# Tabs usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: tabs
+name: Tabs
+description: >-
+  Switches between related panels of content. It exists so related panels of content can share one place on the page and be switched with the keyboard.
+metadata:
+  owner: Yo Design
+  tags: [navigation, layout]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use to switch between related panels of content on the same page.
+      - level: must-not
+        statement: Use to go to another page.
+        alternatives:
+          - to: link
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Every Tab has a matching TabPanel with the same id.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+      - refs:
+          - to: shared-a11y#target-size-min
+            rel: same-as
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: "Keyboard support stays as React Aria provides it: ← → (↑ ↓ vertical) (Move between tabs), Home / End (First / last tab), Tab (Into the panel)."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+            note: WCAG 2.1.1 Keyboard
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: "Use only the props and values in the contract tabs.contract.json. In code the prop names are: disabled → isDisabled."
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Tabs from src/components, never from src/components/Tabs directly.
+        checkedBy: manual
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: hover, focus-visible, selected, disabled"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: link
+refs:
+  - href: ../../src/components/Tabs/Tabs.tsx
+    rel: source
+    role: Tabs source, built on react-aria-components/Tabs
+  - href: ../../src/components/Tabs/Tabs.stories.tsx
+    rel: demo
+    role: Storybook stories (id layout-display-tabs)
+specs:
+  - href: ../contracts/tabs/tabs.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/tabs/tabs.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

@@ -1,0 +1,139 @@
+# Rules shared by every component, in DSDS format
+# Rules in shared are written once, and components link to them with rel: same-as instead of copying the text.
+# Keep the id of every item. Other files link to these ids.
+
+schemaVersion: "0.23.1"
+
+name: Yo Design Guidelines
+
+entries:
+  - kind: entry
+    id: content
+    name: Writing
+    description: >-
+      Voice and wording for on-screen copy. It exists so every page uses the same word for the same thing, and users never have to guess what a button or an error means.
+    metadata:
+      tags: [content]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: A button label starts with a verb that names the result, such as Save, Book a workshop or Download profile.
+            checkedBy: manual
+          - level: must
+            statement: An error the user can fix says how to fix it, such as Use your work email.
+            checkedBy: manual
+          - level: should
+            statement: Use sentence case for headings, labels and buttons.
+            checkedBy: manual
+          - level: should
+            statement: Use short sentences, and avoid jargon the reader doesn't use.
+            checkedBy: manual
+          - level: must-not
+            statement: Write an error that only says Something went wrong or Invalid input, without saying what was wrong.
+            checkedBy: manual
+          - level: must-not
+            statement: Use OK or Submit as a button label. Name the result of the action instead.
+            checkedBy: manual
+      - kind: guidelines
+        for: agent
+        items:
+          - level: must
+            statement: IF the copy language, tone, or a product term isn't decided THEN write NEEDS CLARIFICATION instead of inventing one. The glossary below has no terms yet.
+            checkedBy: assisted
+      # One concept, one word. A definition must say more than the word itself.
+      # NEEDS CLARIFICATION: add the product's agreed terms here, such as the words for workshop, profile and case study.
+
+  - kind: entry
+    id: motion
+    name: Motion and 3D
+    description: >-
+      Rules for animation, scroll effects and 3D scenes. They exist so motion adds polish without making pages slower, harder to use, or uncomfortable for people sensitive to motion.
+    metadata:
+      tags: [motion]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - refs:
+              - to: shared-a11y#reduced-motion
+                rel: same-as
+          - level: must
+            statement: Use the motion components (Reveal, Marquee, TiltCard, Preloader, Scene3D, IsoMachine, CursorTrail) instead of writing new animation code.
+            checkedBy: manual
+          - level: should-not
+            statement: Use more than one full-screen effect (Preloader, IsoMachine, Scene3D hero) on one page.
+            checkedBy: manual
+          - level: must-not
+            statement: Put content the user needs only inside an animated or 3D element.
+            checkedBy: manual
+      - kind: guidelines
+        for: agent
+        items:
+          - level: must
+            statement: IF you write new animation CSS THEN wrap it so it stops under prefers-reduced-motion ELSE use a motion component. The global rule in src/styles/index.css shortens CSS animations, but JavaScript and WebGL motion must check it on their own.
+            checkedBy: assisted
+    uses:
+      - to: reveal
+      - to: marquee
+      - to: tilt-card
+      - to: preloader
+      - to: scene-3d
+      - to: iso-machine
+      - to: cursor-trail
+
+shared:
+  - id: shared-a11y
+    name: Shared accessibility rules
+    description: Accessibility rules every component must pass, written once and linked from every component. Storybook's a11y addon runs axe on every story.
+    sections:
+      - kind: guidelines
+        for: all
+        title: Accessibility
+        tags: [accessibility]
+        items:
+          - id: focus-visible
+            level: must
+            statement: A focus ring in color.focus.ring is visible on keyboard focus, in both Light and Dark themes.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/focus-visible
+                note: WCAG 2.4.7 Focus Visible
+            checkedBy: assisted
+          - id: touch-target
+            level: must
+            statement: The touch target of a standalone control (Button, TextField, Select, Dialog actions) is at least 44px wide and 44px tall.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced
+                note: WCAG 2.5.5 Target Size (Enhanced)
+            checkedBy: manual
+          - id: target-size-min
+            level: must
+            statement: The target of a small control (Checkbox, Radio, Switch, Tab, Link) is at least 24px by 24px, or the control is inline in text.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum
+                note: WCAG 2.5.8 Target Size (Minimum)
+            checkedBy: manual
+          - id: text-contrast
+            level: must
+            statement: Small text has at least 4.5:1 contrast with its background, large text at least 3:1, in Light and Dark.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum
+                note: WCAG 1.4.3 Contrast (Minimum)
+            checkedBy: assisted
+          - id: reduced-motion
+            level: must
+            statement: Under prefers-reduced-motion, animation that moves or scales content stops or is replaced by a fade.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions
+                note: WCAG 2.3.3 Animation from Interactions
+            checkedBy: manual
+          - id: color-not-only
+            level: must-not
+            statement: Use color as the only way to convey meaning. A status or error also needs text or an icon.
+            evidence:
+              - href: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color
+                note: WCAG 1.4.1 Use of Color
+            checkedBy: manual

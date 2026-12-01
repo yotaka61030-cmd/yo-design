@@ -1,0 +1,158 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.badge",
+  "name": "Badge",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "A short status label. Pair color with text so meaning doesn't rely on color alone.",
+  "tokenContract": "./badge.tokens.contract.json",
+  "semantics": {
+    "element": "span"
+  },
+  "props": [
+    {
+      "name": "variant",
+      "description": "Status color.",
+      "type": {
+        "enum": [
+          "success",
+          "warning",
+          "danger",
+          "info"
+        ]
+      },
+      "default": "info",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Variant",
+          "values": {
+            "success": "Success",
+            "warning": "Warning",
+            "danger": "Danger",
+            "info": "Info"
+          }
+        },
+        "code": {
+          "prop": "variant",
+          "dataAttribute": "data-variant"
+        }
+      }
+    },
+    {
+      "name": "dot",
+      "description": "Shows a small dot before the label.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Dot"
+        },
+        "code": {
+          "prop": "dot"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "description": "Icon before the label.",
+      "type": "node",
+      "bindings": {
+        "figma": {
+          "kind": "INSTANCE_SWAP",
+          "property": "Icon"
+        },
+        "code": {
+          "prop": "icon"
+        }
+      }
+    },
+    {
+      "name": "children",
+      "description": "Label text.",
+      "type": "text",
+      "default": "Badge",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "children"
+        }
+      }
+    }
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "background-color": "{badge.{variant}.background}",
+        "color": "{badge.{variant}.foreground}",
+        "border-color": "{badge.{variant}.border}",
+        "border-width": "1px",
+        "padding-inline": "{badge.padding-x}",
+        "padding-block": "{badge.padding-y}",
+        "gap": "{badge.gap}",
+        "border-radius": "{badge.radius}",
+        "font": "{badge.type}",
+        "letter-spacing": "{badge.type.letter-spacing}",
+        "icon-size": "{badge.icon-size}"
+      },
+      "layout": {
+        "display": "inline-flex",
+        "direction": "row",
+        "align": "center"
+      },
+      "parts": {
+        "dot": {
+          "element": "span",
+          "description": "6px circle in the text color.",
+          "tokens": {
+            "size": "6px",
+            "border-radius": "{radius.full}",
+            "background-color": "currentColor"
+          },
+          "visibleWhen": {
+            "prop": "dot"
+          }
+        },
+        "icon": {
+          "element": "svg",
+          "content": {
+            "prop": "icon"
+          },
+          "visibleWhen": {
+            "prop": "icon"
+          }
+        },
+        "label": {
+          "element": "span",
+          "content": {
+            "prop": "children"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA"
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Badge component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Badge",
+      "export": "Badge"
+    },
+    "storybook": {
+      "id": "layout-display-badge"
+    }
+  }
+}

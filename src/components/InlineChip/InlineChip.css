@@ -1,0 +1,10 @@
+.yo-inline-chip {
+  display: inline-flex; align-items: center; gap: 0.25em; vertical-align: 0.08em;
+  padding: 0.04em 0.4em; border: max(1.5px, 0.04em) solid currentColor; border-radius: var(--radius-pill);
+  line-height: 1.05; white-space: nowrap;
+  transition: background-color 200ms, color 200ms;
+}
+.yo-inline-chip[data-solid] { border-color: var(--color-action-primary-default); background: var(--color-action-primary-default); color: var(--color-action-primary-foreground); }
+.yo-inline-chip:hover { background: var(--color-action-primary-default); border-color: var(--color-action-primary-default); color: var(--color-action-primary-foreground); }
+.yo-inline-chip__visual { display: inline-grid; place-items: center; --icon-size: 0.8em; }
+.yo-inline-chip__visual img { width: 1.6em; height: 0.9em; object-fit: cover; border-radius: var(--radius-pill); }

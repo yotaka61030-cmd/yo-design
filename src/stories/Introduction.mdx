@@ -1,0 +1,35 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Yo Design System
+
+A React component library built on **[React Aria Components](https://react-spectrum.adobe.com/react-aria/)** and styled entirely with design tokens exported from the **Yo Design** Figma file.
+
+## Token layers
+
+| Layer | File | What it holds |
+| --- | --- | --- |
+| Primitives | `tokens/primitives.css` | Raw scales — brand, neutral, status colors, spacing, radius, type, elevation |
+| Semantic | `tokens/semantic.css` | Meaning-based tokens with **Light** and **Dark** modes |
+| Component | `tokens/components.css` | Per-component tokens from Figma (button, input, card, dialog, badge, tooltip, icon) |
+| Extended | `src/styles/component-tokens.extended.css` | Component tokens for parts not yet in Figma, built only from semantic tokens |
+
+Components only read **component tokens**, which point at semantic tokens, which point at primitives. Change a value in Figma, re-export, and every component follows.
+
+## Using it
+
+```tsx
+import { Button, TextField, Dialog, DialogTrigger } from "./src/components";
+
+<Button variant="primary">Save</Button>
+```
+
+Importing from `src/components` also loads the token CSS. Set the theme with `data-theme="light"` or `data-theme="dark"` on `<html>` (or any wrapper); without it, the system preference is used.
+
+## In this Storybook
+
+- **Theme** toolbar button (top bar) switches Light / Dark / Side by side.
+- Each component has a **Docs** page with props table, live examples, and a **Tokens** story that lists its tokens and their resolved values.
+- The **Accessibility** panel runs axe checks on every story.
+- **Controls** let you change props live in the Playground story.

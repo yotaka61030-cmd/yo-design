@@ -1,0 +1,61 @@
+# Pattern template in DSDS 0.23 format (a pattern is kind: entry)
+# Copy this file to <pattern-id>.dsds.yaml and replace every value in < >
+# Every pattern should link to at least one page that gets it right (rel: demo)
+
+kind: entry
+id: my-pattern
+name: <pattern name>
+description: >-
+  <what this page or section is>. It exists to <prevent which problem, or give the user what>.
+
+metadata:
+  owner: <owning team>
+  updated: {date: 2026-01-01}
+  tags: [pattern]
+  status: {status: beta}
+
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: must
+        statement: <when to use it>
+        checkedBy: manual
+      - level: should-not
+        statement: <when not to use it, and what to use instead>
+        checkedBy: manual
+
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: <a checkable page rule>
+        checkedBy: manual
+
+  # Edge cases written as IF / THEN for AI
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: IF <edge case> THEN <do this>
+        checkedBy: assisted
+
+  # Parts of the page, top to bottom
+  - kind: definitions
+    for: all
+    context: anatomy
+    items:
+      - term: <part 1>
+        definition: <which component it uses, and what it does>
+
+uses:
+  - to: <id of a component it uses>
+
+refs:
+  - href: <Figma link with node-id>
+    rel: design
+    role: Figma pattern
+  - href: <path to a page that gets it right>
+    rel: demo
+    role: Correct example

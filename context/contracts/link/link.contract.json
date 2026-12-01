@@ -1,0 +1,170 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.link",
+  "name": "Link",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Navigates to another page or section. Use a Button for actions that don't navigate.",
+  "tokenContract": "./link.tokens.contract.json",
+  "semantics": {
+    "element": "a",
+    "role": "link"
+  },
+  "props": [
+    {
+      "name": "variant",
+      "description": "Inline links sit in running text and are underlined; standalone links stand alone and are not.",
+      "type": {
+        "enum": [
+          "inline",
+          "standalone"
+        ]
+      },
+      "default": "inline",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Variant",
+          "values": {
+            "inline": "Inline",
+            "standalone": "Standalone"
+          }
+        },
+        "code": {
+          "prop": "variant",
+          "dataAttribute": "data-variant"
+        }
+      }
+    },
+    {
+      "name": "href",
+      "description": "Destination URL.",
+      "type": "text",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "href"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents interaction and communicates unavailability.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Disabled"
+        },
+        "code": {
+          "prop": "isDisabled",
+          "dataAttribute": "data-disabled"
+        }
+      }
+    },
+    {
+      "name": "children",
+      "description": "Link text.",
+      "type": "text",
+      "default": "Link",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "children"
+        }
+      }
+    },
+    {
+      "name": "onPress",
+      "description": "Called when activated (also for client-side routing).",
+      "type": "event",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "onPress"
+        }
+      }
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "disabled"
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "color": "{link.foreground}",
+        "text-decoration": "underline",
+        "text-underline-offset": "0.2em",
+        "border-radius": "{radius.2}"
+      },
+      "variants": {
+        "variant=standalone": {
+          "text-decoration": "none",
+          "font-weight": "{type.weight.500}"
+        }
+      },
+      "states": {
+        "hover": {
+          "color": "{link.foreground.hover}",
+          "text-decoration": "underline"
+        },
+        "focus-visible": {
+          "outline-color": "{link.focus-ring}",
+          "outline-width": "2px",
+          "outline-offset": "2px"
+        },
+        "disabled": {
+          "color": "{color.foreground.disabled}",
+          "text-decoration": "none",
+          "cursor": "not-allowed"
+        }
+      },
+      "layout": {
+        "display": "inline"
+      },
+      "parts": {
+        "label": {
+          "element": "span",
+          "content": {
+            "prop": "children"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "minHitArea": 24,
+    "keyboard": [
+      [
+        "Enter",
+        "Follow link"
+      ]
+    ],
+    "notes": "Inline links in text are exempt from the target-size minimum (WCAG 2.5.8)."
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Link component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Link",
+      "export": "Link",
+      "primitive": "react-aria-components/Link"
+    },
+    "storybook": {
+      "id": "actions-link"
+    }
+  }
+}

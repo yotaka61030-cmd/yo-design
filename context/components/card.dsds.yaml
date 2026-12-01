@@ -1,0 +1,84 @@
+# Card usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: card
+name: Card
+description: >-
+  Groups related content and actions. It exists so related content and actions read as one group on a raised surface.
+metadata:
+  owner: Yo Design
+  tags: [layout, surface]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use to group related content and actions, such as a service, a case study or a setting group.
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Set as to article or section when the card is a landmark, and li inside a list.
+        checkedBy: manual
+      - level: should
+        statement: Build the content with CardHeader, CardTitle, CardDescription, CardContent and CardFooter.
+        checkedBy: manual
+      - level: must-not
+        statement: Make the whole card clickable. Put a Link or Button inside it instead.
+        checkedBy: manual
+      - level: must-not
+        statement: Put a card inside a card. Use a Separator to divide content inside one card.
+        alternatives:
+          - to: separator
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: Not interactive itself. Put links/buttons inside rather than making the whole card clickable.
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: Use only the props and values in the contract card.contract.json.
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Card from src/components, never from src/components/Card directly.
+        checkedBy: manual
+      - level: must
+        statement: IF choosing between the default and the flat card matters THEN ask a person. NEEDS CLARIFICATION, the system has no rule yet for when to use flat.
+        checkedBy: assisted
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: default only"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: separator
+refs:
+  - href: ../../src/components/Card/Card.tsx
+    rel: source
+    role: Card source, built on plain React
+  - href: ../../src/components/Card/Card.stories.tsx
+    rel: demo
+    role: Storybook stories (id layout-display-card)
+specs:
+  - href: ../contracts/card/card.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/card/card.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

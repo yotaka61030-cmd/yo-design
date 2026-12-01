@@ -1,0 +1,83 @@
+# How tokens combine at page level, in DSDS format
+# Every number comes from tokens. This file only says how to arrange things
+
+schemaVersion: "0.23.1"
+
+name: Yo Design Styles
+
+entries:
+  - kind: entry
+    id: layout
+    name: Layout
+    description: >-
+      Spacing between sections, groups and items, and how pages respond to width. It exists so every page lines content up on the same rhythm, and users don't have to look for things again when they move between pages.
+    metadata:
+      tags: [layout]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: The gap between page sections is a spacing.section token (sm, md or lg). The gap between items in one group is a spacing.stack token.
+            checkedBy: manual
+          - level: must
+            statement: The gap between items in a row is a spacing.inline token. Padding inside a box is a spacing.inset token.
+            checkedBy: manual
+          - level: must-not
+            statement: Put a card inside a card. To divide content inside a card, use a Separator.
+            alternatives:
+              - to: separator
+            checkedBy: manual
+      - kind: guidelines
+        for: agent
+        items:
+          - level: must
+            statement: IF a layout needs a breakpoint THEN ask a person which one to use. NEEDS CLARIFICATION, the system has no breakpoint tokens yet and the code uses 640px, 760px, 900px and 960px in different places.
+            checkedBy: assisted
+    uses:
+      - to: spacing.section.md
+      - to: spacing.stack.default
+      - to: spacing.inline.default
+      - to: spacing.inset.md
+
+  - kind: entry
+    id: elevation
+    name: Elevation
+    description: >-
+      Surface layers and shadows. They say what sits above what, so users can tell which parts float up for a moment and can be closed.
+    metadata:
+      tags: [surface]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: A higher layer only sits on a lower layer.
+            checkedBy: manual
+          - level: must-not
+            statement: Write your own box-shadow or dark-theme shadow. Use an elevation token; the tokens already switch with the theme.
+            checks:
+              - href: ../../scripts/lint-tokens.mjs
+                role: lint
+            checkedBy: automated
+      - kind: definitions
+        for: all
+        context: terms
+        items:
+          - term: Layer 0
+            definition: Page background. color.background.canvas, no shadow.
+          - term: Layer 1
+            definition: Cards, panels and fields. color.background.surface. Card reads its card.elevation.* tokens (none when flat). A page section outside a Card uses elevation.card.
+          - term: Layer 2
+            definition: Popovers, menus and select lists use color.background.raised with elevation.dropdown. Tooltips read their own tooltip.* tokens.
+          - term: Layer 3
+            definition: Dialogs. color.background.raised with the dialog.elevation.* tokens, over color.overlay.scrim. A custom layer at this level uses elevation.dialog.
+    uses:
+      - to: color.background.canvas
+      - to: color.background.surface
+      - to: color.background.raised
+      - to: elevation.card
+      - to: elevation.dropdown
+      - to: elevation.dialog

@@ -1,0 +1,54 @@
+.yo-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: var(--spacing-16);
+  background: var(--dialog-scrim);
+  height: var(--visual-viewport-height, 100vh);
+}
+.yo-dialog-overlay[data-entering] { animation: yo-fade-in 160ms ease-out; }
+.yo-dialog-overlay[data-exiting] { animation: yo-fade-out 120ms ease-in; }
+
+.yo-dialog-modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(var(--visual-viewport-height, 100vh) - 32px);
+  display: flex;
+  border-radius: var(--dialog-radius);
+  background: var(--dialog-background);
+  color: var(--dialog-foreground);
+  box-shadow: var(--dialog-elevation);
+  outline: none;
+}
+.yo-dialog-modal[data-size="sm"] { max-width: 400px; }
+.yo-dialog-modal[data-size="lg"] { max-width: 640px; }
+.yo-dialog-modal[data-entering] { animation: yo-zoom-in 180ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.yo-dialog-modal[data-exiting] { animation: yo-zoom-out 120ms ease-in; }
+
+.yo-dialog {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dialog-gap);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--dialog-padding);
+  overflow: hidden;
+  outline: none;
+}
+.yo-dialog__header { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-inline-relaxed); }
+.yo-dialog__title {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: var(--dialog-title-type);
+  letter-spacing: var(--dialog-title-type-letter-spacing);
+}
+.yo-dialog__close { flex: none; margin: -6px -8px 0 0; color: var(--color-foreground-secondary); }
+/* Only the body scrolls, so the title, × and the actions stay on screen. */
+.yo-dialog__body { flex: 1 1 auto; min-height: 0; overflow: auto; overflow-wrap: anywhere; color: var(--color-foreground-secondary); display: flex; flex-direction: column; gap: var(--spacing-stack-default); }
+.yo-dialog__body > p { margin: 0; }
+.yo-dialog__footer { flex: none; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--spacing-inline-default); }

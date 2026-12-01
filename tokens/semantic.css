@@ -1,0 +1,354 @@
+/*
+ * Yo Design — Tier 2: Semantic
+ * Source: Figma variables collection "02 · Semantic" (modes: Light, Dark)
+ *
+ * Theme switching:
+ *   - Follows the OS setting by default (prefers-color-scheme).
+ *   - Force a theme with <html data-theme="light"> or <html data-theme="dark">.
+ *   - data-theme also works on any subtree.
+ *
+ * Only color tokens change between Light and Dark; everything else is shared.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* color / background */
+  --color-background-canvas: var(--color-neutral-50);
+  --color-background-surface: var(--color-neutral-0);
+  --color-background-raised: var(--color-neutral-0);
+  --color-background-subtle: var(--color-neutral-100);
+  --color-background-inverse: var(--color-neutral-900);
+
+  /* color / foreground */
+  --color-foreground-primary: var(--color-neutral-900);
+  --color-foreground-secondary: var(--color-neutral-600);
+  --color-foreground-muted: var(--color-neutral-500);
+  --color-foreground-disabled: var(--color-neutral-500);
+  --color-foreground-inverse: var(--color-neutral-0);
+  --color-foreground-brand: var(--color-brand-800);
+
+  /* color / border */
+  --color-border-subtle: var(--color-neutral-200);
+  --color-border-default: var(--color-neutral-300);
+  --color-border-strong: var(--color-neutral-500);
+  --color-border-focus: var(--color-brand-800);
+
+  /* color / action */
+  --color-action-primary-default: var(--color-brand-500);
+  --color-action-primary-hover: var(--color-brand-400);
+  --color-action-primary-pressed: var(--color-brand-600);
+  --color-action-primary-foreground: var(--color-neutral-950);
+  --color-action-secondary-default: var(--color-neutral-100);
+  --color-action-secondary-hover: var(--color-neutral-200);
+  --color-action-secondary-pressed: var(--color-neutral-300);
+  --color-action-secondary-foreground: var(--color-neutral-900);
+  --color-action-disabled-background: var(--color-neutral-200);
+  --color-action-disabled-foreground: var(--color-neutral-600);
+  --color-action-link-default: var(--color-brand-800);
+  --color-action-link-hover: var(--color-brand-900);
+
+  /* color / selection, focus, overlay */
+  --color-selection-background: var(--color-brand-100);
+  --color-selection-foreground: var(--color-brand-900);
+  --color-focus-ring: var(--color-brand-800);
+  --color-overlay-scrim: var(--color-overlay);
+  /* color/transparent → same name as primitive, already defined */
+
+  /* color / status */
+  --color-status-success-surface: var(--color-success-50);
+  --color-status-success-foreground: var(--color-success-700);
+  --color-status-success-border: var(--color-success-700);
+  --color-status-success-solid: var(--color-success-700);
+  --color-status-success-on-solid: var(--color-neutral-0);
+  --color-status-warning-surface: var(--color-warning-50);
+  --color-status-warning-foreground: var(--color-warning-700);
+  --color-status-warning-border: var(--color-warning-700);
+  --color-status-warning-solid: var(--color-warning-700);
+  --color-status-warning-on-solid: var(--color-neutral-0);
+  --color-status-danger-surface: var(--color-danger-50);
+  --color-status-danger-foreground: var(--color-danger-700);
+  --color-status-danger-border: var(--color-danger-700);
+  --color-status-danger-solid: var(--color-danger-700);
+  --color-status-danger-on-solid: var(--color-neutral-0);
+  --color-status-info-surface: var(--color-info-50);
+  --color-status-info-foreground: var(--color-info-700);
+  --color-status-info-border: var(--color-info-700);
+  --color-status-info-solid: var(--color-info-700);
+  --color-status-info-on-solid: var(--color-neutral-0);
+
+  /* spacing */
+  --spacing-none: var(--spacing-0);
+
+  --spacing-inline-tight: var(--spacing-4);
+  --spacing-inline-default: var(--spacing-8);
+  --spacing-inline-relaxed: var(--spacing-12);
+
+  --spacing-stack-tight: var(--spacing-8);
+  --spacing-stack-default: var(--spacing-16);
+  --spacing-stack-relaxed: var(--spacing-24);
+
+  --spacing-inset-xs: var(--spacing-8);
+  --spacing-inset-sm: var(--spacing-12);
+  --spacing-inset-md: var(--spacing-16);
+  --spacing-inset-lg: var(--spacing-24);
+  --spacing-inset-xl: var(--spacing-32);
+
+  --spacing-section-sm: var(--spacing-32);
+  --spacing-section-md: var(--spacing-48);
+  --spacing-section-lg: var(--spacing-64);
+
+  --spacing-control-padding-x-sm: var(--spacing-12);
+  --spacing-control-padding-x-md: var(--spacing-16);
+  --spacing-control-padding-x-lg: var(--spacing-20);
+  --spacing-control-padding-y-sm: var(--spacing-8);
+  --spacing-control-padding-y-md: var(--spacing-12);
+  --spacing-control-padding-y-lg: var(--spacing-16);
+
+  /* radius */
+  --radius-none: var(--radius-0);
+  --radius-control: var(--radius-8);
+  --radius-card: var(--radius-12);
+  --radius-dialog: var(--radius-16);
+  --radius-popover: var(--radius-12);
+  --radius-badge: var(--radius-full);
+  --radius-pill: var(--radius-full);
+
+  /* type / display */
+  --type-display-family: var(--type-family-sans);
+  --type-display-size: var(--type-size-48);
+  --type-display-line-height: var(--type-line-height-64);
+  --type-display-weight: var(--type-weight-600);
+  --type-display-letter-spacing: var(--type-letter-spacing-tight);
+
+  /* type / heading */
+  --type-heading-h1-family: var(--type-family-sans);
+  --type-heading-h1-size: var(--type-size-40);
+  --type-heading-h1-line-height: var(--type-line-height-56);
+  --type-heading-h1-weight: var(--type-weight-600);
+  --type-heading-h1-letter-spacing: var(--type-letter-spacing-tight);
+
+  --type-heading-h2-family: var(--type-family-sans);
+  --type-heading-h2-size: var(--type-size-32);
+  --type-heading-h2-line-height: var(--type-line-height-48);
+  --type-heading-h2-weight: var(--type-weight-600);
+  --type-heading-h2-letter-spacing: var(--type-letter-spacing-tight);
+
+  --type-heading-h3-family: var(--type-family-sans);
+  --type-heading-h3-size: var(--type-size-24);
+  --type-heading-h3-line-height: var(--type-line-height-32);
+  --type-heading-h3-weight: var(--type-weight-600);
+  --type-heading-h3-letter-spacing: var(--type-letter-spacing-normal);
+
+  --type-heading-h4-family: var(--type-family-sans);
+  --type-heading-h4-size: var(--type-size-20);
+  --type-heading-h4-line-height: var(--type-line-height-28);
+  --type-heading-h4-weight: var(--type-weight-600);
+  --type-heading-h4-letter-spacing: var(--type-letter-spacing-normal);
+
+  /* type / body */
+  --type-body-large-family: var(--type-family-sans);
+  --type-body-large-size: var(--type-size-18);
+  --type-body-large-line-height: var(--type-line-height-28);
+  --type-body-large-weight: var(--type-weight-400);
+  --type-body-large-letter-spacing: var(--type-letter-spacing-normal);
+
+  --type-body-default-family: var(--type-family-sans);
+  --type-body-default-size: var(--type-size-16);
+  --type-body-default-line-height: var(--type-line-height-24);
+  --type-body-default-weight: var(--type-weight-400);
+  --type-body-default-letter-spacing: var(--type-letter-spacing-normal);
+
+  --type-body-small-family: var(--type-family-sans);
+  --type-body-small-size: var(--type-size-14);
+  --type-body-small-line-height: var(--type-line-height-20);
+  --type-body-small-weight: var(--type-weight-400);
+  --type-body-small-letter-spacing: var(--type-letter-spacing-normal);
+
+  /* type / label */
+  --type-label-default-family: var(--type-family-sans);
+  --type-label-default-size: var(--type-size-14);
+  --type-label-default-line-height: var(--type-line-height-20);
+  --type-label-default-weight: var(--type-weight-500);
+  --type-label-default-letter-spacing: var(--type-letter-spacing-normal);
+
+  --type-label-small-family: var(--type-family-sans);
+  --type-label-small-size: var(--type-size-12);
+  --type-label-small-line-height: var(--type-line-height-16);
+  --type-label-small-weight: var(--type-weight-500);
+  --type-label-small-letter-spacing: var(--type-letter-spacing-normal);
+
+  /* type / caption */
+  --type-caption-family: var(--type-family-sans);
+  --type-caption-size: var(--type-size-12);
+  --type-caption-line-height: var(--type-line-height-20);
+  --type-caption-weight: var(--type-weight-400);
+  --type-caption-letter-spacing: var(--type-letter-spacing-normal);
+
+  /* type / button */
+  --type-button-family: var(--type-family-sans);
+  --type-button-size: var(--type-size-14);
+  --type-button-line-height: var(--type-line-height-20);
+  --type-button-weight: var(--type-weight-600);
+  --type-button-letter-spacing: var(--type-letter-spacing-normal);
+
+  /* elevation (shadow parts) */
+  --elevation-none-x: var(--elevation-0-x);
+  --elevation-none-y: var(--elevation-0-y);
+  --elevation-none-blur: var(--elevation-0-blur);
+  --elevation-none-spread: var(--elevation-0-spread);
+
+  --elevation-subtle-x: var(--elevation-1-x);
+  --elevation-subtle-y: var(--elevation-1-y);
+  --elevation-subtle-blur: var(--elevation-1-blur);
+  --elevation-subtle-spread: var(--elevation-1-spread);
+
+  --elevation-card-x: var(--elevation-2-x);
+  --elevation-card-y: var(--elevation-2-y);
+  --elevation-card-blur: var(--elevation-2-blur);
+  --elevation-card-spread: var(--elevation-2-spread);
+
+  --elevation-dropdown-x: var(--elevation-3-x);
+  --elevation-dropdown-y: var(--elevation-3-y);
+  --elevation-dropdown-blur: var(--elevation-3-blur);
+  --elevation-dropdown-spread: var(--elevation-3-spread);
+
+  --elevation-dialog-x: var(--elevation-4-x);
+  --elevation-dialog-y: var(--elevation-4-y);
+  --elevation-dialog-blur: var(--elevation-4-blur);
+  --elevation-dialog-spread: var(--elevation-4-spread);
+
+  --elevation-toast-x: var(--elevation-5-x);
+  --elevation-toast-y: var(--elevation-5-y);
+  --elevation-toast-blur: var(--elevation-5-blur);
+  --elevation-toast-spread: var(--elevation-5-spread);
+
+  --elevation-color: var(--color-shadow);
+
+  /* icon (icon/family + icon/style → same names as primitives, already defined) */
+  --icon-size-small: var(--icon-size-16);
+  --icon-size-default: var(--icon-size-20);
+  --icon-size-large: var(--icon-size-24);
+  --icon-size-hero: var(--icon-size-32);
+
+  /* composite: `font` shorthand values  (usage: font: var(--type-heading-h1);) */
+  --type-display: var(--type-display-weight) var(--type-display-size)/var(--type-display-line-height) var(--type-display-family);
+  --type-heading-h1: var(--type-heading-h1-weight) var(--type-heading-h1-size)/var(--type-heading-h1-line-height) var(--type-heading-h1-family);
+  --type-heading-h2: var(--type-heading-h2-weight) var(--type-heading-h2-size)/var(--type-heading-h2-line-height) var(--type-heading-h2-family);
+  --type-heading-h3: var(--type-heading-h3-weight) var(--type-heading-h3-size)/var(--type-heading-h3-line-height) var(--type-heading-h3-family);
+  --type-heading-h4: var(--type-heading-h4-weight) var(--type-heading-h4-size)/var(--type-heading-h4-line-height) var(--type-heading-h4-family);
+  --type-body-large: var(--type-body-large-weight) var(--type-body-large-size)/var(--type-body-large-line-height) var(--type-body-large-family);
+  --type-body-default: var(--type-body-default-weight) var(--type-body-default-size)/var(--type-body-default-line-height) var(--type-body-default-family);
+  --type-body-small: var(--type-body-small-weight) var(--type-body-small-size)/var(--type-body-small-line-height) var(--type-body-small-family);
+  --type-label-default: var(--type-label-default-weight) var(--type-label-default-size)/var(--type-label-default-line-height) var(--type-label-default-family);
+  --type-label-small: var(--type-label-small-weight) var(--type-label-small-size)/var(--type-label-small-line-height) var(--type-label-small-family);
+  --type-caption: var(--type-caption-weight) var(--type-caption-size)/var(--type-caption-line-height) var(--type-caption-family);
+  --type-button: var(--type-button-weight) var(--type-button-size)/var(--type-button-line-height) var(--type-button-family);
+
+  /* composite: box-shadow values  (usage: box-shadow: var(--elevation-card);) */
+  --elevation-none: var(--elevation-none-x) var(--elevation-none-y) var(--elevation-none-blur) var(--elevation-none-spread) var(--elevation-color);
+  --elevation-subtle: var(--elevation-subtle-x) var(--elevation-subtle-y) var(--elevation-subtle-blur) var(--elevation-subtle-spread) var(--elevation-color);
+  --elevation-card: var(--elevation-card-x) var(--elevation-card-y) var(--elevation-card-blur) var(--elevation-card-spread) var(--elevation-color);
+  --elevation-dropdown: var(--elevation-dropdown-x) var(--elevation-dropdown-y) var(--elevation-dropdown-blur) var(--elevation-dropdown-spread) var(--elevation-color);
+  --elevation-dialog: var(--elevation-dialog-x) var(--elevation-dialog-y) var(--elevation-dialog-blur) var(--elevation-dialog-spread) var(--elevation-color);
+  --elevation-toast: var(--elevation-toast-x) var(--elevation-toast-y) var(--elevation-toast-blur) var(--elevation-toast-spread) var(--elevation-color);
+}
+
+/* ---------- Dark mode (only tokens that differ from Light) ---------- */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background-canvas: var(--color-neutral-950);
+  --color-background-surface: var(--color-neutral-900);
+  --color-background-raised: var(--color-neutral-800);
+  --color-background-subtle: var(--color-neutral-800);
+  --color-background-inverse: var(--color-neutral-0);
+
+  --color-foreground-primary: var(--color-neutral-50);
+  --color-foreground-secondary: var(--color-neutral-300);
+  --color-foreground-muted: var(--color-neutral-400);
+  --color-foreground-disabled: var(--color-neutral-400);
+  --color-foreground-inverse: var(--color-neutral-900);
+  --color-foreground-brand: var(--color-brand-300);
+
+  --color-border-subtle: var(--color-neutral-800);
+  --color-border-default: var(--color-neutral-700);
+  --color-border-focus: var(--color-brand-300);
+
+  --color-action-secondary-default: var(--color-neutral-800);
+  --color-action-secondary-hover: var(--color-neutral-700);
+  --color-action-secondary-pressed: var(--color-neutral-600);
+  --color-action-secondary-foreground: var(--color-neutral-50);
+  --color-action-disabled-background: var(--color-neutral-800);
+  --color-action-disabled-foreground: var(--color-neutral-400);
+  --color-action-link-default: var(--color-brand-300);
+  --color-action-link-hover: var(--color-brand-200);
+
+  --color-selection-background: var(--color-brand-950);
+  --color-selection-foreground: var(--color-brand-100);
+  --color-focus-ring: var(--color-brand-300);
+
+  --color-status-success-surface: var(--color-success-950);
+  --color-status-success-foreground: var(--color-success-300);
+  --color-status-success-border: var(--color-success-300);
+  --color-status-warning-surface: var(--color-warning-950);
+  --color-status-warning-foreground: var(--color-warning-300);
+  --color-status-warning-border: var(--color-warning-300);
+  --color-status-danger-surface: var(--color-danger-950);
+  --color-status-danger-foreground: var(--color-danger-300);
+  --color-status-danger-border: var(--color-danger-300);
+  --color-status-info-surface: var(--color-info-950);
+  --color-status-info-foreground: var(--color-info-300);
+  --color-status-info-border: var(--color-info-300);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-background-canvas: var(--color-neutral-950);
+    --color-background-surface: var(--color-neutral-900);
+    --color-background-raised: var(--color-neutral-800);
+    --color-background-subtle: var(--color-neutral-800);
+    --color-background-inverse: var(--color-neutral-0);
+
+    --color-foreground-primary: var(--color-neutral-50);
+    --color-foreground-secondary: var(--color-neutral-300);
+    --color-foreground-muted: var(--color-neutral-400);
+    --color-foreground-disabled: var(--color-neutral-400);
+    --color-foreground-inverse: var(--color-neutral-900);
+    --color-foreground-brand: var(--color-brand-300);
+
+    --color-border-subtle: var(--color-neutral-800);
+    --color-border-default: var(--color-neutral-700);
+    --color-border-focus: var(--color-brand-300);
+
+    --color-action-secondary-default: var(--color-neutral-800);
+    --color-action-secondary-hover: var(--color-neutral-700);
+    --color-action-secondary-pressed: var(--color-neutral-600);
+    --color-action-secondary-foreground: var(--color-neutral-50);
+    --color-action-disabled-background: var(--color-neutral-800);
+    --color-action-disabled-foreground: var(--color-neutral-400);
+    --color-action-link-default: var(--color-brand-300);
+    --color-action-link-hover: var(--color-brand-200);
+
+    --color-selection-background: var(--color-brand-950);
+    --color-selection-foreground: var(--color-brand-100);
+    --color-focus-ring: var(--color-brand-300);
+
+    --color-status-success-surface: var(--color-success-950);
+    --color-status-success-foreground: var(--color-success-300);
+    --color-status-success-border: var(--color-success-300);
+    --color-status-warning-surface: var(--color-warning-950);
+    --color-status-warning-foreground: var(--color-warning-300);
+    --color-status-warning-border: var(--color-warning-300);
+    --color-status-danger-surface: var(--color-danger-950);
+    --color-status-danger-foreground: var(--color-danger-300);
+    --color-status-danger-border: var(--color-danger-300);
+    --color-status-info-surface: var(--color-info-950);
+    --color-status-info-foreground: var(--color-info-300);
+    --color-status-info-border: var(--color-info-300);
+  }
+}

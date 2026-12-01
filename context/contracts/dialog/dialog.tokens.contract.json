@@ -1,0 +1,417 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.dialog.tokens",
+  "component": "ds.dialog",
+  "name": "Dialog tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Dialog reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Dialog/Dialog.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "dialog.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "dialog.background",
+      "type": "color",
+      "value": "{color.background.raised}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-background-raised"
+      },
+      "css": "--dialog-background",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/background",
+        "id": "VariableID:2:402"
+      },
+      "usedBy": [
+        ".yo-dialog-modal { background }"
+      ]
+    },
+    {
+      "name": "dialog.elevation.blur",
+      "type": "dimension",
+      "value": "{elevation.dialog.blur}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-dialog-blur"
+      },
+      "css": "--dialog-elevation-blur",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/elevation/blur",
+        "id": "VariableID:2:416"
+      },
+      "usedBy": [
+        "via dialog.elevation"
+      ]
+    },
+    {
+      "name": "dialog.elevation.color",
+      "type": "color",
+      "value": "{elevation.color}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-color"
+      },
+      "css": "--dialog-elevation-color",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/elevation/color",
+        "id": "VariableID:2:418"
+      },
+      "usedBy": [
+        "via dialog.elevation"
+      ]
+    },
+    {
+      "name": "dialog.elevation.spread",
+      "type": "dimension",
+      "value": "{elevation.dialog.spread}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-dialog-spread"
+      },
+      "css": "--dialog-elevation-spread",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/elevation/spread",
+        "id": "VariableID:2:417"
+      },
+      "usedBy": [
+        "via dialog.elevation"
+      ]
+    },
+    {
+      "name": "dialog.elevation.x",
+      "type": "dimension",
+      "value": "{elevation.dialog.x}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-dialog-x"
+      },
+      "css": "--dialog-elevation-x",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/elevation/x",
+        "id": "VariableID:2:414"
+      },
+      "usedBy": [
+        "via dialog.elevation"
+      ]
+    },
+    {
+      "name": "dialog.elevation.y",
+      "type": "dimension",
+      "value": "{elevation.dialog.y}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-dialog-y"
+      },
+      "css": "--dialog-elevation-y",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/elevation/y",
+        "id": "VariableID:2:415"
+      },
+      "usedBy": [
+        "via dialog.elevation"
+      ]
+    },
+    {
+      "name": "dialog.foreground",
+      "type": "color",
+      "value": "{color.foreground.primary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-primary"
+      },
+      "css": "--dialog-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/foreground",
+        "id": "VariableID:2:403"
+      },
+      "usedBy": [
+        ".yo-dialog-modal { color }"
+      ]
+    },
+    {
+      "name": "dialog.gap",
+      "type": "dimension",
+      "value": "{spacing.stack.relaxed}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-stack-relaxed"
+      },
+      "css": "--dialog-gap",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/gap",
+        "id": "VariableID:2:407"
+      },
+      "usedBy": [
+        ".yo-dialog { gap }"
+      ]
+    },
+    {
+      "name": "dialog.padding",
+      "type": "dimension",
+      "value": "{spacing.inset.lg}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inset-lg"
+      },
+      "css": "--dialog-padding",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/padding",
+        "id": "VariableID:2:406"
+      },
+      "usedBy": [
+        ".yo-dialog { padding }"
+      ]
+    },
+    {
+      "name": "dialog.radius",
+      "type": "borderRadius",
+      "value": "{radius.dialog}",
+      "references": {
+        "layer": "semantic",
+        "css": "--radius-dialog"
+      },
+      "css": "--dialog-radius",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/radius",
+        "id": "VariableID:2:405"
+      },
+      "usedBy": [
+        ".yo-dialog-modal { border-radius }"
+      ]
+    },
+    {
+      "name": "dialog.scrim",
+      "type": "color",
+      "value": "{color.overlay.scrim}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-overlay-scrim"
+      },
+      "css": "--dialog-scrim",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/scrim",
+        "id": "VariableID:2:404"
+      },
+      "usedBy": [
+        ".yo-dialog-overlay { background }"
+      ]
+    },
+    {
+      "name": "dialog.title.type.family",
+      "type": "fontFamily",
+      "value": "{type.heading.h3.family}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-heading-h3-family"
+      },
+      "css": "--dialog-title-type-family",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/title/type/family",
+        "id": "VariableID:2:408"
+      },
+      "usedBy": [
+        "via dialog.title.type"
+      ]
+    },
+    {
+      "name": "dialog.title.type.letter-spacing",
+      "type": "letterSpacing",
+      "value": "{type.heading.h3.letter-spacing}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-heading-h3-letter-spacing"
+      },
+      "css": "--dialog-title-type-letter-spacing",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/title/type/letter-spacing",
+        "id": "VariableID:2:413"
+      },
+      "usedBy": [
+        ".yo-dialog__title { letter-spacing }"
+      ]
+    },
+    {
+      "name": "dialog.title.type.line-height",
+      "type": "lineHeight",
+      "value": "{type.heading.h3.line-height}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-heading-h3-line-height"
+      },
+      "css": "--dialog-title-type-line-height",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/title/type/line-height",
+        "id": "VariableID:2:410"
+      },
+      "usedBy": [
+        "via dialog.title.type"
+      ]
+    },
+    {
+      "name": "dialog.title.type.size",
+      "type": "fontSize",
+      "value": "{type.heading.h3.size}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-heading-h3-size"
+      },
+      "css": "--dialog-title-type-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/title/type/size",
+        "id": "VariableID:2:409"
+      },
+      "usedBy": [
+        "via dialog.title.type"
+      ]
+    },
+    {
+      "name": "dialog.title.type.weight",
+      "type": "fontWeight",
+      "value": "{type.heading.h3.weight}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-heading-h3-weight"
+      },
+      "css": "--dialog-title-type-weight",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "dialog/title/type/weight",
+        "id": "VariableID:2:411"
+      },
+      "usedBy": [
+        "via dialog.title.type"
+      ]
+    }
+  ],
+  "composites": [
+    {
+      "name": "dialog.elevation",
+      "css": "--dialog-elevation",
+      "type": "shadow",
+      "value": {
+        "x": "{dialog.elevation.x}",
+        "y": "{dialog.elevation.y}",
+        "blur": "{dialog.elevation.blur}",
+        "spread": "{dialog.elevation.spread}",
+        "color": "{dialog.elevation.color}"
+      },
+      "usedBy": [
+        ".yo-dialog-modal { box-shadow }"
+      ]
+    },
+    {
+      "name": "dialog.title.type",
+      "css": "--dialog-title-type",
+      "type": "typography",
+      "value": {
+        "fontWeight": "{dialog.title.type.weight}",
+        "fontSize": "{dialog.title.type.size}",
+        "lineHeight": "{dialog.title.type.line-height}",
+        "fontFamily": "{dialog.title.type.family}"
+      },
+      "usedBy": [
+        ".yo-dialog__title { font }"
+      ]
+    }
+  ],
+  "directSemantic": [
+    {
+      "name": "color.foreground.secondary",
+      "css": "--color-foreground-secondary",
+      "usedBy": [
+        ".yo-dialog__close { color }",
+        ".yo-dialog__body { color }"
+      ]
+    },
+    {
+      "name": "spacing.inline.default",
+      "css": "--spacing-inline-default",
+      "usedBy": [
+        ".yo-dialog__footer { gap }"
+      ]
+    },
+    {
+      "name": "spacing.inline.relaxed",
+      "css": "--spacing-inline-relaxed",
+      "usedBy": [
+        ".yo-dialog__header { gap }"
+      ]
+    },
+    {
+      "name": "spacing.stack.default",
+      "css": "--spacing-stack-default",
+      "usedBy": [
+        ".yo-dialog__body { gap }"
+      ]
+    }
+  ],
+  "directPrimitive": [
+    {
+      "name": "spacing.16",
+      "css": "--spacing-16",
+      "usedBy": [
+        ".yo-dialog-overlay { padding }"
+      ]
+    }
+  ],
+  "unused": [],
+  "excluded": [
+    {
+      "figma": "dialog/title/type/style",
+      "id": "VariableID:2:412",
+      "reason": "Font style name (e.g. \"SemiBold\") is not a valid CSS value; the weight token covers it."
+    }
+  ]
+}

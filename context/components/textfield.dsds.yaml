@@ -1,0 +1,98 @@
+# TextField usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: textfield
+name: TextField
+description: >-
+  Single- or multi-line text input with a label, help text and validation. It exists so users always see what to enter, get help before they type, and see what to fix after.
+metadata:
+  owner: Yo Design
+  tags: [form, input]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use for free text such as a name, email or message. Set multiline for text longer than one line.
+      - level: must-not
+        statement: Use when the user picks from a fixed list of options.
+        alternatives:
+          - to: select
+          - to: radiogroup
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Always set a visible label.
+        checkedBy: manual
+      - level: must
+        statement: IF the value is invalid THEN set isInvalid and an errorMessage that says how to fix it.
+        checkedBy: manual
+      - level: should
+        statement: Use description for the expected format, such as Work email only.
+        checkedBy: manual
+      - level: must-not
+        statement: Use the placeholder in place of a label.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+      - refs:
+          - to: shared-a11y#touch-target
+            rel: same-as
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: "Keyboard support stays as React Aria provides it: Tab (Move focus in / out)."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+            note: WCAG 2.1.1 Keyboard
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: "Use only the props and values in the contract textfield.contract.json. In code the prop names are: required → isRequired, invalid → isInvalid, disabled → isDisabled, readOnly → isReadOnly."
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import TextField from src/components, never from src/components/TextField directly.
+        checkedBy: manual
+      - level: must
+        statement: Use the field parts from the TextField (label, description, errorMessage). Don't place Label, Description or FieldError by hand around a raw input.
+        checkedBy: assisted
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: hover, focus, invalid, disabled, read-only"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: select
+  - to: radiogroup
+refs:
+  - href: ../../src/components/TextField/TextField.tsx
+    rel: source
+    role: TextField source, built on react-aria-components/TextField
+  - href: ../../src/components/TextField/TextField.stories.tsx
+    rel: demo
+    role: Storybook stories (id forms-textfield)
+specs:
+  - href: ../contracts/textfield/textfield.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/textfield/textfield.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

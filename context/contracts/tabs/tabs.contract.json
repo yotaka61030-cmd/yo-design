@@ -1,0 +1,249 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.tabs",
+  "name": "Tabs",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Switches between related panels of content.",
+  "tokenContract": "./tabs.tokens.contract.json",
+  "semantics": {
+    "element": "div",
+    "role": "tablist + tabpanel"
+  },
+  "props": [
+    {
+      "name": "orientation",
+      "description": "Tabs in a row above the panel, or a column beside it.",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "horizontal",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Orientation",
+          "values": {
+            "horizontal": "Horizontal",
+            "vertical": "Vertical"
+          }
+        },
+        "code": {
+          "prop": "orientation",
+          "dataAttribute": "data-orientation"
+        }
+      }
+    },
+    {
+      "name": "selectedKey",
+      "description": "Id of the selected tab (controlled). Use defaultSelectedKey for uncontrolled.",
+      "type": "text",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "selectedKey"
+        }
+      }
+    },
+    {
+      "name": "disabledKeys",
+      "description": "Ids of tabs that can't be selected.",
+      "type": "node",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "disabledKeys"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents interaction and communicates unavailability.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Disabled"
+        },
+        "code": {
+          "prop": "isDisabled",
+          "dataAttribute": "data-disabled"
+        }
+      }
+    },
+    {
+      "name": "onSelectionChange",
+      "description": "Called with the newly selected tab id.",
+      "type": "event",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "onSelectionChange"
+        }
+      }
+    }
+  ],
+  "subcomponents": [
+    {
+      "name": "TabList",
+      "element": "div",
+      "role": "tablist",
+      "props": [
+        "aria-label",
+        "children"
+      ]
+    },
+    {
+      "name": "Tab",
+      "element": "div",
+      "role": "tab",
+      "props": [
+        "id",
+        "children",
+        "isDisabled"
+      ]
+    },
+    {
+      "name": "TabPanel",
+      "element": "div",
+      "role": "tabpanel",
+      "props": [
+        "id",
+        "children"
+      ]
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "selected",
+    "disabled"
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "gap": "{spacing.stack.default}"
+      },
+      "variants": {
+        "orientation=vertical": {
+          "direction": "row"
+        }
+      },
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "parts": {
+        "tabList": {
+          "element": "div",
+          "tokens": {
+            "gap": "{tabs.gap}",
+            "border-bottom-color": "{tabs.border}",
+            "border-bottom-width": "1px"
+          },
+          "variants": {
+            "orientation=vertical": {
+              "gap": "0",
+              "border-inline-end-color": "{tabs.border}"
+            }
+          }
+        },
+        "tab": {
+          "element": "div",
+          "description": "One Tab.",
+          "tokens": {
+            "padding-block": "{tabs.padding-y}",
+            "font": "{type.label.default}",
+            "color": "{tabs.foreground}"
+          },
+          "states": {
+            "hover": {
+              "color": "{tabs.foreground.hover}"
+            },
+            "selected": {
+              "color": "{tabs.foreground.selected}"
+            },
+            "focus-visible": {
+              "outline-color": "{color.focus.ring}",
+              "outline-width": "2px",
+              "outline-offset": "2px",
+              "border-radius": "{radius.4}"
+            },
+            "disabled": {
+              "color": "{color.foreground.disabled}"
+            }
+          },
+          "variants": {
+            "orientation=vertical": {
+              "padding": "{spacing.8} {spacing.16} {spacing.8} 0"
+            }
+          }
+        },
+        "indicator": {
+          "element": "::after",
+          "description": "2px bar under (or beside) the selected tab.",
+          "tokens": {
+            "background-color": "{tabs.indicator}",
+            "height": "2px",
+            "border-radius": "{radius.full}"
+          },
+          "visibleWhen": {
+            "state": "selected"
+          }
+        },
+        "panel": {
+          "element": "div",
+          "states": {
+            "focus-visible": {
+              "outline-color": "{color.focus.ring}",
+              "outline-width": "2px",
+              "outline-offset": "4px"
+            }
+          },
+          "tokens": {
+            "border-radius": "{radius.4}"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "minHitArea": 24,
+    "keyboard": [
+      [
+        "← → (↑ ↓ vertical)",
+        "Move between tabs"
+      ],
+      [
+        "Home / End",
+        "First / last tab"
+      ],
+      [
+        "Tab",
+        "Into the panel"
+      ]
+    ]
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Tabs component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Tabs",
+      "export": "Tabs",
+      "primitive": "react-aria-components/Tabs"
+    },
+    "storybook": {
+      "id": "layout-display-tabs"
+    }
+  }
+}

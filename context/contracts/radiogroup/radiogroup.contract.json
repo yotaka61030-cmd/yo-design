@@ -1,0 +1,339 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.radiogroup",
+  "name": "RadioGroup",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Picks exactly one option from a short list. Arrow keys move between options.",
+  "tokenContract": "./radiogroup.tokens.contract.json",
+  "semantics": {
+    "element": "div",
+    "role": "radiogroup"
+  },
+  "props": [
+    {
+      "name": "label",
+      "description": "Visible label, linked to the control with aria-labelledby.",
+      "type": "text",
+      "default": "Label",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "label"
+        }
+      }
+    },
+    {
+      "name": "description",
+      "description": "Helper text under the control, linked with aria-describedby.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Description"
+        },
+        "code": {
+          "prop": "description"
+        }
+      }
+    },
+    {
+      "name": "errorMessage",
+      "description": "Shown under the control when invalid.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Error message"
+        },
+        "code": {
+          "prop": "errorMessage"
+        }
+      }
+    },
+    {
+      "name": "orientation",
+      "description": "Stack options vertically or in a row.",
+      "type": {
+        "enum": [
+          "vertical",
+          "horizontal"
+        ]
+      },
+      "default": "vertical",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Orientation",
+          "values": {
+            "vertical": "Vertical",
+            "horizontal": "Horizontal"
+          }
+        },
+        "code": {
+          "prop": "orientation",
+          "dataAttribute": "data-orientation"
+        }
+      }
+    },
+    {
+      "name": "value",
+      "description": "Selected option (controlled). Use defaultValue for uncontrolled.",
+      "type": "text",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "value"
+        }
+      }
+    },
+    {
+      "name": "required",
+      "description": "Marks the field as required and adds an asterisk to the label.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Required"
+        },
+        "code": {
+          "prop": "isRequired",
+          "dataAttribute": "data-required"
+        }
+      }
+    },
+    {
+      "name": "invalid",
+      "description": "Shows the error styling and message. Also set automatically by native validation.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Invalid"
+        },
+        "code": {
+          "prop": "isInvalid",
+          "dataAttribute": "data-invalid"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents interaction and communicates unavailability.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Disabled"
+        },
+        "code": {
+          "prop": "isDisabled",
+          "dataAttribute": "data-disabled"
+        }
+      }
+    },
+    {
+      "name": "onChange",
+      "description": "Called with the newly selected value.",
+      "type": "event",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "onChange"
+        }
+      }
+    }
+  ],
+  "subcomponents": [
+    {
+      "name": "Radio",
+      "element": "label > input[type=radio]",
+      "role": "radio",
+      "props": [
+        "value",
+        "children",
+        "isDisabled"
+      ]
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "selected",
+    "invalid",
+    "disabled"
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "gap": "{spacing.stack.tight}"
+      },
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "parts": {
+        "label": {
+          "element": "label",
+          "content": {
+            "prop": "label"
+          },
+          "tokens": {
+            "font": "{input.label.type}",
+            "color": "{input.label}",
+            "letter-spacing": "{input.label.type.letter-spacing}"
+          }
+        },
+        "requiredMark": {
+          "element": "span",
+          "description": "Asterisk after the label.",
+          "tokens": {
+            "color": "{color.status.danger.foreground}"
+          },
+          "visibleWhen": {
+            "prop": "required"
+          },
+          "a11y": {
+            "ariaHidden": true
+          }
+        },
+        "description": {
+          "element": "span",
+          "content": {
+            "prop": "description"
+          },
+          "tokens": {
+            "font": "{type.caption}",
+            "color": "{color.foreground.muted}"
+          },
+          "visibleWhen": {
+            "prop": "description"
+          }
+        },
+        "errorMessage": {
+          "element": "span",
+          "content": {
+            "prop": "errorMessage"
+          },
+          "tokens": {
+            "font": "{type.caption}",
+            "color": "{color.status.danger.foreground}"
+          },
+          "visibleWhen": {
+            "prop": "invalid"
+          }
+        },
+        "items": {
+          "element": "div",
+          "tokens": {
+            "gap": "{spacing.stack.tight}"
+          },
+          "variants": {
+            "orientation=horizontal": {
+              "gap": "{spacing.inset.md}",
+              "direction": "row"
+            }
+          }
+        },
+        "radio": {
+          "element": "label > input[type=radio]",
+          "description": "One option (the Radio subcomponent).",
+          "tokens": {
+            "gap": "{control.gap}",
+            "color": "{control.label}",
+            "font": "{type.body.small}"
+          },
+          "states": {
+            "disabled": {
+              "color": "{control.disabled.foreground}"
+            }
+          },
+          "parts": {
+            "circle": {
+              "element": "span",
+              "a11y": {
+                "ariaHidden": true
+              },
+              "tokens": {
+                "width": "{control.size}",
+                "height": "{control.size}",
+                "border-color": "{control.border}",
+                "border-width": "1.5px",
+                "border-radius": "{radius.full}",
+                "background-color": "{control.background}"
+              },
+              "states": {
+                "hover": {
+                  "border-color": "{color.foreground.secondary}"
+                },
+                "selected": {
+                  "border-color": "{control.checked.background}",
+                  "border-width": "6px"
+                },
+                "selected:hover": {
+                  "border-color": "{control.checked.background.hover}"
+                },
+                "focus-visible": {
+                  "outline-color": "{color.focus.ring}",
+                  "outline-width": "2px",
+                  "outline-offset": "2px"
+                },
+                "invalid": {
+                  "border-color": "{control.invalid.border}"
+                },
+                "disabled": {
+                  "background-color": "{control.disabled.background}",
+                  "border-color": "{control.disabled.background}"
+                }
+              }
+            },
+            "label": {
+              "element": "span",
+              "content": {
+                "prop": "children"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "minHitArea": 24,
+    "keyboard": [
+      [
+        "↑ ↓ ← →",
+        "Move and select"
+      ],
+      [
+        "Tab",
+        "Enter / leave the group"
+      ]
+    ]
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No RadioGroup component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/RadioGroup",
+      "export": "RadioGroup",
+      "primitive": "react-aria-components/RadioGroup"
+    },
+    "storybook": {
+      "id": "forms-radiogroup"
+    }
+  }
+}

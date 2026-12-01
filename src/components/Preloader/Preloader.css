@@ -1,0 +1,9 @@
+.yo-preloader {
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: space-between;
+  padding: var(--spacing-32); background: var(--color-background-inverse); color: var(--color-foreground-inverse);
+  transition: transform 900ms cubic-bezier(0.8, 0, 0.2, 1);
+}
+.yo-preloader[data-state="lift"] { transform: translateY(-100%); }
+.yo-preloader__label { font: var(--type-label-small); font-family: ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.7; }
+.yo-preloader__count { font-weight: var(--type-display-weight); font-size: clamp(80px, 18vw, 240px); line-height: 0.8; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: var(--color-action-primary-default); }
+.yo-preloader__bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--color-action-primary-default); transform-origin: left; }

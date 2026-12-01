@@ -1,0 +1,17 @@
+.yo-label {
+  overflow-wrap: anywhere;
+  font: var(--input-label-type);
+  letter-spacing: var(--input-label-type-letter-spacing);
+  color: var(--input-label);
+}
+.yo-description {
+  overflow-wrap: anywhere;
+  font: var(--type-caption);
+  color: var(--color-foreground-muted);
+}
+.yo-field-error {
+  overflow-wrap: anywhere;
+  font: var(--type-caption);
+  color: var(--color-status-danger-foreground);
+}
+.yo-required { color: var(--color-status-danger-foreground); margin-inline-start: 2px; }

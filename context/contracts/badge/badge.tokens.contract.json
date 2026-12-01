@@ -1,0 +1,486 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.badge.tokens",
+  "component": "ds.badge",
+  "name": "Badge tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Badge reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Badge/Badge.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "badge.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "badge.danger.background",
+      "type": "color",
+      "value": "{color.status.danger.surface}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-danger-surface"
+      },
+      "css": "--badge-danger-background",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/danger/background",
+        "id": "VariableID:2:425"
+      },
+      "usedBy": [
+        ".yo-badge { background } when .yo-badge[data-variant=\"danger\"]"
+      ]
+    },
+    {
+      "name": "badge.danger.border",
+      "type": "color",
+      "value": "{color.status.danger.border}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-danger-border"
+      },
+      "css": "--badge-danger-border",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/danger/border",
+        "id": "VariableID:2:427"
+      },
+      "usedBy": [
+        ".yo-badge { border } when .yo-badge[data-variant=\"danger\"]"
+      ]
+    },
+    {
+      "name": "badge.danger.foreground",
+      "type": "color",
+      "value": "{color.status.danger.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-danger-foreground"
+      },
+      "css": "--badge-danger-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/danger/foreground",
+        "id": "VariableID:2:426"
+      },
+      "usedBy": [
+        ".yo-badge { color } when .yo-badge[data-variant=\"danger\"]"
+      ]
+    },
+    {
+      "name": "badge.gap",
+      "type": "dimension",
+      "value": "{spacing.inline.tight}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inline-tight"
+      },
+      "css": "--badge-gap",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/gap",
+        "id": "VariableID:2:434"
+      },
+      "usedBy": [
+        ".yo-badge { gap }"
+      ]
+    },
+    {
+      "name": "badge.icon-size",
+      "type": "dimension",
+      "value": "{icon.size.small}",
+      "references": {
+        "layer": "semantic",
+        "css": "--icon-size-small"
+      },
+      "css": "--badge-icon-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/icon-size",
+        "id": "VariableID:2:441"
+      },
+      "usedBy": [
+        ".yo-badge { --icon-size }"
+      ]
+    },
+    {
+      "name": "badge.info.background",
+      "type": "color",
+      "value": "{color.status.info.surface}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-info-surface"
+      },
+      "css": "--badge-info-background",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/info/background",
+        "id": "VariableID:2:428"
+      },
+      "usedBy": [
+        ".yo-badge { background }"
+      ]
+    },
+    {
+      "name": "badge.info.border",
+      "type": "color",
+      "value": "{color.status.info.border}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-info-border"
+      },
+      "css": "--badge-info-border",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/info/border",
+        "id": "VariableID:2:430"
+      },
+      "usedBy": [
+        ".yo-badge { border }"
+      ]
+    },
+    {
+      "name": "badge.info.foreground",
+      "type": "color",
+      "value": "{color.status.info.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-info-foreground"
+      },
+      "css": "--badge-info-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/info/foreground",
+        "id": "VariableID:2:429"
+      },
+      "usedBy": [
+        ".yo-badge { color }"
+      ]
+    },
+    {
+      "name": "badge.padding-x",
+      "type": "dimension",
+      "value": "{spacing.inline.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inline-default"
+      },
+      "css": "--badge-padding-x",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/padding-x",
+        "id": "VariableID:2:432"
+      },
+      "usedBy": [
+        ".yo-badge { padding }"
+      ]
+    },
+    {
+      "name": "badge.padding-y",
+      "type": "dimension",
+      "value": "{spacing.inline.tight}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inline-tight"
+      },
+      "css": "--badge-padding-y",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/padding-y",
+        "id": "VariableID:2:433"
+      },
+      "usedBy": [
+        ".yo-badge { padding }"
+      ]
+    },
+    {
+      "name": "badge.radius",
+      "type": "borderRadius",
+      "value": "{radius.badge}",
+      "references": {
+        "layer": "semantic",
+        "css": "--radius-badge"
+      },
+      "css": "--badge-radius",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/radius",
+        "id": "VariableID:2:431"
+      },
+      "usedBy": [
+        ".yo-badge { border-radius }"
+      ]
+    },
+    {
+      "name": "badge.success.background",
+      "type": "color",
+      "value": "{color.status.success.surface}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-success-surface"
+      },
+      "css": "--badge-success-background",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/success/background",
+        "id": "VariableID:2:419"
+      },
+      "usedBy": [
+        ".yo-badge { background } when .yo-badge[data-variant=\"success\"]"
+      ]
+    },
+    {
+      "name": "badge.success.border",
+      "type": "color",
+      "value": "{color.status.success.border}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-success-border"
+      },
+      "css": "--badge-success-border",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/success/border",
+        "id": "VariableID:2:421"
+      },
+      "usedBy": [
+        ".yo-badge { border } when .yo-badge[data-variant=\"success\"]"
+      ]
+    },
+    {
+      "name": "badge.success.foreground",
+      "type": "color",
+      "value": "{color.status.success.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-success-foreground"
+      },
+      "css": "--badge-success-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/success/foreground",
+        "id": "VariableID:2:420"
+      },
+      "usedBy": [
+        ".yo-badge { color } when .yo-badge[data-variant=\"success\"]"
+      ]
+    },
+    {
+      "name": "badge.type.family",
+      "type": "fontFamily",
+      "value": "{type.label.small.family}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-small-family"
+      },
+      "css": "--badge-type-family",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/type/family",
+        "id": "VariableID:2:435"
+      },
+      "usedBy": [
+        "via badge.type"
+      ]
+    },
+    {
+      "name": "badge.type.letter-spacing",
+      "type": "letterSpacing",
+      "value": "{type.label.small.letter-spacing}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-small-letter-spacing"
+      },
+      "css": "--badge-type-letter-spacing",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/type/letter-spacing",
+        "id": "VariableID:2:440"
+      },
+      "usedBy": [
+        ".yo-badge { letter-spacing }"
+      ]
+    },
+    {
+      "name": "badge.type.line-height",
+      "type": "lineHeight",
+      "value": "{type.label.small.line-height}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-small-line-height"
+      },
+      "css": "--badge-type-line-height",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/type/line-height",
+        "id": "VariableID:2:437"
+      },
+      "usedBy": [
+        "via badge.type"
+      ]
+    },
+    {
+      "name": "badge.type.size",
+      "type": "fontSize",
+      "value": "{type.label.small.size}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-small-size"
+      },
+      "css": "--badge-type-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/type/size",
+        "id": "VariableID:2:436"
+      },
+      "usedBy": [
+        "via badge.type"
+      ]
+    },
+    {
+      "name": "badge.type.weight",
+      "type": "fontWeight",
+      "value": "{type.label.small.weight}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-small-weight"
+      },
+      "css": "--badge-type-weight",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/type/weight",
+        "id": "VariableID:2:438"
+      },
+      "usedBy": [
+        "via badge.type"
+      ]
+    },
+    {
+      "name": "badge.warning.background",
+      "type": "color",
+      "value": "{color.status.warning.surface}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-warning-surface"
+      },
+      "css": "--badge-warning-background",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/warning/background",
+        "id": "VariableID:2:422"
+      },
+      "usedBy": [
+        ".yo-badge { background } when .yo-badge[data-variant=\"warning\"]"
+      ]
+    },
+    {
+      "name": "badge.warning.border",
+      "type": "color",
+      "value": "{color.status.warning.border}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-warning-border"
+      },
+      "css": "--badge-warning-border",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/warning/border",
+        "id": "VariableID:2:424"
+      },
+      "usedBy": [
+        ".yo-badge { border } when .yo-badge[data-variant=\"warning\"]"
+      ]
+    },
+    {
+      "name": "badge.warning.foreground",
+      "type": "color",
+      "value": "{color.status.warning.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-warning-foreground"
+      },
+      "css": "--badge-warning-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "badge/warning/foreground",
+        "id": "VariableID:2:423"
+      },
+      "usedBy": [
+        ".yo-badge { color } when .yo-badge[data-variant=\"warning\"]"
+      ]
+    }
+  ],
+  "composites": [
+    {
+      "name": "badge.type",
+      "css": "--badge-type",
+      "type": "typography",
+      "value": {
+        "fontWeight": "{badge.type.weight}",
+        "fontSize": "{badge.type.size}",
+        "lineHeight": "{badge.type.line-height}",
+        "fontFamily": "{badge.type.family}"
+      },
+      "usedBy": [
+        ".yo-badge { font }"
+      ]
+    }
+  ],
+  "directSemantic": [],
+  "directPrimitive": [
+    {
+      "name": "radius.full",
+      "css": "--radius-full",
+      "usedBy": [
+        ".yo-badge__dot { border-radius }"
+      ]
+    }
+  ],
+  "unused": [],
+  "excluded": [
+    {
+      "figma": "badge/type/style",
+      "id": "VariableID:2:439",
+      "reason": "Font style name (e.g. \"SemiBold\") is not a valid CSS value; the weight token covers it."
+    }
+  ]
+}

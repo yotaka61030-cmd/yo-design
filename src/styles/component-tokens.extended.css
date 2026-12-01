@@ -1,0 +1,101 @@
+/*
+ * Yo Design — extended component tokens
+ *
+ * These components have no "03 · Component" variables in Figma yet, so their
+ * tokens are defined here, built ONLY from semantic tokens (02 · Semantic).
+ * When you add matching variables in Figma, move them into tokens/components.css.
+ */
+
+:root,
+[data-theme] {
+  /* button: extra variants */
+  --button-ghost-background-default: var(--color-transparent);
+  --button-ghost-background-hover: var(--color-action-secondary-default);
+  --button-ghost-background-pressed: var(--color-action-secondary-hover);
+  --button-ghost-foreground: var(--color-foreground-primary);
+  --button-danger-background-default: var(--color-status-danger-solid);
+  --button-danger-background-hover: var(--color-danger-600);
+  --button-danger-background-pressed: var(--color-danger-900);
+  --button-danger-foreground: var(--color-status-danger-on-solid);
+  --button-outline-background-default: var(--color-transparent);
+  --button-outline-background-hover: var(--color-action-secondary-default);
+  --button-outline-background-pressed: var(--color-action-secondary-hover);
+  --button-outline-foreground: var(--color-foreground-primary);
+  --button-outline-border: var(--color-border-default);
+
+  /* link */
+  --link-foreground: var(--color-action-link-default);
+  --link-foreground-hover: var(--color-action-link-hover);
+  --link-focus-ring: var(--color-focus-ring);
+
+  /* checkbox / radio / switch (selection controls) */
+  --control-size: 20px;
+  --control-border: var(--color-border-strong);
+  --control-background: var(--color-background-surface);
+  --control-checked-background: var(--color-action-primary-default);
+  --control-checked-background-hover: var(--color-action-primary-hover);
+  --control-checked-foreground: var(--color-action-primary-foreground);
+  --control-invalid-border: var(--color-status-danger-border);
+  --control-disabled-background: var(--color-action-disabled-background);
+  --control-disabled-foreground: var(--color-action-disabled-foreground);
+  --control-label: var(--color-foreground-primary);
+  --control-gap: var(--spacing-inline-default);
+  --checkbox-radius: var(--radius-4);
+  --switch-track-width: 36px;
+  --switch-track-height: 20px;
+  --switch-track-background: var(--color-border-default);
+  --switch-thumb: var(--color-neutral-0);
+
+  /* popover / listbox / menu (floating surfaces) */
+  --popover-background: var(--color-background-raised);
+  --popover-foreground: var(--color-foreground-primary);
+  --popover-border: var(--color-border-subtle);
+  --popover-radius: var(--radius-popover);
+  --popover-padding: var(--spacing-4);
+  --popover-elevation: var(--elevation-dropdown);
+  --list-item-padding-x: var(--spacing-inset-sm);
+  --list-item-padding-y: var(--spacing-inline-default);
+  --list-item-radius: var(--radius-6);
+  --list-item-background-hover: var(--color-background-subtle);
+  --list-item-selected-foreground: var(--color-foreground-brand);
+  --list-item-danger-foreground: var(--color-status-danger-foreground);
+
+  /* tabs */
+  --tabs-border: var(--color-border-subtle);
+  --tabs-foreground: var(--color-foreground-secondary);
+  --tabs-foreground-hover: var(--color-foreground-primary);
+  --tabs-foreground-selected: var(--color-foreground-primary);
+  --tabs-indicator: var(--color-action-primary-default);
+  --tabs-gap: var(--spacing-inset-md);
+  --tabs-padding-y: var(--spacing-inline-relaxed);
+
+  /* progress bar */
+  --progress-track: var(--color-background-subtle);
+  --progress-fill: var(--color-action-primary-default);
+  --progress-height: 8px;
+  --progress-radius: var(--radius-full);
+
+  /* separator */
+  --separator-color: var(--color-border-subtle);
+
+  /* avatar */
+  --avatar-background: var(--color-selection-background);
+  --avatar-foreground: var(--color-selection-foreground);
+  --avatar-size-sm: 32px;
+  --avatar-size-md: 40px;
+  --avatar-size-lg: 56px;
+
+  /* card: interactive state */
+  --card-border-hover: var(--color-border-default);
+
+  /* scene: isometric 3D (IsoMachine) + cursor trail */
+  --scene-background: var(--color-neutral-900);
+  --scene-background-glow: var(--color-neutral-800);
+  --scene-block: var(--color-neutral-600);
+  --scene-block-deep: var(--color-neutral-800);
+  --scene-accent: var(--color-success-500);
+  --scene-glow: var(--color-brand-500);
+  --scene-line: var(--color-neutral-300);
+  --trail-from: var(--color-brand-500);
+  --trail-to: var(--color-success-500);
+}

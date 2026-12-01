@@ -1,0 +1,205 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.tabs.tokens",
+  "component": "ds.tabs",
+  "name": "Tabs tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Tabs reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Tabs/Tabs.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "tabs.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "tabs.border",
+      "type": "color",
+      "value": "{color.border.subtle}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-subtle"
+      },
+      "css": "--tabs-border",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-tablist { border-bottom }",
+        ".yo-tablist[data-orientation=\"vertical\"] { border-inline-end }"
+      ]
+    },
+    {
+      "name": "tabs.foreground",
+      "type": "color",
+      "value": "{color.foreground.secondary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-secondary"
+      },
+      "css": "--tabs-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-tab { color }"
+      ]
+    },
+    {
+      "name": "tabs.foreground.hover",
+      "type": "color",
+      "value": "{color.foreground.primary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-primary"
+      },
+      "css": "--tabs-foreground-hover",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-tab[data-hovered] { color }"
+      ]
+    },
+    {
+      "name": "tabs.foreground.selected",
+      "type": "color",
+      "value": "{color.foreground.primary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-primary"
+      },
+      "css": "--tabs-foreground-selected",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-tab[data-selected] { color }"
+      ]
+    },
+    {
+      "name": "tabs.gap",
+      "type": "dimension",
+      "value": "{spacing.inset.md}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inset-md"
+      },
+      "css": "--tabs-gap",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-tablist { gap }"
+      ]
+    },
+    {
+      "name": "tabs.indicator",
+      "type": "color",
+      "value": "{color.action.primary.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-primary-default"
+      },
+      "css": "--tabs-indicator",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-tab[data-selected]::after { background }"
+      ]
+    },
+    {
+      "name": "tabs.padding-y",
+      "type": "dimension",
+      "value": "{spacing.inline.relaxed}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inline-relaxed"
+      },
+      "css": "--tabs-padding-y",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-tab { padding }"
+      ]
+    }
+  ],
+  "composites": [],
+  "directSemantic": [
+    {
+      "name": "color.focus.ring",
+      "css": "--color-focus-ring",
+      "usedBy": [
+        ".yo-tab[data-focus-visible] { outline }",
+        ".yo-tabpanel[data-focus-visible] { outline }"
+      ]
+    },
+    {
+      "name": "color.foreground.disabled",
+      "css": "--color-foreground-disabled",
+      "usedBy": [
+        ".yo-tab[data-disabled] { color }"
+      ]
+    },
+    {
+      "name": "spacing.stack.default",
+      "css": "--spacing-stack-default",
+      "usedBy": [
+        ".yo-tabs { gap }"
+      ]
+    },
+    {
+      "name": "type.label.default",
+      "css": "--type-label-default",
+      "usedBy": [
+        ".yo-tab { font }"
+      ]
+    }
+  ],
+  "directPrimitive": [
+    {
+      "name": "radius.4",
+      "css": "--radius-4",
+      "usedBy": [
+        ".yo-tab[data-focus-visible] { border-radius }",
+        ".yo-tabpanel { border-radius }"
+      ]
+    },
+    {
+      "name": "radius.full",
+      "css": "--radius-full",
+      "usedBy": [
+        ".yo-tab[data-selected]::after { border-radius }"
+      ]
+    },
+    {
+      "name": "spacing.16",
+      "css": "--spacing-16",
+      "usedBy": [
+        ".yo-tablist[data-orientation=\"vertical\"] .yo-tab { padding }"
+      ]
+    },
+    {
+      "name": "spacing.8",
+      "css": "--spacing-8",
+      "usedBy": [
+        ".yo-tablist[data-orientation=\"vertical\"] .yo-tab { padding }"
+      ]
+    }
+  ],
+  "unused": [],
+  "excluded": []
+}

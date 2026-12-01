@@ -1,0 +1,8 @@
+.yo-progress { display: flex; flex-direction: column; gap: var(--spacing-inline-default); min-width: 0; }
+.yo-progress__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacing-inline-default); }
+.yo-progress__header > .yo-label { min-width: 0; overflow-wrap: anywhere; }
+.yo-progress__value { flex: none; white-space: nowrap; font: var(--type-label-default); color: var(--color-foreground-primary); font-variant-numeric: tabular-nums; }
+.yo-progress__track { position: relative; height: var(--progress-height); border-radius: var(--progress-radius); background: var(--progress-track); overflow: hidden; }
+.yo-progress__fill { height: 100%; border-radius: inherit; background: var(--progress-fill); transition: width 240ms ease; }
+.yo-progress[data-indeterminate] .yo-progress__fill { position: absolute; width: 40%; animation: yo-progress-slide 1.2s ease-in-out infinite; }
+@keyframes yo-progress-slide { from { left: -40%; } to { left: 100%; } }

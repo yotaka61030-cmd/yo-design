@@ -1,0 +1,3 @@
+.yo-separator { border: 0; margin: 0; background: var(--separator-color); }
+.yo-separator[aria-orientation="vertical"] { width: 1px; align-self: stretch; }
+.yo-separator:not([aria-orientation="vertical"]) { height: 1px; width: 100%; }

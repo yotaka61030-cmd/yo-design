@@ -1,0 +1,5 @@
+.yo-stat { display: flex; flex-direction: column; gap: var(--spacing-4); padding-top: var(--spacing-stack-default); border-top: 1px solid var(--color-border-subtle); }
+.yo-stat__value { font: var(--type-heading-h1); letter-spacing: var(--type-heading-h1-letter-spacing); color: var(--color-action-primary-default); font-variant-numeric: tabular-nums; }
+.yo-stat__label { font: var(--type-body-small); color: var(--color-foreground-secondary); }
+.yo-stat[data-inverse] { border-color: color-mix(in srgb, var(--color-foreground-inverse) 16%, transparent); }
+.yo-stat[data-inverse] .yo-stat__label { color: var(--color-foreground-inverse); opacity: 0.75; }

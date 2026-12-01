@@ -1,0 +1,179 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.progressbar",
+  "name": "ProgressBar",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Shows the progress of a task. Leave out value (or set indeterminate) when the duration is unknown.",
+  "tokenContract": "./progressbar.tokens.contract.json",
+  "semantics": {
+    "element": "div",
+    "role": "progressbar"
+  },
+  "props": [
+    {
+      "name": "label",
+      "description": "Visible label, linked to the control with aria-labelledby.",
+      "type": "text",
+      "default": "Label",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "label"
+        }
+      }
+    },
+    {
+      "name": "value",
+      "description": "Current value between minValue and maxValue.",
+      "type": "number",
+      "default": 0,
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "value"
+        }
+      }
+    },
+    {
+      "name": "minValue",
+      "description": "Lower bound.",
+      "type": "number",
+      "default": 0,
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "minValue"
+        }
+      }
+    },
+    {
+      "name": "maxValue",
+      "description": "Upper bound.",
+      "type": "number",
+      "default": 100,
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "maxValue"
+        }
+      }
+    },
+    {
+      "name": "showValue",
+      "description": "Shows the formatted percentage next to the label.",
+      "type": "boolean",
+      "default": true,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Show value"
+        },
+        "code": {
+          "prop": "showValue"
+        }
+      }
+    },
+    {
+      "name": "indeterminate",
+      "description": "Animated bar for unknown duration.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Indeterminate"
+        },
+        "code": {
+          "prop": "isIndeterminate",
+          "dataAttribute": "data-indeterminate"
+        }
+      }
+    }
+  ],
+  "states": [
+    "indeterminate"
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "gap": "{spacing.inline.default}"
+      },
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "parts": {
+        "label": {
+          "element": "label",
+          "content": {
+            "prop": "label"
+          },
+          "tokens": {
+            "font": "{input.label.type}",
+            "color": "{input.label}",
+            "letter-spacing": "{input.label.type.letter-spacing}"
+          }
+        },
+        "value": {
+          "element": "span",
+          "description": "Formatted value, e.g. 60%.",
+          "tokens": {
+            "font": "{type.label.default}",
+            "color": "{color.foreground.primary}"
+          },
+          "visibleWhen": {
+            "prop": "showValue"
+          }
+        },
+        "track": {
+          "element": "div",
+          "tokens": {
+            "height": "{progress.height}",
+            "border-radius": "{progress.radius}",
+            "background-color": "{progress.track}"
+          }
+        },
+        "fill": {
+          "element": "div",
+          "description": "Width = percentage; slides when indeterminate.",
+          "tokens": {
+            "background-color": "{progress.fill}",
+            "width": "{value}%"
+          },
+          "states": {
+            "indeterminate": {
+              "width": "40%",
+              "animation": "progress-slide 1.2s"
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA",
+    "notes": "Give it a label (or aria-label) so screen readers announce what is loading."
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No ProgressBar component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/ProgressBar",
+      "export": "ProgressBar",
+      "primitive": "react-aria-components/ProgressBar"
+    },
+    "storybook": {
+      "id": "layout-display-progressbar"
+    }
+  }
+}

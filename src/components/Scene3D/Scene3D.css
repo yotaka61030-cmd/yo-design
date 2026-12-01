@@ -1,0 +1,5 @@
+.yo-scene3d { position: relative; width: 100%; aspect-ratio: 1; min-height: 0; }
+.yo-scene3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.yo-scene3d__probe { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* No WebGL: a soft token-coloured orb instead. */
+.yo-scene3d[data-fallback] { background: radial-gradient(circle at 40% 35%, var(--color-action-primary-hover), var(--color-action-primary-default) 35%, transparent 62%); }

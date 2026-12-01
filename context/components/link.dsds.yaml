@@ -1,0 +1,93 @@
+# Link usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: link
+name: Link
+description: >-
+  Navigates to another page or section. Use a Button for actions that don't navigate. It exists so navigation is always a real link that works with the keyboard, middle-click and screen readers.
+metadata:
+  owner: Yo Design
+  tags: [action, navigation]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use when pressing it takes the user to another page, site or section.
+      - level: must-not
+        statement: Use a Link to trigger an action that doesn't navigate.
+        alternatives:
+          - to: button
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Use the inline variant inside running text and the standalone variant on its own line.
+        checkedBy: manual
+      - level: must
+        statement: Set href for every link that navigates.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+      - refs:
+          - to: shared-a11y#target-size-min
+            rel: same-as
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: Inline links in text are exempt from the target-size minimum (WCAG 2.5.8).
+        checkedBy: manual
+      - level: must
+        statement: "Keyboard support stays as React Aria provides it: Enter (Follow link)."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+            note: WCAG 2.1.1 Keyboard
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: "Use only the props and values in the contract link.contract.json. In code the prop names are: disabled → isDisabled."
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Link from src/components, never from src/components/Link directly.
+        checkedBy: manual
+      - level: must
+        statement: IF the link opens another site THEN say so in the link text or with an icon ELSE use plain text. NEEDS CLARIFICATION, the system has no external-link icon yet.
+        checkedBy: assisted
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: hover, focus-visible, disabled"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: button
+refs:
+  - href: ../../src/components/Link/Link.tsx
+    rel: source
+    role: Link source, built on react-aria-components/Link
+  - href: ../../src/components/Link/Link.stories.tsx
+    rel: demo
+    role: Storybook stories (id actions-link)
+specs:
+  - href: ../contracts/link/link.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/link/link.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

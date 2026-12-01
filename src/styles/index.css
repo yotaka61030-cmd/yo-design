@@ -1,0 +1,40 @@
+/* Yo Design — global entry. Import once in your app: import "yo-design/styles"; */
+@import "../../tokens/index.css";
+@import "./component-tokens.extended.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-background-canvas);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: var(--type-body-default);
+  color: var(--color-foreground-primary);
+  background: var(--color-background-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-selection-background);
+  color: var(--color-selection-foreground);
+}
+
+@keyframes yo-fade-in { from { opacity: 0; } }
+@keyframes yo-fade-out { to { opacity: 0; } }
+@keyframes yo-zoom-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes yo-zoom-out { to { opacity: 0; transform: scale(0.96); } }
+@keyframes yo-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

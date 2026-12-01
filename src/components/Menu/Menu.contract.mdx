@@ -1,0 +1,9 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Menu.stories";
+import { ComponentContractView } from "../../stories/contracts/ComponentContractView";
+import { previews } from "../../stories/contracts/previews";
+import contract from "../../../context/contracts/menu/menu.contract.json";
+
+<Meta of={Stories} name="Component Contract" />
+
+<Unstyled><ComponentContractView contract={contract} sourcePath="context/contracts/menu/menu.contract.json" preview={previews.menu} /></Unstyled>

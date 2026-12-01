@@ -1,0 +1,267 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.checkbox",
+  "name": "Checkbox",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Turns an option on or off, or picks several options from a group. Supports an indeterminate state.",
+  "tokenContract": "./checkbox.tokens.contract.json",
+  "semantics": {
+    "element": "label > input[type=checkbox]",
+    "role": "checkbox"
+  },
+  "props": [
+    {
+      "name": "children",
+      "description": "Label text next to the box.",
+      "type": "text",
+      "default": "Label",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "children"
+        }
+      }
+    },
+    {
+      "name": "selected",
+      "description": "Checked state (controlled). Use defaultSelected for uncontrolled.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Checked"
+        },
+        "code": {
+          "prop": "isSelected",
+          "dataAttribute": "data-selected"
+        }
+      }
+    },
+    {
+      "name": "indeterminate",
+      "description": "Mixed state for a parent of partly-selected children.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Indeterminate"
+        },
+        "code": {
+          "prop": "isIndeterminate",
+          "dataAttribute": "data-indeterminate"
+        }
+      }
+    },
+    {
+      "name": "invalid",
+      "description": "Shows the error styling and message. Also set automatically by native validation.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Invalid"
+        },
+        "code": {
+          "prop": "isInvalid",
+          "dataAttribute": "data-invalid"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents interaction and communicates unavailability.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Disabled"
+        },
+        "code": {
+          "prop": "isDisabled",
+          "dataAttribute": "data-disabled"
+        }
+      }
+    },
+    {
+      "name": "value",
+      "description": "Value submitted with a form or used inside CheckboxGroup.",
+      "type": "text",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "value"
+        }
+      }
+    },
+    {
+      "name": "onChange",
+      "description": "Called with the new checked state.",
+      "type": "event",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "onChange"
+        }
+      }
+    }
+  ],
+  "subcomponents": [
+    {
+      "name": "CheckboxGroup",
+      "element": "div",
+      "role": "group",
+      "props": [
+        "label",
+        "description",
+        "errorMessage",
+        "orientation: vertical | horizontal",
+        "value: string[]",
+        "isRequired",
+        "isInvalid",
+        "isDisabled",
+        "onChange"
+      ],
+      "tokens": {
+        "gap": "{spacing.stack.tight}",
+        "items.gap": "{spacing.stack.tight}",
+        "items.gap (horizontal)": "{spacing.inset.md}"
+      }
+    }
+  ],
+  "states": [
+    "hover",
+    "pressed",
+    "focus-visible",
+    "selected",
+    "indeterminate",
+    "invalid",
+    "disabled"
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "gap": "{control.gap}",
+        "color": "{control.label}",
+        "font": "{type.body.small}"
+      },
+      "states": {
+        "disabled": {
+          "color": "{control.disabled.foreground}",
+          "cursor": "not-allowed"
+        }
+      },
+      "layout": {
+        "display": "inline-flex",
+        "direction": "row",
+        "align": "center"
+      },
+      "parts": {
+        "box": {
+          "element": "span",
+          "description": "The square box.",
+          "a11y": {
+            "ariaHidden": true
+          },
+          "tokens": {
+            "width": "{control.size}",
+            "height": "{control.size}",
+            "border-color": "{control.border}",
+            "border-width": "1.5px",
+            "border-radius": "{checkbox.radius}",
+            "background-color": "{control.background}",
+            "color": "{control.checked.foreground}"
+          },
+          "states": {
+            "hover": {
+              "border-color": "{color.foreground.secondary}"
+            },
+            "selected": {
+              "background-color": "{control.checked.background}",
+              "border-color": "{control.checked.background}"
+            },
+            "selected:hover": {
+              "background-color": "{control.checked.background.hover}",
+              "border-color": "{control.checked.background.hover}"
+            },
+            "indeterminate": {
+              "background-color": "{control.checked.background}",
+              "border-color": "{control.checked.background}"
+            },
+            "pressed": {
+              "transform": "scale(0.94)"
+            },
+            "focus-visible": {
+              "outline-color": "{color.focus.ring}",
+              "outline-width": "2px",
+              "outline-offset": "2px"
+            },
+            "invalid": {
+              "border-color": "{control.invalid.border}"
+            },
+            "disabled": {
+              "background-color": "{control.disabled.background}",
+              "border-color": "{control.disabled.background}",
+              "color": "{control.disabled.foreground}"
+            }
+          }
+        },
+        "checkIcon": {
+          "element": "svg",
+          "icon": {
+            "asset": "check | minus",
+            "size": 14
+          },
+          "visibleWhen": {
+            "prop": "selected | indeterminate"
+          }
+        },
+        "label": {
+          "element": "span",
+          "content": {
+            "prop": "children"
+          },
+          "visibleWhen": {
+            "prop": "children"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "minHitArea": 24,
+    "keyboard": [
+      [
+        "Space",
+        "Toggle"
+      ]
+    ],
+    "notes": "The whole row (box + label) is the hit area."
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Checkbox component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Checkbox",
+      "export": "Checkbox",
+      "primitive": "react-aria-components/Checkbox"
+    },
+    "storybook": {
+      "id": "forms-checkbox"
+    }
+  }
+}

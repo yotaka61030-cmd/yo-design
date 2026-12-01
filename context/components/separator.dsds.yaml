@@ -1,0 +1,65 @@
+# Separator usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: separator
+name: Separator
+description: >-
+  A thin line that separates groups of content. It exists so groups of content can be divided without adding another surface.
+metadata:
+  owner: Yo Design
+  tags: [layout]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use to separate groups of content, such as sections inside one Card or groups in a Menu.
+  - kind: guidelines
+    for: all
+    items:
+      - level: should-not
+        statement: Use only to add space. Use a spacing token instead.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: Use only the props and values in the contract separator.contract.json.
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Separator from src/components, never from src/components/Separator directly.
+        checkedBy: manual
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: default only"
+      - title: npm run contracts:check ends with 0 errors
+refs:
+  - href: ../../src/components/Separator/Separator.tsx
+    rel: source
+    role: Separator source, built on react-aria-components/Separator
+  - href: ../../src/components/Separator/Separator.stories.tsx
+    rel: demo
+    role: Storybook stories (id layout-display-separator)
+specs:
+  - href: ../contracts/separator/separator.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/separator/separator.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

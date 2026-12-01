@@ -1,0 +1,75 @@
+kind: entry
+id: getting-started
+name: Getting started with Yo Design
+description: >-
+  Import the components and CSS, set the theme, load the font and run the docs. It exists so every page and template is set up the same way, and tokens work from the first render.
+
+metadata:
+  owner: Yo Design
+  tags: [onboarding]
+  since: "0.1.0"
+  status: {status: draft}
+
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Import components from src/components. That import also loads src/styles/index.css, which loads every token layer.
+        checkedBy: manual
+      - level: must
+        statement: Set the theme with data-theme="light" or data-theme="dark" on html or any wrapper. Without it, the OS setting is used.
+        checkedBy: manual
+      - level: must
+        statement: Load Poppins at weights 400, 500, 600 and 700. index.html and .storybook/preview-head.html already load it from Google Fonts.
+        checkedBy: manual
+      - level: must-not
+        statement: Import tokens/*.css or a component's CSS file on its own in a page.
+        checkedBy: manual
+
+  - kind: steps
+    for: all
+    items:
+      - title: Install
+        description: "Run npm install"
+      - title: Import a component
+        description: "import { Button } from \"./src/components\" (adjust the relative path). This also loads the token CSS"
+      - title: Set the theme
+        description: "Add data-theme=\"light\" or data-theme=\"dark\" to the html tag, or leave it out to follow the OS"
+      - title: See it in Storybook
+        description: "npm run storybook opens port 6006. The Theme toolbar switches Light, Dark and Side by side"
+        uses:
+          - to: button
+
+  - kind: section
+    for: all
+    title: Scripts
+    freeform:
+      - title: npm scripts
+        body: |
+          | Script | What it does |
+          | --- | --- |
+          | npm run dev | Docs site (src/docs) on port 5180 |
+          | npm run storybook | Storybook on port 6006 |
+          | npm run typecheck | TypeScript check |
+          | npm run lint:tokens | Finds hard-coded colors, px values and primitive tokens in src |
+          | npm run contracts:tokens | Regenerates every *.tokens.contract.json from the CSS |
+          | npm run contracts:check | Checks contracts against the CSS and the component source |
+          | npm run check:docs | Validates, formats and lints every .dsds.yaml in context/ |
+      - title: Example
+        body: |
+          ```tsx
+          import { Button } from "./src/components";
+
+          <html data-theme="light">
+            <Button variant="primary">Save</Button>
+          </html>
+          ```
+
+refs:
+  - href: ../../src/components/index.ts
+    rel: source
+    role: Public API, every export
+  - href: ../../src/stories/Introduction.mdx
+    rel: demo
+    role: Storybook introduction page

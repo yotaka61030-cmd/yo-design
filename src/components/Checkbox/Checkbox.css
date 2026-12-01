@@ -1,0 +1,48 @@
+.yo-checkbox,
+.yo-radio,
+.yo-switch {
+  display: inline-flex;
+  align-items: flex-start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  gap: var(--control-gap);
+  color: var(--control-label);
+  font: var(--type-body-small);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.yo-checkbox__box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  border: 1.5px solid var(--control-border);
+  border-radius: var(--checkbox-radius);
+  background: var(--control-background);
+  color: var(--control-checked-foreground);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.yo-checkbox[data-selected] .yo-checkbox__box,
+.yo-checkbox[data-indeterminate] .yo-checkbox__box {
+  background: var(--control-checked-background);
+  border-color: var(--control-checked-background);
+}
+.yo-checkbox[data-hovered][data-selected] .yo-checkbox__box,
+.yo-checkbox[data-hovered][data-indeterminate] .yo-checkbox__box { background: var(--control-checked-background-hover); border-color: var(--control-checked-background-hover); }
+.yo-checkbox[data-hovered]:not([data-selected], [data-indeterminate]) .yo-checkbox__box { border-color: var(--color-foreground-secondary); }
+.yo-checkbox[data-pressed] .yo-checkbox__box { transform: scale(0.94); }
+.yo-checkbox[data-focus-visible] .yo-checkbox__box { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.yo-checkbox[data-invalid] .yo-checkbox__box { border-color: var(--control-invalid-border); }
+.yo-checkbox[data-disabled] { color: var(--control-disabled-foreground); cursor: not-allowed; }
+.yo-checkbox[data-disabled] .yo-checkbox__box {
+  background: var(--control-disabled-background);
+  border-color: var(--control-disabled-background);
+  color: var(--control-disabled-foreground);
+}
+
+/* shared group layout (checkbox + radio groups) */
+.yo-choice-group { display: flex; flex-direction: column; gap: var(--spacing-stack-tight); }
+.yo-choice-group__items { display: flex; flex-direction: column; gap: var(--spacing-stack-tight); }
+.yo-choice-group__items[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; gap: var(--spacing-inset-md); }

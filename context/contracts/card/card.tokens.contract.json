@@ -1,0 +1,416 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.card.tokens",
+  "component": "ds.card",
+  "name": "Card tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Card reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Card/Card.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "card.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "card.background",
+      "type": "color",
+      "value": "{color.background.surface}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-background-surface"
+      },
+      "css": "--card-background",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/background",
+        "id": "VariableID:2:385"
+      },
+      "usedBy": [
+        ".yo-card { background }"
+      ]
+    },
+    {
+      "name": "card.border",
+      "type": "color",
+      "value": "{color.border.subtle}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-subtle"
+      },
+      "css": "--card-border",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/border",
+        "id": "VariableID:2:386"
+      },
+      "usedBy": [
+        ".yo-card { border }"
+      ]
+    },
+    {
+      "name": "card.elevation.blur",
+      "type": "dimension",
+      "value": "{elevation.card.blur}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-card-blur"
+      },
+      "css": "--card-elevation-blur",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/elevation/blur",
+        "id": "VariableID:2:399"
+      },
+      "usedBy": [
+        "via card.elevation"
+      ]
+    },
+    {
+      "name": "card.elevation.color",
+      "type": "color",
+      "value": "{elevation.color}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-color"
+      },
+      "css": "--card-elevation-color",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/elevation/color",
+        "id": "VariableID:2:401"
+      },
+      "usedBy": [
+        "via card.elevation"
+      ]
+    },
+    {
+      "name": "card.elevation.spread",
+      "type": "dimension",
+      "value": "{elevation.card.spread}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-card-spread"
+      },
+      "css": "--card-elevation-spread",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/elevation/spread",
+        "id": "VariableID:2:400"
+      },
+      "usedBy": [
+        "via card.elevation"
+      ]
+    },
+    {
+      "name": "card.elevation.x",
+      "type": "dimension",
+      "value": "{elevation.card.x}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-card-x"
+      },
+      "css": "--card-elevation-x",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/elevation/x",
+        "id": "VariableID:2:397"
+      },
+      "usedBy": [
+        "via card.elevation"
+      ]
+    },
+    {
+      "name": "card.elevation.y",
+      "type": "dimension",
+      "value": "{elevation.card.y}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-card-y"
+      },
+      "css": "--card-elevation-y",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/elevation/y",
+        "id": "VariableID:2:398"
+      },
+      "usedBy": [
+        "via card.elevation"
+      ]
+    },
+    {
+      "name": "card.foreground",
+      "type": "color",
+      "value": "{color.foreground.primary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-primary"
+      },
+      "css": "--card-foreground",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/foreground",
+        "id": "VariableID:2:387"
+      },
+      "usedBy": [
+        ".yo-card { color }"
+      ]
+    },
+    {
+      "name": "card.gap",
+      "type": "dimension",
+      "value": "{spacing.stack.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-stack-default"
+      },
+      "css": "--card-gap",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/gap",
+        "id": "VariableID:2:390"
+      },
+      "usedBy": [
+        ".yo-card { gap }"
+      ]
+    },
+    {
+      "name": "card.padding",
+      "type": "dimension",
+      "value": "{spacing.inset.lg}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inset-lg"
+      },
+      "css": "--card-padding",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/padding",
+        "id": "VariableID:2:389"
+      },
+      "usedBy": [
+        ".yo-card { padding }"
+      ]
+    },
+    {
+      "name": "card.radius",
+      "type": "borderRadius",
+      "value": "{radius.card}",
+      "references": {
+        "layer": "semantic",
+        "css": "--radius-card"
+      },
+      "css": "--card-radius",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/radius",
+        "id": "VariableID:2:388"
+      },
+      "usedBy": [
+        ".yo-card { border-radius }"
+      ]
+    },
+    {
+      "name": "card.title.type.family",
+      "type": "fontFamily",
+      "value": "{type.heading.h4.family}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-heading-h4-family"
+      },
+      "css": "--card-title-type-family",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/title/type/family",
+        "id": "VariableID:2:391"
+      },
+      "usedBy": [
+        "via card.title.type"
+      ]
+    },
+    {
+      "name": "card.title.type.letter-spacing",
+      "type": "letterSpacing",
+      "value": "{type.heading.h4.letter-spacing}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-heading-h4-letter-spacing"
+      },
+      "css": "--card-title-type-letter-spacing",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/title/type/letter-spacing",
+        "id": "VariableID:2:396"
+      },
+      "usedBy": [
+        ".yo-card__title { letter-spacing }"
+      ]
+    },
+    {
+      "name": "card.title.type.line-height",
+      "type": "lineHeight",
+      "value": "{type.heading.h4.line-height}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-heading-h4-line-height"
+      },
+      "css": "--card-title-type-line-height",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/title/type/line-height",
+        "id": "VariableID:2:393"
+      },
+      "usedBy": [
+        "via card.title.type"
+      ]
+    },
+    {
+      "name": "card.title.type.size",
+      "type": "fontSize",
+      "value": "{type.heading.h4.size}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-heading-h4-size"
+      },
+      "css": "--card-title-type-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/title/type/size",
+        "id": "VariableID:2:392"
+      },
+      "usedBy": [
+        "via card.title.type"
+      ]
+    },
+    {
+      "name": "card.title.type.weight",
+      "type": "fontWeight",
+      "value": "{type.heading.h4.weight}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-heading-h4-weight"
+      },
+      "css": "--card-title-type-weight",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "card/title/type/weight",
+        "id": "VariableID:2:394"
+      },
+      "usedBy": [
+        "via card.title.type"
+      ]
+    }
+  ],
+  "composites": [
+    {
+      "name": "card.elevation",
+      "css": "--card-elevation",
+      "type": "shadow",
+      "value": {
+        "x": "{card.elevation.x}",
+        "y": "{card.elevation.y}",
+        "blur": "{card.elevation.blur}",
+        "spread": "{card.elevation.spread}",
+        "color": "{card.elevation.color}"
+      },
+      "usedBy": [
+        ".yo-card { box-shadow }"
+      ]
+    },
+    {
+      "name": "card.title.type",
+      "css": "--card-title-type",
+      "type": "typography",
+      "value": {
+        "fontWeight": "{card.title.type.weight}",
+        "fontSize": "{card.title.type.size}",
+        "lineHeight": "{card.title.type.line-height}",
+        "fontFamily": "{card.title.type.family}"
+      },
+      "usedBy": [
+        ".yo-card__title { font }"
+      ]
+    }
+  ],
+  "directSemantic": [
+    {
+      "name": "color.foreground.secondary",
+      "css": "--color-foreground-secondary",
+      "usedBy": [
+        ".yo-card__description { color }",
+        ".yo-card__content { color }"
+      ]
+    },
+    {
+      "name": "spacing.inline.default",
+      "css": "--spacing-inline-default",
+      "usedBy": [
+        ".yo-card__footer { gap }"
+      ]
+    },
+    {
+      "name": "type.body.small",
+      "css": "--type-body-small",
+      "usedBy": [
+        ".yo-card__description { font }"
+      ]
+    }
+  ],
+  "directPrimitive": [
+    {
+      "name": "spacing.4",
+      "css": "--spacing-4",
+      "usedBy": [
+        ".yo-card__header { gap }"
+      ]
+    }
+  ],
+  "unused": [
+    {
+      "name": "card.border.hover",
+      "css": "--card-border-hover",
+      "origin": "extended"
+    }
+  ],
+  "excluded": [
+    {
+      "figma": "card/title/type/style",
+      "id": "VariableID:2:395",
+      "reason": "Font style name (e.g. \"SemiBold\") is not a valid CSS value; the weight token covers it."
+    }
+  ]
+}

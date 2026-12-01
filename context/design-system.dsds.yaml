@@ -1,0 +1,455 @@
+# The main design system file, in Design System Doc Spec (DSDS) 0.23 format
+# https://designsystemdocspec.org
+#
+# This file is the registry: it says what the system has and which file holds each part.
+# Components with a contract have their own spec in components/ (linked in refs below).
+# Components without a contract yet are listed here as stubs, so AI knows they're real.
+# Check the whole set with: npm run check:docs
+
+schemaVersion: "0.23.1"
+
+name: Yo Design System
+
+entries:
+  - kind: system
+    id: yo-design-system
+    name: Yo Design System
+    description: >-
+      A React design system built on React Aria Components and styled only with design tokens exported from the Yo Design Figma file. It exists so every screen and template is built from the same accessible components and the same tokens, in Light and Dark, without making the same decisions again.
+    metadata:
+      owner: Yo Design
+      status: {status: draft}
+      version: 0.1.0
+      platforms: [react]
+    sections:
+      - kind: guidelines
+        for: all
+        title: Shared rules
+        items:
+          - id: tokens-only
+            level: must
+            statement: Color, spacing, font, corner radius and shadow use tokens through var(--…) only, such as var(--color-foreground-primary).
+            checks:
+              - href: ../scripts/lint-tokens.mjs
+                role: lint
+            checkedBy: automated
+          - id: contract-props-only
+            level: must
+            statement: Use only the props and enum values a component's contract lists.
+            checks:
+              - href: ../scripts/check-contracts.mjs
+                role: lint
+            checkedBy: automated
+          - id: reuse-first
+            level: must
+            statement: Use a component listed in this file first. If none fits the task, propose a new one before building it.
+            checkedBy: manual
+          - id: public-api
+            level: must
+            statement: Import components from src/components (src/components/index.ts) only.
+            checkedBy: manual
+          - id: no-primitives
+            level: must-not
+            statement: Use a primitive token such as --color-brand-500, --spacing-16 or --radius-8 outside tokens/ and src/styles/component-tokens.extended.css.
+            checks:
+              - href: ../scripts/lint-tokens.mjs
+                role: lint
+            checkedBy: automated
+          - id: no-deprecated
+            level: must-not
+            statement: Use an entry or value whose status is deprecated. Use the one in its replacedBy instead.
+            checkedBy: manual
+          - id: no-restyle
+            level: must-not
+            statement: Change a component's color, spacing or radius with className or style. If no variant fits, ask.
+            checkedBy: manual
+      - kind: definitions
+        for: all
+        title: Status values
+        context: terms
+        items:
+          - term: draft
+            definition: Built, documented in a contract, and usable. The API can still change. Every component is draft today.
+          - term: beta
+            definition: API is settled and being tried in real pages. Say in your summary when you used one.
+          - term: stable
+            definition: API is settled and covered by checks.
+          - term: deprecated
+            definition: Don't use in new work. Use the entry in replacedBy.
+    $extensions:
+      com.yodesign:
+        figmaFileKey: oO80UEUMslWzD833Ak3YkW
+        tokenLayers: [tokens/primitives.css, tokens/semantic.css, tokens/components.css, src/styles/component-tokens.extended.css]
+        contracts: context/contracts
+
+  # ---------------------------------------------------------------------------------------------
+  # Components that exist in src/components but don't have a contract or full spec yet.
+  # Before using one, read its source for the props. Propose a contract before changing its API.
+  # ---------------------------------------------------------------------------------------------
+  - kind: component
+    id: accordion
+    name: Accordion
+    description: Collapsible sections built on React Aria DisclosureGroup, with AccordionItem (title, children). No contract yet.
+    metadata:
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use for a list of questions and answers or optional details that most users don't need to see at once, such as an FAQ.
+    refs:
+      - href: ../src/components/Accordion/Accordion.tsx
+        rel: source
+        role: Accordion and AccordionItem source
+
+  - kind: component
+    id: section-heading
+    name: SectionHeading
+    description: Eyebrow, title and lead for the top of a page section, sized from type tokens. Props are eyebrow, title, lead, level (1 to 3) and inverse. No contract yet.
+    metadata:
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: must
+            statement: Set level so the page keeps one h1 and headings don't skip levels.
+            checkedBy: manual
+          - level: should
+            statement: Use at the start of every section of a marketing page, instead of styling a heading by hand.
+    refs:
+      - href: ../src/components/SectionHeading/SectionHeading.tsx
+        rel: source
+        role: SectionHeading source
+
+  - kind: component
+    id: stat
+    name: Stat
+    description: A key figure with a caption, such as 300+ Projects delivered. Props are value, label and inverse. No contract yet.
+    metadata:
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use to show one headline number with a short caption.
+    refs:
+      - href: ../src/components/Stat/Stat.tsx
+        rel: source
+        role: Stat source
+
+  - kind: component
+    id: field
+    name: Field parts
+    description: Label, Description and FieldError, styled with the input label tokens. TextField, Select and RadioGroup already use them. No contract of their own.
+    metadata:
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use only inside a React Aria field when building a new form component.
+          - level: must-not
+            statement: Use to place a label or error by hand next to TextField, Select or RadioGroup. Those take label, description and errorMessage props.
+            alternatives:
+              - to: textfield
+            checkedBy: manual
+    refs:
+      - href: ../src/components/Field/Field.tsx
+        rel: source
+        role: Label, Description and FieldError source
+
+  - kind: component
+    id: popover
+    name: Popover
+    description: The floating surface Select and Menu use, positioned and dismissed by React Aria. No contract of its own; its tokens are in the menu token contract.
+    metadata:
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should-not
+            statement: Use Popover directly in a page. Use Menu, Select or Tooltip.
+            alternatives:
+              - to: menu
+            checkedBy: manual
+    refs:
+      - href: ../src/components/Popover/Popover.tsx
+        rel: source
+        role: Popover source
+
+  # Motion and 3D components. Every one must respect prefers-reduced-motion (see guidelines entry motion).
+  - kind: component
+    id: reveal
+    name: Reveal
+    description: Fades and lifts content in the first time it scrolls into view. Prop delay (ms) staggers siblings. No contract yet.
+    metadata:
+      tags: [motion]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use to bring a section's content in the first time it scrolls into view, staggering siblings with delay.
+    refs:
+      - href: ../src/components/Reveal/Reveal.tsx
+        rel: source
+        role: Reveal source
+
+  - kind: component
+    id: marquee
+    name: Marquee
+    description: An endless horizontal ticker that pauses on hover and stays still under reduced motion. Props are duration (s) and reverse. No contract yet.
+    metadata:
+      tags: [motion]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use for a row of short repeating items, such as capabilities or partner names.
+    refs:
+      - href: ../src/components/Marquee/Marquee.tsx
+        rel: source
+        role: Marquee source
+
+  - kind: component
+    id: tilt-card
+    name: TiltCard
+    description: Tilts its content in 3D toward the pointer with a moving glare. Wraps a Card. Prop max (degrees). No contract yet.
+    metadata:
+      tags: [motion]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use on a marketing page to add depth to a Card on pointer devices.
+    uses:
+      - to: card
+    refs:
+      - href: ../src/components/TiltCard/TiltCard.tsx
+        rel: source
+        role: TiltCard source
+
+  - kind: component
+    id: grid-frame
+    name: GridFrame
+    description: A blueprint-style section with hairline column guides, crosshair corners and mono labels. Props are label, meta and columns. No contract yet.
+    metadata:
+      tags: [layout]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use to frame a section of a marketing page with a numbered label.
+    refs:
+      - href: ../src/components/GridFrame/GridFrame.tsx
+        rel: source
+        role: GridFrame source
+
+  - kind: component
+    id: inline-chip
+    name: InlineChip
+    description: A pill that sits inside large headline text and scales with it. Props are visual and solid. No contract yet.
+    metadata:
+      tags: [display]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use inside a large headline to add a small visual next to a word.
+    refs:
+      - href: ../src/components/InlineChip/InlineChip.tsx
+        rel: source
+        role: InlineChip source
+
+  - kind: component
+    id: preloader
+    name: Preloader
+    description: A full-screen 0 to 100 counter that lifts away like a curtain, skipped under reduced motion. Props are duration, label and onDone. No contract yet.
+    metadata:
+      tags: [motion]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use at most once, on the first load of a marketing page.
+    refs:
+      - href: ../src/components/Preloader/Preloader.tsx
+        rel: source
+        role: Preloader source
+
+  - kind: component
+    id: scene-3d
+    name: Scene3D
+    description: A WebGL (three.js) object that rotates toward the pointer and can follow scroll. Props are color, colorDeep, speed, interactive and scrollLinked. No contract yet.
+    metadata:
+      tags: [motion, 3d]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use as the hero visual of a marketing page.
+    refs:
+      - href: ../src/components/Scene3D/Scene3D.tsx
+        rel: source
+        role: Scene3D source
+
+  - kind: component
+    id: iso-machine
+    name: IsoMachine
+    description: An isometric scene where scroll moves a glowing orb through a cube, conveyor and funnel. Props are scrollLinked, interactive and zoom. No contract yet.
+    metadata:
+      tags: [motion, 3d]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use as a scroll-driven hero or explainer on a marketing page, inside a tall section marked data-scroll-track.
+    refs:
+      - href: ../src/components/IsoMachine/IsoMachine.tsx
+        rel: source
+        role: IsoMachine source
+
+  - kind: component
+    id: cursor-trail
+    name: CursorTrail
+    description: A glowing color trail that follows the pointer, hidden on touch-only devices and under reduced motion. Props are target and length. No contract yet.
+    metadata:
+      tags: [motion]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use only as decoration on a marketing page, limited to one section with target.
+    refs:
+      - href: ../src/components/CursorTrail/CursorTrail.tsx
+        rel: source
+        role: CursorTrail source
+
+  - kind: component
+    id: journey-map
+    name: JourneyMap
+    description: Draws user journeys as a happy path with unhappy branches and recovery arrows. A documentation tool for Storybook, not a product UI component. No contract yet.
+    metadata:
+      tags: [documentation]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use only in Storybook or docs pages to map a feature's user journeys.
+          - level: must-not
+            statement: Use in a product page.
+            checkedBy: manual
+    refs:
+      - href: ../src/components/JourneyMap/JourneyMap.tsx
+        rel: source
+        role: JourneyMap source
+      - href: ../src/stories/journeys/yotech.journeys.ts
+        rel: demo
+        role: Journey data for the Yo/Tech website
+
+refs:
+  - href: ./setup/getting-started.dsds.yaml
+    rel: file
+    role: Import and configure
+  - href: ./tokens/tokens.dsds.yaml
+    rel: file
+    role: Semantic tokens, and rules for when to use each one
+  - href: ./styles/styles.dsds.yaml
+    rel: file
+    role: Layout spacing and surface layers
+  - href: ./components/avatar.dsds.yaml
+    rel: file
+    role: Avatar
+  - href: ./components/badge.dsds.yaml
+    rel: file
+    role: Badge
+  - href: ./components/button.dsds.yaml
+    rel: file
+    role: Button
+  - href: ./components/card.dsds.yaml
+    rel: file
+    role: Card
+  - href: ./components/checkbox.dsds.yaml
+    rel: file
+    role: Checkbox
+  - href: ./components/dialog.dsds.yaml
+    rel: file
+    role: Dialog
+  - href: ./components/link.dsds.yaml
+    rel: file
+    role: Link
+  - href: ./components/menu.dsds.yaml
+    rel: file
+    role: Menu
+  - href: ./components/progressbar.dsds.yaml
+    rel: file
+    role: ProgressBar
+  - href: ./components/radiogroup.dsds.yaml
+    rel: file
+    role: RadioGroup
+  - href: ./components/select.dsds.yaml
+    rel: file
+    role: Select
+  - href: ./components/separator.dsds.yaml
+    rel: file
+    role: Separator
+  - href: ./components/switch.dsds.yaml
+    rel: file
+    role: Switch
+  - href: ./components/tabs.dsds.yaml
+    rel: file
+    role: Tabs
+  - href: ./components/textfield.dsds.yaml
+    rel: file
+    role: TextField
+  - href: ./components/tooltip.dsds.yaml
+    rel: file
+    role: Tooltip
+  - href: ./icons/icon.dsds.yaml
+    rel: file
+    role: Icon set and meanings
+  - href: ./patterns/company-profile.dsds.yaml
+    rel: file
+    role: Company profile page
+  - href: ./guidelines/guidelines.dsds.yaml
+    rel: file
+    role: Writing, motion and accessibility rules shared by every component

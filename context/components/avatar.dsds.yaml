@@ -1,0 +1,65 @@
+# Avatar usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: avatar
+name: Avatar
+description: >-
+  A picture of a person, with initials as a fallback when there's no image or it fails to load. It exists so people are shown the same way everywhere, with initials when there is no picture.
+metadata:
+  owner: Yo Design
+  tags: [display, person]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use to show a person, next to their name or on its own.
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Always set name. It gives the initials fallback and the accessible name.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: Use only the props and values in the contract avatar.contract.json.
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Avatar from src/components, never from src/components/Avatar directly.
+        checkedBy: manual
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: default only"
+      - title: npm run contracts:check ends with 0 errors
+refs:
+  - href: ../../src/components/Avatar/Avatar.tsx
+    rel: source
+    role: Avatar source, built on plain React
+  - href: ../../src/components/Avatar/Avatar.stories.tsx
+    rel: demo
+    role: Storybook stories (id layout-display-avatar)
+specs:
+  - href: ../contracts/avatar/avatar.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/avatar/avatar.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

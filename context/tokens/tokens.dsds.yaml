@@ -1,0 +1,375 @@
+# Token usage rules in DSDS format
+# Real values live in CSS exported from Figma (no DTCG JSON in this project):
+#   tokens/primitives.css  → Figma "01 · Primitives" (raw values, never used directly)
+#   tokens/semantic.css    → Figma "02 · Semantic" (Light and Dark modes)
+#   tokens/components.css  → Figma "03 · Component"
+#   src/styles/component-tokens.extended.css → component tokens not in Figma yet
+# Token id = the CSS variable without -- and with dots between groups: --color-action-primary-default → color.action.primary.default
+# This file only says when to use a token and when not to. Tokens without special rules don't need an entry.
+
+schemaVersion: "0.23.1"
+
+name: Yo Design Tokens
+
+entries:
+  
+  - kind: token
+    id: color.background.canvas
+    name: Background Canvas
+    description: The page background. Set on html and body by src/styles/index.css.
+    metadata:
+      status: {status: draft}
+      group: color.background
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: color.background.surface
+    name: Background Surface
+    description: Background of cards, panels and form fields that sit on the canvas.
+    metadata:
+      status: {status: draft}
+      group: color.background
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: color.background.raised
+    name: Background Raised
+    description: Background of layers that float above the page, such as dialogs, popovers and menus.
+    metadata:
+      status: {status: draft}
+      group: color.background
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: color.background.inverse
+    name: Background Inverse
+    description: A dark band or section on a light page (and the reverse in Dark).
+    metadata:
+      status: {status: draft}
+      group: color.background
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: Text and icons on this background use color.foreground.inverse, and components that offer an inverse prop set it.
+            checkedBy: manual
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: color.foreground.primary
+    name: Foreground Primary
+    description: Main text color, and the default color of icons.
+    metadata:
+      status: {status: draft}
+      group: color.foreground
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: color.foreground.secondary
+    name: Foreground Secondary
+    description: Supporting text such as descriptions and leads.
+    metadata:
+      status: {status: draft}
+      group: color.foreground
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: color.foreground.muted
+    name: Foreground Muted
+    description: Low-emphasis text such as captions, metadata and placeholders.
+    metadata:
+      status: {status: draft}
+      group: color.foreground
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: must-not
+            statement: Use for text the user needs to read to finish a task, such as an error or a required label.
+            alternatives:
+              - to: color.foreground.primary
+            checkedBy: manual
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: color.foreground.brand
+    name: Foreground Brand
+    description: Brand-colored text for small accents such as eyebrows. Passes contrast on the light canvas, unlike the action primary fill.
+    metadata:
+      status: {status: draft}
+      group: color.foreground
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: color.action.primary.default
+    name: Action Primary
+    description: Fill of the primary button and the main call to action. The brand orange.
+    metadata:
+      status: {status: draft}
+      group: color.action
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        items:
+          - level: should
+            statement: Use as the fill of the main action, always with color.action.primary.foreground for its text.
+          - level: must-not
+            statement: Use as a text color on the canvas or a surface. It fails contrast as text.
+            alternatives:
+              - to: color.foreground.brand
+            checkedBy: manual
+          - level: must-not
+            statement: Use as the background of cards, banners or long text.
+            alternatives:
+              - to: color.background.surface
+            checkedBy: manual
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: color.action.link.default
+    name: Action Link
+    description: Color of links in text and standalone links.
+    metadata:
+      status: {status: draft}
+      group: color.action
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: color.focus.ring
+    name: Focus Ring
+    description: The outline color for keyboard focus on every interactive component.
+    metadata:
+      status: {status: draft}
+      group: color.focus
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: Every custom interactive element shows a focus-visible outline in this color.
+            checkedBy: manual
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: color.status.danger.foreground
+    name: Status Danger Foreground
+    description: Text color for errors, such as a field error message.
+    metadata:
+      status: {status: draft}
+      group: color.status
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: must-not
+            statement: Use as a button fill. The danger button reads its own token, button.danger.background.default.
+            checkedBy: manual
+    tokenType: color
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: spacing.inline.default
+    name: Spacing Inline Default
+    description: 8px. Gap between items in a row, such as an icon and its label.
+    metadata:
+      status: {status: draft}
+      group: spacing
+    tokenType: dimension
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: spacing.stack.default
+    name: Spacing Stack Default
+    description: 16px. Gap between items in a column inside one group, such as fields in a form.
+    metadata:
+      status: {status: draft}
+      group: spacing
+    tokenType: dimension
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: spacing.inset.md
+    name: Spacing Inset Medium
+    description: 16px. Padding inside a box such as a panel.
+    metadata:
+      status: {status: draft}
+      group: spacing
+    tokenType: dimension
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: spacing.section.md
+    name: Spacing Section Medium
+    description: 48px. Gap between page sections. Use section.sm (32px) and section.lg (64px) for tighter or looser pages.
+    metadata:
+      status: {status: draft}
+      group: spacing
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: must-not
+            statement: Use as the gap inside a group.
+            alternatives:
+              - to: spacing.stack.default
+            checkedBy: manual
+    tokenType: dimension
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: radius.control
+    name: Radius Control
+    description: 8px. Corner radius of fields and other controls.
+    metadata:
+      status: {status: draft}
+      group: radius
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: must-not
+            statement: Use on cards and dialogs.
+            alternatives:
+              - to: radius.card
+            checkedBy: manual
+    tokenType: dimension
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: radius.card
+    name: Radius Card
+    description: 12px. Corner radius of cards and panels.
+    metadata:
+      status: {status: draft}
+      group: radius
+    tokenType: dimension
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: radius.dialog
+    name: Radius Dialog
+    description: 16px. Corner radius of dialogs.
+    metadata:
+      status: {status: draft}
+      group: radius
+    tokenType: dimension
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: radius.pill
+    name: Radius Pill
+    description: Fully rounded ends, for pills and chips.
+    metadata:
+      status: {status: draft}
+      group: radius
+    tokenType: dimension
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: elevation.card
+    name: Elevation Card
+    description: Shadow of a card on the canvas.
+    metadata:
+      status: {status: draft}
+      group: elevation
+    tokenType: shadow
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: elevation.dropdown
+    name: Elevation Dropdown
+    description: Shadow of popovers, menus and select lists.
+    metadata:
+      status: {status: draft}
+      group: elevation
+    tokenType: shadow
+    source: ../../tokens/semantic.css
+
+  - kind: token
+    id: elevation.dialog
+    name: Elevation Dialog
+    description: Shadow of dialogs, the highest layer.
+    metadata:
+      status: {status: draft}
+      group: elevation
+    tokenType: shadow
+    source: ../../tokens/semantic.css
+  - kind: entry
+    id: token-layers
+    name: Token layers
+    description: >-
+      How the three token layers fit together and which layer each kind of code reads. It exists so a value changed in Figma reaches every component and theme, and nothing in code bypasses it.
+    metadata:
+      tags: [tokens]
+      status: {status: draft}
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: Pages, templates and features read semantic tokens only (--color-*, --spacing-*, --radius-*, --type-*, --elevation-*, --icon-size-*).
+            checks:
+              - href: ../../scripts/lint-tokens.mjs
+                role: lint
+            checkedBy: automated
+          - level: must
+            statement: A component's CSS reads its own component tokens (--button-*, --input-*, --card-* …), which alias semantic tokens.
+            checks:
+              - href: ../../scripts/check-contracts.mjs
+                role: lint
+            checkedBy: automated
+          - level: must-not
+            statement: Use a primitive token (--color-brand-*, --color-neutral-*, --spacing-<number>, --radius-<number>, --type-size-* …) outside tokens/ and component-tokens.extended.css.
+            checks:
+              - href: ../../scripts/lint-tokens.mjs
+                role: lint
+            checkedBy: automated
+          - level: must-not
+            statement: Edit tokens/*.css by hand. They are exported from Figma. Ask a person, and change the Figma variable first.
+            checkedBy: manual
+      - kind: guidelines
+        for: agent
+        items:
+          - level: must
+            statement: IF no semantic token fits THEN ask a person ELSE use the closest semantic token by meaning, not by value. Never invent a value or a new variable.
+            checkedBy: assisted
+          - level: must
+            statement: IF a component needs a token Figma doesn't have yet THEN propose it in src/styles/component-tokens.extended.css, built only from semantic tokens, and ask a person first.
+            checkedBy: assisted
+      - kind: definitions
+        for: all
+        context: terms
+        items:
+          - term: color.background.*
+            definition: Surfaces. canvas is the page, surface is cards, panels and fields, raised is dialogs and popovers, subtle is a quiet fill, inverse is a dark band.
+          - term: color.foreground.*
+            definition: Text and icons. primary, secondary, muted, disabled, inverse (on inverse backgrounds) and brand.
+          - term: color.border.*
+            definition: Lines. subtle, default, strong, and focus for focused fields.
+          - term: color.action.*
+            definition: Fills of interactive controls. primary, secondary and disabled each have default, hover, pressed and foreground. link has default and hover.
+          - term: color.status.*
+            definition: success, warning, danger and info. Each has surface (tinted background), foreground (text on surface), border, solid (strong fill) and on-solid (text on solid).
+          - term: spacing.*
+            definition: inline (gap between items in a row), stack (gap between items in a column), inset (padding inside a box), section (gap between page sections), control (padding inside controls).
+          - term: radius.*
+            definition: By part. control, card, dialog, popover, badge, pill, none.
+          - term: type.*
+            definition: Composite type styles, used with font shorthand such as font var(--type-body-default). display, heading h1 to h4, body large/default/small, label default/small, caption, button.
+          - term: elevation.*
+            definition: Composite shadows. none, subtle, card, dropdown, dialog, toast.
+          - term: icon.size.*
+            definition: small, default, large, hero.

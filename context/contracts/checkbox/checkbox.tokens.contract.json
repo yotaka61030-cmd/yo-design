@@ -1,0 +1,419 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.checkbox.tokens",
+  "component": "ds.checkbox",
+  "name": "Checkbox tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Checkbox reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Checkbox/Checkbox.css",
+        "src/components/Field/Field.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "checkbox.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "input.label",
+      "type": "color",
+      "value": "{color.foreground.secondary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-secondary"
+      },
+      "css": "--input-label",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label",
+        "id": "VariableID:2:362"
+      },
+      "usedBy": [
+        ".yo-label { color }"
+      ]
+    },
+    {
+      "name": "input.label.type.family",
+      "type": "fontFamily",
+      "value": "{type.label.default.family}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-family"
+      },
+      "css": "--input-label-type-family",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/family",
+        "id": "VariableID:2:378"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "input.label.type.letter-spacing",
+      "type": "letterSpacing",
+      "value": "{type.label.default.letter-spacing}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-letter-spacing"
+      },
+      "css": "--input-label-type-letter-spacing",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/letter-spacing",
+        "id": "VariableID:2:383"
+      },
+      "usedBy": [
+        ".yo-label { letter-spacing }"
+      ]
+    },
+    {
+      "name": "input.label.type.line-height",
+      "type": "lineHeight",
+      "value": "{type.label.default.line-height}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-line-height"
+      },
+      "css": "--input-label-type-line-height",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/line-height",
+        "id": "VariableID:2:380"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "input.label.type.size",
+      "type": "fontSize",
+      "value": "{type.label.default.size}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-size"
+      },
+      "css": "--input-label-type-size",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/size",
+        "id": "VariableID:2:379"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "input.label.type.weight",
+      "type": "fontWeight",
+      "value": "{type.label.default.weight}",
+      "references": {
+        "layer": "semantic",
+        "css": "--type-label-default-weight"
+      },
+      "css": "--input-label-type-weight",
+      "origin": "figma",
+      "figma": {
+        "collection": "03 · Component",
+        "variable": "input/label/type/weight",
+        "id": "VariableID:2:381"
+      },
+      "usedBy": [
+        "via input.label.type"
+      ]
+    },
+    {
+      "name": "checkbox.radius",
+      "type": "borderRadius",
+      "value": "{radius.4}",
+      "references": {
+        "layer": "primitive",
+        "css": "--radius-4"
+      },
+      "css": "--checkbox-radius",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox__box { border-radius }"
+      ],
+      "issues": [
+        "References primitive radius.4 directly; component tokens should reference a semantic token."
+      ]
+    },
+    {
+      "name": "control.background",
+      "type": "color",
+      "value": "{color.background.surface}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-background-surface"
+      },
+      "css": "--control-background",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox__box { background }"
+      ]
+    },
+    {
+      "name": "control.border",
+      "type": "color",
+      "value": "{color.border.strong}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-strong"
+      },
+      "css": "--control-border",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox__box { border }"
+      ]
+    },
+    {
+      "name": "control.checked.background",
+      "type": "color",
+      "value": "{color.action.primary.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-primary-default"
+      },
+      "css": "--control-checked-background",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox[data-selected] .yo-checkbox__box, .yo-checkbox[data-indeterminate] .yo-checkbox__box { background }",
+        ".yo-checkbox[data-selected] .yo-checkbox__box, .yo-checkbox[data-indeterminate] .yo-checkbox__box { border-color }"
+      ]
+    },
+    {
+      "name": "control.checked.background.hover",
+      "type": "color",
+      "value": "{color.action.primary.hover}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-primary-hover"
+      },
+      "css": "--control-checked-background-hover",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox[data-hovered][data-selected] .yo-checkbox__box, .yo-checkbox[data-hovered][data-indeterminate] .yo-checkbox__box { background }",
+        ".yo-checkbox[data-hovered][data-selected] .yo-checkbox__box, .yo-checkbox[data-hovered][data-indeterminate] .yo-checkbox__box { border-color }"
+      ]
+    },
+    {
+      "name": "control.checked.foreground",
+      "type": "color",
+      "value": "{color.action.primary.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-primary-foreground"
+      },
+      "css": "--control-checked-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox__box { color }"
+      ]
+    },
+    {
+      "name": "control.disabled.background",
+      "type": "color",
+      "value": "{color.action.disabled.background}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-disabled-background"
+      },
+      "css": "--control-disabled-background",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox[data-disabled] .yo-checkbox__box { background }",
+        ".yo-checkbox[data-disabled] .yo-checkbox__box { border-color }"
+      ]
+    },
+    {
+      "name": "control.disabled.foreground",
+      "type": "color",
+      "value": "{color.action.disabled.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-action-disabled-foreground"
+      },
+      "css": "--control-disabled-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox[data-disabled] { color }",
+        ".yo-checkbox[data-disabled] .yo-checkbox__box { color }"
+      ]
+    },
+    {
+      "name": "control.gap",
+      "type": "dimension",
+      "value": "{spacing.inline.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inline-default"
+      },
+      "css": "--control-gap",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox, .yo-radio, .yo-switch { gap }"
+      ]
+    },
+    {
+      "name": "control.invalid.border",
+      "type": "color",
+      "value": "{color.status.danger.border}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-danger-border"
+      },
+      "css": "--control-invalid-border",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox[data-invalid] .yo-checkbox__box { border-color }"
+      ]
+    },
+    {
+      "name": "control.label",
+      "type": "color",
+      "value": "{color.foreground.primary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-primary"
+      },
+      "css": "--control-label",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox, .yo-radio, .yo-switch { color }"
+      ]
+    },
+    {
+      "name": "control.size",
+      "type": "dimension",
+      "value": "20px",
+      "references": {
+        "layer": "literal"
+      },
+      "css": "--control-size",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-checkbox__box { width }",
+        ".yo-checkbox__box { height }"
+      ],
+      "issues": [
+        "Hard-coded value 20px; add a semantic token (and a Figma variable) for it."
+      ]
+    }
+  ],
+  "composites": [
+    {
+      "name": "input.label.type",
+      "css": "--input-label-type",
+      "type": "typography",
+      "value": {
+        "fontWeight": "{input.label.type.weight}",
+        "fontSize": "{input.label.type.size}",
+        "lineHeight": "{input.label.type.line-height}",
+        "fontFamily": "{input.label.type.family}"
+      },
+      "usedBy": [
+        ".yo-label { font }"
+      ]
+    }
+  ],
+  "directSemantic": [
+    {
+      "name": "color.focus.ring",
+      "css": "--color-focus-ring",
+      "usedBy": [
+        ".yo-checkbox[data-focus-visible] .yo-checkbox__box { outline }"
+      ]
+    },
+    {
+      "name": "color.foreground.muted",
+      "css": "--color-foreground-muted",
+      "usedBy": [
+        ".yo-description { color }"
+      ]
+    },
+    {
+      "name": "color.foreground.secondary",
+      "css": "--color-foreground-secondary",
+      "usedBy": [
+        ".yo-checkbox[data-hovered]:not([data-selected], [data-indeterminate]) .yo-checkbox__box { border-color }"
+      ]
+    },
+    {
+      "name": "color.status.danger.foreground",
+      "css": "--color-status-danger-foreground",
+      "usedBy": [
+        ".yo-field-error { color }",
+        ".yo-required { color }"
+      ]
+    },
+    {
+      "name": "spacing.inset.md",
+      "css": "--spacing-inset-md",
+      "usedBy": [
+        ".yo-choice-group__items[data-orientation=\"horizontal\"] { gap }"
+      ]
+    },
+    {
+      "name": "spacing.stack.tight",
+      "css": "--spacing-stack-tight",
+      "usedBy": [
+        ".yo-choice-group { gap }",
+        ".yo-choice-group__items { gap }"
+      ]
+    },
+    {
+      "name": "type.body.small",
+      "css": "--type-body-small",
+      "usedBy": [
+        ".yo-checkbox, .yo-radio, .yo-switch { font }"
+      ]
+    },
+    {
+      "name": "type.caption",
+      "css": "--type-caption",
+      "usedBy": [
+        ".yo-description { font }",
+        ".yo-field-error { font }"
+      ]
+    }
+  ],
+  "directPrimitive": [],
+  "unused": [],
+  "excluded": []
+}

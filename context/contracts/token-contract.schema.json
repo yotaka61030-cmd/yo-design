@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token-contract.schema.json",
+  "title": "Component token contract",
+  "type": "object",
+  "required": ["id", "component", "version", "status", "source", "tokens"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ds\\.[a-z][a-z0-9-]*\\.tokens$" },
+    "component": { "type": "string" },
+    "name": { "type": "string" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "status": { "enum": ["draft", "beta", "stable", "deprecated"] },
+    "description": { "type": "string" },
+    "source": { "type": "object" },
+    "naming": { "type": "object" },
+    "composites": { "type": "array" },
+    "excluded": { "type": "array" },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "value", "css", "origin", "usedBy"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$" },
+          "type": { "enum": ["color", "dimension", "borderRadius", "fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing"] },
+          "value": { "type": "string", "pattern": "^\\{[a-z0-9.-]+\\}$" },
+          "references": { "type": "object", "properties": { "layer": { "enum": ["primitive", "semantic"] }, "css": { "type": "string" } } },
+          "css": { "type": "string", "pattern": "^--[a-z0-9-]+$" },
+          "origin": { "enum": ["figma", "extended"] },
+          "figma": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["collection", "variable", "id"] }] },
+          "usedBy": { "type": "array", "items": { "type": "string" } },
+          "issues": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

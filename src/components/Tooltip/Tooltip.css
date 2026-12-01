@@ -1,0 +1,17 @@
+.yo-tooltip {
+  max-width: 260px;
+  overflow-wrap: anywhere;
+  padding: var(--tooltip-padding-y) var(--tooltip-padding-x);
+  border-radius: var(--tooltip-radius);
+  background: var(--tooltip-background);
+  color: var(--tooltip-foreground);
+  font: var(--tooltip-type);
+  letter-spacing: var(--tooltip-type-letter-spacing);
+  box-shadow: var(--tooltip-elevation);
+}
+.yo-tooltip[data-entering] { animation: yo-fade-in 120ms ease-out; }
+.yo-tooltip[data-exiting] { animation: yo-fade-out 100ms ease-in; }
+.yo-tooltip__arrow svg { display: block; fill: var(--tooltip-background); }
+.yo-tooltip[data-placement="bottom"] .yo-tooltip__arrow svg { transform: rotate(180deg); }
+.yo-tooltip[data-placement="left"] .yo-tooltip__arrow svg { transform: rotate(-90deg); }
+.yo-tooltip[data-placement="right"] .yo-tooltip__arrow svg { transform: rotate(90deg); }

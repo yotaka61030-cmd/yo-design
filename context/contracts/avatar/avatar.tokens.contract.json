@@ -1,0 +1,153 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.avatar.tokens",
+  "component": "ds.avatar",
+  "name": "Avatar tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Avatar reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Avatar/Avatar.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "avatar.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "avatar.background",
+      "type": "color",
+      "value": "{color.selection.background}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-selection-background"
+      },
+      "css": "--avatar-background",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-avatar { background }"
+      ]
+    },
+    {
+      "name": "avatar.foreground",
+      "type": "color",
+      "value": "{color.selection.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-selection-foreground"
+      },
+      "css": "--avatar-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-avatar { color }"
+      ]
+    },
+    {
+      "name": "avatar.size.lg",
+      "type": "dimension",
+      "value": "56px",
+      "references": {
+        "layer": "literal"
+      },
+      "css": "--avatar-size-lg",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-avatar { width } when .yo-avatar[data-size=\"lg\"]",
+        ".yo-avatar { height } when .yo-avatar[data-size=\"lg\"]"
+      ],
+      "issues": [
+        "Hard-coded value 56px; add a semantic token (and a Figma variable) for it."
+      ]
+    },
+    {
+      "name": "avatar.size.md",
+      "type": "dimension",
+      "value": "40px",
+      "references": {
+        "layer": "literal"
+      },
+      "css": "--avatar-size-md",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-avatar { width }",
+        ".yo-avatar { height }"
+      ],
+      "issues": [
+        "Hard-coded value 40px; add a semantic token (and a Figma variable) for it."
+      ]
+    },
+    {
+      "name": "avatar.size.sm",
+      "type": "dimension",
+      "value": "32px",
+      "references": {
+        "layer": "literal"
+      },
+      "css": "--avatar-size-sm",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-avatar { width } when .yo-avatar[data-size=\"sm\"]",
+        ".yo-avatar { height } when .yo-avatar[data-size=\"sm\"]"
+      ],
+      "issues": [
+        "Hard-coded value 32px; add a semantic token (and a Figma variable) for it."
+      ]
+    }
+  ],
+  "composites": [],
+  "directSemantic": [
+    {
+      "name": "type.heading.h4",
+      "css": "--type-heading-h4",
+      "usedBy": [
+        ".yo-avatar[data-size=\"lg\"] { font }"
+      ]
+    },
+    {
+      "name": "type.label.default",
+      "css": "--type-label-default",
+      "usedBy": [
+        ".yo-avatar { font }"
+      ]
+    },
+    {
+      "name": "type.label.small",
+      "css": "--type-label-small",
+      "usedBy": [
+        ".yo-avatar[data-size=\"sm\"] { font }"
+      ]
+    }
+  ],
+  "directPrimitive": [
+    {
+      "name": "radius.full",
+      "css": "--radius-full",
+      "usedBy": [
+        ".yo-avatar { border-radius }"
+      ]
+    }
+  ],
+  "unused": [],
+  "excluded": []
+}

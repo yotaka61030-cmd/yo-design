@@ -1,0 +1,99 @@
+# In DSDS a pattern is kind: entry
+# A pattern is a decision already made: which components a page like this uses, and how they're arranged
+
+kind: entry
+id: company-profile
+name: Company profile page
+description: >-
+  A one-page company profile for a B2B services company: hero, about, services, numbers, selected work, partners, FAQ and contact. It exists so marketing pages share one structure and one set of components instead of being designed from scratch each time.
+
+metadata:
+  owner: Yo Design
+  tags: [pattern, marketing]
+  status: {status: draft}
+
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use for a company or product overview page that leads to a contact or booking action.
+      - level: should-not
+        statement: Use for app screens, forms or dashboards.
+        checkedBy: manual
+
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Each section starts with a GridFrame label (such as 01 — About) or a SectionHeading, numbered in page order.
+        checkedBy: manual
+      - level: must
+        statement: The page has one main call to action, repeated in the header, the hero and the closing section with the same wording.
+        checkedBy: manual
+      - level: must
+        statement: The header nav uses Link with the standalone variant, and jumps to sections on the same page.
+        checkedBy: manual
+      - level: must
+        statement: Numbers use Stat. Services and case studies use Card. FAQs use Accordion.
+        checkedBy: manual
+      - level: must
+        statement: An email address or a page in another site is a Link, not a Button.
+        checkedBy: manual
+
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: IF a section needs an icon for a service THEN pick one by meaning from the icon set ELSE leave it out. NEEDS CLARIFICATION, the set has no service icons yet, and the template reuses copy, edit and info as placeholders.
+        checkedBy: assisted
+      - level: must
+        statement: IF the page adds a motion component THEN follow the motion guidelines, with at most one full-screen effect.
+        checkedBy: assisted
+
+  # Parts of the page, top to bottom
+  - kind: definitions
+    for: all
+    context: anatomy
+    items:
+      - term: Header
+        definition: Logo, a nav of standalone Links, and one small primary Button.
+      - term: Hero
+        definition: GridFrame with the headline, a lead, a primary and an outline Button, and an optional Scene3D or IsoMachine.
+      - term: Ticker
+        definition: Marquee of capabilities.
+      - term: About
+        definition: A statement and three pillars (Vision, Mission, Values), each in a Reveal.
+      - term: Services
+        definition: A grid of Cards, each with an Icon, title, description and tag Badges.
+      - term: Numbers
+        definition: A row of Stat.
+      - term: Selected work
+        definition: Case study Cards with a headline metric.
+      - term: Partners
+        definition: A reversed Marquee of certifications and partners.
+      - term: FAQ
+        definition: Accordion of questions and answers.
+      - term: Contact
+        definition: Closing call to action with a primary Button and a Link.
+
+uses:
+  - to: button
+  - to: link
+  - to: card
+  - to: badge
+  - to: icon
+  - to: accordion
+  - to: stat
+  - to: section-heading
+  - to: grid-frame
+  - to: marquee
+  - to: reveal
+  - to: scene-3d
+  - to: iso-machine
+
+refs:
+  - href: ../../src/templates/CompanyProfile/CompanyProfile.tsx
+    rel: demo
+    role: The template (Storybook Templates/Company Profile)

@@ -1,0 +1,8 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Checkbox.stories";
+import { TokenContractView } from "../../stories/contracts/TokenContractView";
+import contract from "../../../context/contracts/checkbox/checkbox.tokens.contract.json";
+
+<Meta of={Stories} name="Token Contract" />
+
+<Unstyled><TokenContractView contract={contract} sourcePath="context/contracts/checkbox/checkbox.tokens.contract.json" /></Unstyled>

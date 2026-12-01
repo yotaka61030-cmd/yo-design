@@ -1,0 +1,187 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.card",
+  "name": "Card",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Groups related content and actions.",
+  "tokenContract": "./card.tokens.contract.json",
+  "semantics": {
+    "element": "div",
+    "role": "none (use as=\"article\" or \"section\" for landmarks)"
+  },
+  "props": [
+    {
+      "name": "as",
+      "description": "Rendered element.",
+      "type": {
+        "enum": [
+          "div",
+          "article",
+          "section",
+          "li"
+        ]
+      },
+      "default": "div",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "as"
+        }
+      }
+    },
+    {
+      "name": "flat",
+      "description": "Removes the shadow, e.g. for cards inside cards.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Flat"
+        },
+        "code": {
+          "prop": "flat",
+          "dataAttribute": "data-flat"
+        }
+      }
+    },
+    {
+      "name": "children",
+      "description": "Card parts: CardHeader, CardContent, CardFooter.",
+      "type": "node",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "children"
+        }
+      }
+    }
+  ],
+  "subcomponents": [
+    {
+      "name": "CardHeader",
+      "element": "div",
+      "props": [
+        "children"
+      ]
+    },
+    {
+      "name": "CardTitle",
+      "element": "h3",
+      "props": [
+        "level: 2 | 3 | 4 | 5 | 6",
+        "children"
+      ]
+    },
+    {
+      "name": "CardDescription",
+      "element": "p",
+      "props": [
+        "children"
+      ]
+    },
+    {
+      "name": "CardContent",
+      "element": "div",
+      "props": [
+        "children"
+      ]
+    },
+    {
+      "name": "CardFooter",
+      "element": "div",
+      "props": [
+        "children"
+      ]
+    }
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "gap": "{card.gap}",
+        "padding": "{card.padding}",
+        "border-color": "{card.border}",
+        "border-width": "1px",
+        "border-radius": "{card.radius}",
+        "background-color": "{card.background}",
+        "color": "{card.foreground}",
+        "box-shadow": "{card.elevation}"
+      },
+      "variants": {
+        "flat=true": {
+          "box-shadow": "none"
+        }
+      },
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "parts": {
+        "header": {
+          "element": "div",
+          "tokens": {
+            "gap": "{spacing.4}"
+          },
+          "layout": {
+            "display": "flex",
+            "direction": "column"
+          }
+        },
+        "title": {
+          "element": "h3",
+          "description": "CardTitle; level prop sets h2–h6.",
+          "tokens": {
+            "font": "{card.title.type}",
+            "letter-spacing": "{card.title.type.letter-spacing}"
+          }
+        },
+        "description": {
+          "element": "p",
+          "tokens": {
+            "font": "{type.body.small}",
+            "color": "{color.foreground.secondary}"
+          }
+        },
+        "content": {
+          "element": "div",
+          "tokens": {
+            "color": "{color.foreground.secondary}"
+          }
+        },
+        "footer": {
+          "element": "div",
+          "tokens": {
+            "gap": "{spacing.inline.default}"
+          },
+          "layout": {
+            "display": "flex",
+            "direction": "row",
+            "align": "center"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA",
+    "notes": "Not interactive itself. Put links/buttons inside rather than making the whole card clickable."
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Card component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Card",
+      "export": "Card"
+    },
+    "storybook": {
+      "id": "layout-display-card"
+    }
+  }
+}

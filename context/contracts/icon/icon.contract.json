@@ -1,0 +1,126 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.icon",
+  "name": "Icon",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Inline SVG icons in the Solar Linear style. Decorative by default; pass label when the icon carries meaning on its own.",
+  "tokenContract": "./icon.tokens.contract.json",
+  "semantics": {
+    "element": "svg",
+    "role": "img (when label) / aria-hidden"
+  },
+  "props": [
+    {
+      "name": "name",
+      "description": "Which icon.",
+      "type": {
+        "enum": [
+          "chevron-down",
+          "check",
+          "minus",
+          "close",
+          "plus",
+          "info",
+          "search",
+          "more",
+          "trash",
+          "edit",
+          "copy"
+        ]
+      },
+      "default": "info",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Name",
+          "values": {
+            "chevron-down": "Chevron-down",
+            "check": "Check",
+            "minus": "Minus",
+            "close": "Close",
+            "plus": "Plus",
+            "info": "Info",
+            "search": "Search",
+            "more": "More",
+            "trash": "Trash",
+            "edit": "Edit",
+            "copy": "Copy"
+          }
+        },
+        "code": {
+          "prop": "name"
+        }
+      }
+    },
+    {
+      "name": "size",
+      "description": "Pixel size. Defaults to the --icon-size set by the parent component.",
+      "type": "number",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "size"
+        }
+      }
+    },
+    {
+      "name": "label",
+      "description": "Accessible label. Without it the icon is hidden from screen readers.",
+      "type": "text",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "label"
+        }
+      }
+    }
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "width": "{icon.size}",
+        "height": "{icon.size}",
+        "stroke": "currentColor",
+        "stroke-width": "1.5px",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round"
+      },
+      "variants": {
+        "name=more": {
+          "stroke-width": "2.5px"
+        }
+      },
+      "layout": {
+        "display": "inline-block"
+      },
+      "parts": {
+        "path": {
+          "element": "path",
+          "description": "24×24 viewBox."
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA",
+    "notes": "Icons inside buttons are decorative; give the button an aria-label instead."
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Icon component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Icon",
+      "export": "Icon"
+    },
+    "storybook": {
+      "id": "layout-display-icon"
+    }
+  }
+}

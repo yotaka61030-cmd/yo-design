@@ -1,0 +1,18 @@
+.yo-grid-frame {
+  --grid-line: color-mix(in srgb, var(--color-border-subtle) 70%, transparent);
+  position: relative; border-top: 1px solid var(--grid-line);
+  background-image: linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: calc(100% / var(--grid-cols)) 100%;
+  background-position: -0.5px 0;
+}
+.yo-grid-frame__cross { position: absolute; top: -6px; width: 11px; height: 11px; z-index: 1; color: var(--color-foreground-muted); }
+.yo-grid-frame__cross[data-pos="tl"] { left: -5px; }
+.yo-grid-frame__cross[data-pos="tr"] { right: -6px; }
+.yo-grid-frame__cross::before, .yo-grid-frame__cross::after { content: ""; position: absolute; background: currentColor; }
+.yo-grid-frame__cross::before { left: 5px; top: 0; width: 1px; height: 100%; }
+.yo-grid-frame__cross::after { top: 5px; left: 0; height: 1px; width: 100%; }
+.yo-grid-frame__bar {
+  display: flex; justify-content: space-between; gap: var(--spacing-16); padding: var(--spacing-12) var(--spacing-16);
+  font: var(--type-label-small); font-family: ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--color-foreground-muted);
+}

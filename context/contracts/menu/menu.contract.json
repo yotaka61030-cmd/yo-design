@@ -1,0 +1,248 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.menu",
+  "name": "Menu",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "A list of actions in a popover, opened from a button.",
+  "tokenContract": "./menu.tokens.contract.json",
+  "semantics": {
+    "element": "div",
+    "role": "menu"
+  },
+  "props": [
+    {
+      "name": "placement",
+      "description": "Where the popover opens relative to the trigger.",
+      "type": {
+        "enum": [
+          "bottom start",
+          "bottom end",
+          "top start",
+          "top end",
+          "bottom",
+          "top"
+        ]
+      },
+      "default": "bottom start",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "placement"
+        }
+      }
+    },
+    {
+      "name": "items",
+      "description": "Data for dynamic menus.",
+      "type": "node",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "items"
+        }
+      }
+    },
+    {
+      "name": "onAction",
+      "description": "Called with the key of the activated item.",
+      "type": "event",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "onAction"
+        }
+      }
+    }
+  ],
+  "subcomponents": [
+    {
+      "name": "MenuItem",
+      "element": "div",
+      "role": "menuitem",
+      "props": [
+        "id",
+        "children",
+        "icon",
+        "shortcut",
+        "isDanger",
+        "isDisabled"
+      ],
+      "figma": {
+        "icon": {
+          "kind": "INSTANCE_SWAP",
+          "property": "Icon"
+        },
+        "shortcut": {
+          "kind": "TEXT",
+          "property": "Shortcut"
+        },
+        "isDanger": {
+          "kind": "BOOLEAN",
+          "property": "Danger"
+        },
+        "isDisabled": {
+          "kind": "BOOLEAN",
+          "property": "Disabled"
+        }
+      }
+    },
+    {
+      "name": "MenuSection",
+      "element": "section",
+      "role": "group",
+      "props": [
+        "title",
+        "children"
+      ]
+    },
+    {
+      "name": "MenuSeparator",
+      "element": "hr",
+      "role": "separator",
+      "props": []
+    },
+    {
+      "name": "MenuTrigger",
+      "element": "—",
+      "props": [
+        "children: [trigger, Menu]",
+        "isOpen",
+        "onOpenChange"
+      ]
+    }
+  ],
+  "states": [
+    "entering",
+    "exiting"
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "element": "div",
+      "description": "Floating surface rendered in a portal.",
+      "tokens": {
+        "padding": "{popover.padding}",
+        "border-color": "{popover.border}",
+        "border-width": "1px",
+        "border-radius": "{popover.radius}",
+        "background-color": "{popover.background}",
+        "color": "{popover.foreground}",
+        "box-shadow": "{popover.elevation}",
+        "min-width": "var(--trigger-width)"
+      },
+      "states": {
+        "entering": {
+          "animation": "zoom-in 120ms"
+        },
+        "exiting": {
+          "animation": "fade-out 100ms"
+        }
+      },
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "parts": {
+        "item": {
+          "element": "div",
+          "tokens": {
+            "padding-block": "{list-item.padding-y}",
+            "padding-inline": "{list-item.padding-x}",
+            "border-radius": "{list-item.radius}",
+            "font": "{type.body.small}",
+            "color": "{popover.foreground}",
+            "gap": "{spacing.inline.default}",
+            "icon-size": "{icon.size.small}"
+          },
+          "states": {
+            "hover": {
+              "background-color": "{list-item.background.hover}"
+            },
+            "focused": {
+              "background-color": "{list-item.background.hover}"
+            },
+            "focus-visible": {
+              "box-shadow": "inset 0 0 0 2px {color.focus.ring}"
+            },
+            "selected": {
+              "color": "{list-item.selected.foreground}",
+              "font-weight": "{type.weight.500}"
+            },
+            "disabled": {
+              "color": "{color.foreground.disabled}"
+            },
+            "danger": {
+              "color": "{list-item.danger.foreground}"
+            }
+          },
+          "description": "MenuItem: optional icon, label, optional shortcut."
+        },
+        "shortcut": {
+          "element": "kbd",
+          "tokens": {
+            "font": "{type.caption}",
+            "color": "{color.foreground.muted}"
+          },
+          "visibleWhen": {
+            "prop": "shortcut"
+          }
+        },
+        "sectionHeader": {
+          "element": "header",
+          "tokens": {
+            "font": "{type.label.small}",
+            "color": "{color.foreground.muted}",
+            "padding-inline": "{list-item.padding-x}"
+          }
+        },
+        "separator": {
+          "element": "hr",
+          "tokens": {
+            "background-color": "{separator.color}",
+            "height": "1px",
+            "margin-block": "{spacing.4}"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": [
+      [
+        "↑ ↓",
+        "Move"
+      ],
+      [
+        "Enter / Space",
+        "Activate"
+      ],
+      [
+        "Esc",
+        "Close"
+      ],
+      [
+        "Type",
+        "Jump to item"
+      ]
+    ]
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Menu component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Menu",
+      "export": "Menu",
+      "primitive": "react-aria-components/MenuTrigger + Menu"
+    },
+    "storybook": {
+      "id": "overlays-menu"
+    }
+  }
+}

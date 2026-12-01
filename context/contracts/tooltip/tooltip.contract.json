@@ -1,0 +1,191 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.tooltip",
+  "name": "Tooltip",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "A short label shown on hover or keyboard focus. Never put interactive content inside.",
+  "tokenContract": "./tooltip.tokens.contract.json",
+  "semantics": {
+    "element": "div",
+    "role": "tooltip"
+  },
+  "props": [
+    {
+      "name": "content",
+      "description": "Tooltip text.",
+      "type": "text",
+      "default": "Tooltip",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "content"
+        }
+      }
+    },
+    {
+      "name": "children",
+      "description": "The trigger. Must be focusable, e.g. a Button.",
+      "type": "node",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "children"
+        }
+      }
+    },
+    {
+      "name": "placement",
+      "description": "Side of the trigger. Flips automatically when there's no room.",
+      "type": {
+        "enum": [
+          "top",
+          "bottom",
+          "start",
+          "end",
+          "left",
+          "right"
+        ]
+      },
+      "default": "top",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Placement",
+          "values": {
+            "top": "Top",
+            "bottom": "Bottom",
+            "start": "Start",
+            "end": "End",
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "code": {
+          "prop": "placement",
+          "dataAttribute": "data-placement"
+        }
+      }
+    },
+    {
+      "name": "delay",
+      "description": "Hover delay in ms before showing. Focus shows it immediately.",
+      "type": "number",
+      "default": 600,
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "delay"
+        }
+      }
+    },
+    {
+      "name": "offset",
+      "description": "Gap between trigger and tooltip in px.",
+      "type": "number",
+      "default": 8,
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "offset"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents interaction and communicates unavailability.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Disabled"
+        },
+        "code": {
+          "prop": "isDisabled",
+          "dataAttribute": "data-disabled"
+        }
+      }
+    }
+  ],
+  "states": [
+    "entering",
+    "exiting"
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "padding-block": "{tooltip.padding-y}",
+        "padding-inline": "{tooltip.padding-x}",
+        "border-radius": "{tooltip.radius}",
+        "background-color": "{tooltip.background}",
+        "color": "{tooltip.foreground}",
+        "font": "{tooltip.type}",
+        "letter-spacing": "{tooltip.type.letter-spacing}",
+        "box-shadow": "{tooltip.elevation}",
+        "max-width": "260px"
+      },
+      "states": {
+        "entering": {
+          "animation": "fade-in 120ms"
+        },
+        "exiting": {
+          "animation": "fade-out 100ms"
+        }
+      },
+      "layout": {
+        "display": "block"
+      },
+      "parts": {
+        "arrow": {
+          "element": "svg",
+          "description": "10×6 arrow pointing at the trigger; rotates with placement.",
+          "tokens": {
+            "fill": "{tooltip.background}"
+          }
+        },
+        "label": {
+          "element": "span",
+          "content": {
+            "prop": "content"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "keyboard": [
+      [
+        "Focus",
+        "Show"
+      ],
+      [
+        "Esc",
+        "Hide"
+      ]
+    ],
+    "notes": "The trigger, not the tooltip, needs the hit area; tooltip text is also exposed via aria-describedby."
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Tooltip component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Tooltip",
+      "export": "Tooltip",
+      "primitive": "react-aria-components/TooltipTrigger + Tooltip"
+    },
+    "storybook": {
+      "id": "overlays-tooltip"
+    }
+  }
+}

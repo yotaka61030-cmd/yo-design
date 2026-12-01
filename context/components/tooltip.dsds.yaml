@@ -1,0 +1,87 @@
+# Tooltip usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: tooltip
+name: Tooltip
+description: >-
+  A short label shown on hover or keyboard focus. Never put interactive content inside. It exists so icon-only controls can show their name on hover and keyboard focus.
+metadata:
+  owner: Yo Design
+  tags: [overlay]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use to show a short label for a control, such as the name of an icon-only Button.
+      - level: must-not
+        statement: Put links, buttons or other interactive content inside a tooltip.
+        alternatives:
+          - to: dialog
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Wrap a focusable trigger so keyboard users can open it too.
+        checkedBy: manual
+      - level: must-not
+        statement: Put information only in a tooltip that the user needs to finish the task.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: The trigger, not the tooltip, needs the hit area; tooltip text is also exposed via aria-describedby.
+        checkedBy: manual
+      - level: must
+        statement: "Keyboard support stays as React Aria provides it: Focus (Show), Esc (Hide)."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+            note: WCAG 2.1.1 Keyboard
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: "Use only the props and values in the contract tooltip.contract.json. In code the prop names are: disabled → isDisabled."
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Tooltip from src/components, never from src/components/Tooltip directly.
+        checkedBy: manual
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: entering, exiting"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: dialog
+refs:
+  - href: ../../src/components/Tooltip/Tooltip.tsx
+    rel: source
+    role: Tooltip source, built on react-aria-components/TooltipTrigger + Tooltip
+  - href: ../../src/components/Tooltip/Tooltip.stories.tsx
+    rel: demo
+    role: Storybook stories (id overlays-tooltip)
+specs:
+  - href: ../contracts/tooltip/tooltip.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/tooltip/tooltip.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

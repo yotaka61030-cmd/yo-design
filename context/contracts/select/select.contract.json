@@ -1,0 +1,408 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.select",
+  "name": "Select",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Chooses one option from a collapsible list, with type-ahead and full keyboard support.",
+  "tokenContract": "./select.tokens.contract.json",
+  "semantics": {
+    "element": "button + listbox",
+    "role": "button (aria-haspopup=listbox)"
+  },
+  "props": [
+    {
+      "name": "label",
+      "description": "Visible label, linked to the control with aria-labelledby.",
+      "type": "text",
+      "default": "Label",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "label"
+        }
+      }
+    },
+    {
+      "name": "description",
+      "description": "Helper text under the control, linked with aria-describedby.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Description"
+        },
+        "code": {
+          "prop": "description"
+        }
+      }
+    },
+    {
+      "name": "errorMessage",
+      "description": "Shown under the control when invalid.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Error message"
+        },
+        "code": {
+          "prop": "errorMessage"
+        }
+      }
+    },
+    {
+      "name": "placeholder",
+      "description": "Shown in the trigger while nothing is selected.",
+      "type": "text",
+      "default": "Select an option",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Placeholder"
+        },
+        "code": {
+          "prop": "placeholder"
+        }
+      }
+    },
+    {
+      "name": "selectedKey",
+      "description": "Id of the selected item (controlled). Use defaultSelectedKey for uncontrolled.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Value"
+        },
+        "code": {
+          "prop": "selectedKey"
+        }
+      }
+    },
+    {
+      "name": "items",
+      "description": "Data for dynamic lists; render each with SelectItem.",
+      "type": "node",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "items"
+        }
+      }
+    },
+    {
+      "name": "open",
+      "description": "Whether the list is open (for Figma previews; in code it's managed internally).",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Open"
+        },
+        "code": {
+          "prop": "isOpen",
+          "dataAttribute": "data-open"
+        }
+      }
+    },
+    {
+      "name": "required",
+      "description": "Marks the field as required and adds an asterisk to the label.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Required"
+        },
+        "code": {
+          "prop": "isRequired",
+          "dataAttribute": "data-required"
+        }
+      }
+    },
+    {
+      "name": "invalid",
+      "description": "Shows the error styling and message. Also set automatically by native validation.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Invalid"
+        },
+        "code": {
+          "prop": "isInvalid",
+          "dataAttribute": "data-invalid"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents interaction and communicates unavailability.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Disabled"
+        },
+        "code": {
+          "prop": "isDisabled",
+          "dataAttribute": "data-disabled"
+        }
+      }
+    },
+    {
+      "name": "onSelectionChange",
+      "description": "Called with the newly selected key.",
+      "type": "event",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "onSelectionChange"
+        }
+      }
+    }
+  ],
+  "subcomponents": [
+    {
+      "name": "SelectItem",
+      "element": "div",
+      "role": "option",
+      "props": [
+        "id",
+        "children",
+        "textValue",
+        "isDisabled"
+      ]
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "open",
+    "invalid",
+    "disabled"
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "gap": "{input.gap}"
+      },
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "parts": {
+        "label": {
+          "element": "label",
+          "content": {
+            "prop": "label"
+          },
+          "tokens": {
+            "font": "{input.label.type}",
+            "color": "{input.label}",
+            "letter-spacing": "{input.label.type.letter-spacing}"
+          }
+        },
+        "requiredMark": {
+          "element": "span",
+          "description": "Asterisk after the label.",
+          "tokens": {
+            "color": "{color.status.danger.foreground}"
+          },
+          "visibleWhen": {
+            "prop": "required"
+          },
+          "a11y": {
+            "ariaHidden": true
+          }
+        },
+        "description": {
+          "element": "span",
+          "content": {
+            "prop": "description"
+          },
+          "tokens": {
+            "font": "{type.caption}",
+            "color": "{color.foreground.muted}"
+          },
+          "visibleWhen": {
+            "prop": "description"
+          }
+        },
+        "errorMessage": {
+          "element": "span",
+          "content": {
+            "prop": "errorMessage"
+          },
+          "tokens": {
+            "font": "{type.caption}",
+            "color": "{color.status.danger.foreground}"
+          },
+          "visibleWhen": {
+            "prop": "invalid"
+          }
+        },
+        "trigger": {
+          "element": "button",
+          "description": "Looks like the TextField input box.",
+          "tokens": {
+            "background-color": "{input.background}",
+            "color": "{input.foreground}",
+            "border-color": "{input.border.default}",
+            "border-width": "1px",
+            "border-radius": "{input.radius}",
+            "padding-inline": "{input.padding-x}",
+            "padding-block": "{input.padding-y}",
+            "gap": "{input.gap}",
+            "font": "{input.type}"
+          },
+          "states": {
+            "hover": {
+              "border-color": "{color.foreground.secondary}"
+            },
+            "focus-visible": {
+              "border-color": "{input.border.focus}",
+              "box-shadow": "0 0 0 1px {input.border.focus}"
+            },
+            "open": {
+              "border-color": "{input.border.focus}",
+              "box-shadow": "0 0 0 1px {input.border.focus}"
+            },
+            "invalid": {
+              "border-color": "{input.border.error}"
+            },
+            "disabled": {
+              "background-color": "{input.disabled.background}",
+              "color": "{input.disabled.foreground}",
+              "border-color": "transparent"
+            }
+          },
+          "parts": {
+            "value": {
+              "element": "span",
+              "content": {
+                "prop": "selectedKey"
+              },
+              "states": {
+                "placeholder": {
+                  "color": "{input.placeholder}"
+                }
+              }
+            },
+            "chevron": {
+              "element": "svg",
+              "icon": {
+                "asset": "chevron-down",
+                "size": "{input.icon-size}"
+              },
+              "tokens": {
+                "color": "{color.foreground.muted}"
+              },
+              "states": {
+                "open": {
+                  "transform": "rotate(180deg)"
+                }
+              }
+            }
+          }
+        },
+        "popover": {
+          "element": "div",
+          "description": "Floating surface rendered in a portal.",
+          "tokens": {
+            "padding": "{popover.padding}",
+            "border-color": "{popover.border}",
+            "border-width": "1px",
+            "border-radius": "{popover.radius}",
+            "background-color": "{popover.background}",
+            "color": "{popover.foreground}",
+            "box-shadow": "{popover.elevation}",
+            "min-width": "var(--trigger-width)"
+          }
+        },
+        "option": {
+          "element": "div",
+          "tokens": {
+            "padding-block": "{list-item.padding-y}",
+            "padding-inline": "{list-item.padding-x}",
+            "border-radius": "{list-item.radius}",
+            "font": "{type.body.small}",
+            "color": "{popover.foreground}",
+            "gap": "{spacing.inline.default}",
+            "icon-size": "{icon.size.small}"
+          },
+          "states": {
+            "hover": {
+              "background-color": "{list-item.background.hover}"
+            },
+            "focused": {
+              "background-color": "{list-item.background.hover}"
+            },
+            "focus-visible": {
+              "box-shadow": "inset 0 0 0 2px {color.focus.ring}"
+            },
+            "selected": {
+              "color": "{list-item.selected.foreground}",
+              "font-weight": "{type.weight.500}"
+            },
+            "disabled": {
+              "color": "{color.foreground.disabled}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "minHitArea": 44,
+    "keyboard": [
+      [
+        "Space / Enter / ↓",
+        "Open"
+      ],
+      [
+        "↑ ↓",
+        "Move"
+      ],
+      [
+        "Enter",
+        "Select"
+      ],
+      [
+        "Esc",
+        "Close"
+      ],
+      [
+        "Type",
+        "Jump to item"
+      ]
+    ]
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Select component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Select",
+      "export": "Select",
+      "primitive": "react-aria-components/Select"
+    },
+    "storybook": {
+      "id": "forms-select"
+    }
+  }
+}

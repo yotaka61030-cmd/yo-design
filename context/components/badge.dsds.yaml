@@ -1,0 +1,78 @@
+# Badge usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: badge
+name: Badge
+description: >-
+  A short status label. Pair color with text so meaning doesn't rely on color alone. It exists so status is shown the same way everywhere, with color and text together.
+metadata:
+  owner: Yo Design
+  tags: [display, status]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use for a short status label, such as Active, Pending or Failed.
+      - level: must-not
+        statement: Use a Badge as something pressable.
+        alternatives:
+          - to: button
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Pick the variant by meaning: success, warning, danger or info."
+        checkedBy: manual
+      - level: must
+        statement: Always include text. The dot or color alone is not enough.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - refs:
+          - to: shared-a11y#color-not-only
+            rel: same-as
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: Use only the props and values in the contract badge.contract.json.
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Badge from src/components, never from src/components/Badge directly.
+        checkedBy: manual
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: default only"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: button
+refs:
+  - href: ../../src/components/Badge/Badge.tsx
+    rel: source
+    role: Badge source, built on plain React
+  - href: ../../src/components/Badge/Badge.stories.tsx
+    rel: demo
+    role: Storybook stories (id layout-display-badge)
+specs:
+  - href: ../contracts/badge/badge.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/badge/badge.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

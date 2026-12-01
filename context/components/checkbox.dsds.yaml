@@ -1,0 +1,96 @@
+# Checkbox usage rules in DSDS 0.23 format https://designsystemdocspec.org
+# Props, states, anatomy and tokens live in the contract (see specs). If this file and the contract disagree, the contract wins.
+# Never change an id once it's in use. To rename, change name
+kind: component
+id: checkbox
+name: Checkbox
+description: >-
+  Turns an option on or off, or picks several options from a group. Supports an indeterminate state. It exists so on and off choices and multi-select lists work the same way in every form.
+metadata:
+  owner: Yo Design
+  tags: [form, selection]
+  since: "1.0.0"
+  status: {status: draft}
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Use to turn one option on or off as part of a form, or to pick several options from a group (CheckboxGroup).
+      - level: must-not
+        statement: Use for a setting that takes effect right away without a Save step.
+        alternatives:
+          - to: switch
+        checkedBy: manual
+      - level: must-not
+        statement: Use when the user must pick exactly one option.
+        alternatives:
+          - to: radiogroup
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Every checkbox has a visible label in children.
+        checkedBy: manual
+      - level: should
+        statement: Use the indeterminate state only for a parent checkbox whose children are partly selected.
+        checkedBy: manual
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+      - refs:
+          - to: shared-a11y#target-size-min
+            rel: same-as
+      - refs:
+          - to: shared-a11y#text-contrast
+            rel: same-as
+      - level: must
+        statement: The whole row (box + label) is the hit area.
+        checkedBy: manual
+      - level: must
+        statement: "Keyboard support stays as React Aria provides it: Space (Toggle)."
+        evidence:
+          - href: https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+            note: WCAG 2.1.1 Keyboard
+        checkedBy: manual
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: "Use only the props and values in the contract checkbox.contract.json. In code the prop names are: selected → isSelected, indeterminate → isIndeterminate, invalid → isInvalid, disabled → isDisabled."
+        checks:
+          - href: ../../scripts/check-contracts.mjs
+            role: lint
+        checkedBy: automated
+      - level: must
+        statement: Import Checkbox from src/components, never from src/components/Checkbox directly.
+        checkedBy: manual
+  - kind: steps
+    for: agent
+    ordered: false
+    title: Check before handing off
+    items:
+      - title: "Every state in the contract works in Light and Dark: hover, pressed, focus-visible, selected, indeterminate, invalid, disabled"
+      - title: npm run contracts:check ends with 0 errors
+alternatives:
+  - to: switch
+  - to: radiogroup
+refs:
+  - href: ../../src/components/Checkbox/Checkbox.tsx
+    rel: source
+    role: Checkbox source, built on react-aria-components/Checkbox
+  - href: ../../src/components/Checkbox/Checkbox.stories.tsx
+    rel: demo
+    role: Storybook stories (id forms-checkbox)
+specs:
+  - href: ../contracts/checkbox/checkbox.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/checkbox/checkbox.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"

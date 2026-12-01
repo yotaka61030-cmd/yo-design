@@ -1,0 +1,80 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.separator",
+  "name": "Separator",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "A thin line that separates groups of content.",
+  "tokenContract": "./separator.tokens.contract.json",
+  "semantics": {
+    "element": "hr",
+    "role": "separator"
+  },
+  "props": [
+    {
+      "name": "orientation",
+      "description": "Horizontal fills the width; vertical stretches to the row height.",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "horizontal",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Orientation",
+          "values": {
+            "horizontal": "Horizontal",
+            "vertical": "Vertical"
+          }
+        },
+        "code": {
+          "prop": "orientation",
+          "dataAttribute": "aria-orientation"
+        }
+      }
+    }
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "background-color": "{separator.color}",
+        "height": "1px",
+        "width": "100%"
+      },
+      "variants": {
+        "orientation=vertical": {
+          "width": "1px",
+          "height": "auto"
+        }
+      },
+      "layout": {
+        "display": "block"
+      },
+      "parts": {}
+    }
+  },
+  "a11y": {
+    "focusVisible": false,
+    "contrast": "AA"
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Separator component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Separator",
+      "export": "Separator",
+      "primitive": "react-aria-components/Separator"
+    },
+    "storybook": {
+      "id": "layout-display-separator"
+    }
+  }
+}

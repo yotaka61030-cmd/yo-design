@@ -1,0 +1,54 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.separator.tokens",
+  "component": "ds.separator",
+  "name": "Separator tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Separator reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Separator/Separator.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "separator.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "separator.color",
+      "type": "color",
+      "value": "{color.border.subtle}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-subtle"
+      },
+      "css": "--separator-color",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-separator { background }"
+      ]
+    }
+  ],
+  "composites": [],
+  "directSemantic": [],
+  "directPrimitive": [],
+  "unused": [],
+  "excluded": []
+}

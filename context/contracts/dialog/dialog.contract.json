@@ -1,0 +1,311 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.dialog",
+  "name": "Dialog",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "A modal window for focused tasks and confirmations. Traps focus, returns it to the trigger on close, and closes with Escape.",
+  "tokenContract": "./dialog.tokens.contract.json",
+  "semantics": {
+    "element": "section",
+    "role": "dialog"
+  },
+  "props": [
+    {
+      "name": "title",
+      "description": "Heading; also the dialog's accessible name.",
+      "type": "text",
+      "default": "Dialog title",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Title"
+        },
+        "code": {
+          "prop": "title"
+        }
+      }
+    },
+    {
+      "name": "children",
+      "description": "Body content.",
+      "type": "node",
+      "bindings": {
+        "figma": {
+          "kind": "INSTANCE_SWAP",
+          "property": "Body"
+        },
+        "code": {
+          "prop": "children"
+        }
+      }
+    },
+    {
+      "name": "footer",
+      "description": "Actions, usually Buttons. Receives close().",
+      "type": "node",
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Show footer"
+        },
+        "code": {
+          "prop": "footer"
+        }
+      }
+    },
+    {
+      "name": "size",
+      "description": "Max width: sm 400px, md 480px, lg 640px.",
+      "type": {
+        "enum": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "default": "md",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Size",
+          "values": {
+            "sm": "Small",
+            "md": "Medium",
+            "lg": "Large"
+          }
+        },
+        "code": {
+          "prop": "size",
+          "dataAttribute": "data-size"
+        }
+      }
+    },
+    {
+      "name": "role",
+      "description": "alertdialog for confirmations that must be answered; it can't be dismissed by clicking outside.",
+      "type": {
+        "enum": [
+          "dialog",
+          "alertdialog"
+        ]
+      },
+      "default": "dialog",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Type",
+          "values": {
+            "dialog": "Dialog",
+            "alertdialog": "Alert"
+          }
+        },
+        "code": {
+          "prop": "role"
+        }
+      }
+    },
+    {
+      "name": "showCloseButton",
+      "description": "Shows the × button in the header.",
+      "type": "boolean",
+      "default": true,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Close button"
+        },
+        "code": {
+          "prop": "showCloseButton"
+        }
+      }
+    },
+    {
+      "name": "dismissable",
+      "description": "Close when clicking the scrim. Defaults to true, or false for alertdialog.",
+      "type": "boolean",
+      "default": true,
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "isDismissable"
+        }
+      }
+    },
+    {
+      "name": "isOpen",
+      "description": "Open state (controlled). Or wrap trigger + Dialog in DialogTrigger.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "isOpen"
+        }
+      }
+    },
+    {
+      "name": "onOpenChange",
+      "description": "Called when the dialog opens or closes.",
+      "type": "event",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "onOpenChange"
+        }
+      }
+    }
+  ],
+  "states": [
+    "entering",
+    "exiting"
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "description": "The modal surface.",
+      "tokens": {
+        "background-color": "{dialog.background}",
+        "color": "{dialog.foreground}",
+        "border-radius": "{dialog.radius}",
+        "box-shadow": "{dialog.elevation}",
+        "padding": "{dialog.padding}",
+        "gap": "{dialog.gap}"
+      },
+      "variants": {
+        "size=sm": {
+          "max-width": "400px"
+        },
+        "size=md": {
+          "max-width": "480px"
+        },
+        "size=lg": {
+          "max-width": "640px"
+        }
+      },
+      "states": {
+        "entering": {
+          "animation": "zoom-in 180ms"
+        },
+        "exiting": {
+          "animation": "zoom-out 120ms"
+        }
+      },
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "parts": {
+        "overlay": {
+          "element": "div",
+          "description": "Full-screen scrim behind the dialog.",
+          "tokens": {
+            "background-color": "{dialog.scrim}",
+            "padding": "{spacing.16}"
+          },
+          "layout": {
+            "display": "grid",
+            "align": "center",
+            "justify": "center"
+          }
+        },
+        "header": {
+          "element": "div",
+          "tokens": {
+            "gap": "{spacing.inline.relaxed}"
+          },
+          "layout": {
+            "display": "flex",
+            "direction": "row",
+            "justify": "space-between"
+          }
+        },
+        "title": {
+          "element": "h2",
+          "content": {
+            "prop": "title"
+          },
+          "tokens": {
+            "font": "{dialog.title.type}",
+            "letter-spacing": "{dialog.title.type.letter-spacing}"
+          }
+        },
+        "closeButton": {
+          "component": "ds.button",
+          "props": {
+            "variant": "ghost",
+            "size": "sm",
+            "iconOnly": true,
+            "aria-label": "Close"
+          },
+          "tokens": {
+            "color": "{color.foreground.secondary}"
+          },
+          "visibleWhen": {
+            "prop": "showCloseButton"
+          }
+        },
+        "body": {
+          "element": "div",
+          "content": {
+            "prop": "children"
+          },
+          "tokens": {
+            "color": "{color.foreground.secondary}",
+            "gap": "{spacing.stack.default}"
+          }
+        },
+        "footer": {
+          "element": "div",
+          "content": {
+            "prop": "footer"
+          },
+          "tokens": {
+            "gap": "{spacing.inline.default}"
+          },
+          "layout": {
+            "display": "flex",
+            "justify": "end"
+          },
+          "visibleWhen": {
+            "prop": "footer"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "minHitArea": 44,
+    "keyboard": [
+      [
+        "Esc",
+        "Close"
+      ],
+      [
+        "Tab / Shift+Tab",
+        "Cycle focus inside"
+      ]
+    ],
+    "requires": {
+      "title": "accessible name"
+    }
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No Dialog component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/Dialog",
+      "export": "Dialog",
+      "primitive": "react-aria-components/ModalOverlay + Modal + Dialog"
+    },
+    "storybook": {
+      "id": "overlays-dialog"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+.yo-accordion { display: flex; flex-direction: column; border-top: 1px solid var(--color-border-subtle); }
+.yo-accordion__item { border-bottom: 1px solid var(--color-border-subtle); }
+.yo-accordion__heading { margin: 0; }
+.yo-accordion__trigger {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--spacing-inline-relaxed);
+  padding: var(--spacing-inset-lg) 0; border: 0; background: none; cursor: pointer; text-align: start;
+  font: var(--type-heading-h4); color: var(--color-foreground-primary); outline: none;
+}
+.yo-accordion__trigger[data-focus-visible] { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; border-radius: var(--radius-control); }
+.yo-accordion__icon { flex: none; --icon-size: 20px; color: var(--color-foreground-secondary); transition: transform 200ms ease; }
+.yo-accordion__item[data-expanded] .yo-accordion__icon { transform: rotate(180deg); }
+.yo-accordion__panel { color: var(--color-foreground-secondary); }
+.yo-accordion__panel[aria-hidden="false"] { padding-bottom: var(--spacing-inset-lg); }

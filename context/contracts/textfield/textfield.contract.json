@@ -1,0 +1,356 @@
+{
+  "$schema": "../contract.schema.json",
+  "id": "ds.textfield",
+  "name": "TextField",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Single- or multi-line text input with a label, help text and validation.",
+  "tokenContract": "./textfield.tokens.contract.json",
+  "semantics": {
+    "element": "input",
+    "role": "textbox"
+  },
+  "props": [
+    {
+      "name": "label",
+      "description": "Visible label, linked to the control with aria-labelledby.",
+      "type": "text",
+      "default": "Label",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "label"
+        }
+      }
+    },
+    {
+      "name": "description",
+      "description": "Helper text under the control, linked with aria-describedby.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Description"
+        },
+        "code": {
+          "prop": "description"
+        }
+      }
+    },
+    {
+      "name": "errorMessage",
+      "description": "Shown under the control when invalid.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Error message"
+        },
+        "code": {
+          "prop": "errorMessage"
+        }
+      }
+    },
+    {
+      "name": "placeholder",
+      "description": "Hint shown while empty. Don't use it instead of a label.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Placeholder"
+        },
+        "code": {
+          "prop": "placeholder"
+        }
+      }
+    },
+    {
+      "name": "value",
+      "description": "Current text (controlled). Use defaultValue for uncontrolled.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Value"
+        },
+        "code": {
+          "prop": "value"
+        }
+      }
+    },
+    {
+      "name": "multiline",
+      "description": "Renders a textarea that grows vertically.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Multiline"
+        },
+        "code": {
+          "prop": "multiline",
+          "dataAttribute": "data-multiline"
+        }
+      }
+    },
+    {
+      "name": "rows",
+      "description": "Visible rows when multiline.",
+      "type": "number",
+      "default": 3,
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "rows"
+        }
+      }
+    },
+    {
+      "name": "startAdornment",
+      "description": "Icon shown before the text, e.g. a search icon.",
+      "type": "node",
+      "bindings": {
+        "figma": {
+          "kind": "INSTANCE_SWAP",
+          "property": "Start icon"
+        },
+        "code": {
+          "prop": "startAdornment"
+        }
+      }
+    },
+    {
+      "name": "required",
+      "description": "Marks the field as required and adds an asterisk to the label.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Required"
+        },
+        "code": {
+          "prop": "isRequired",
+          "dataAttribute": "data-required"
+        }
+      }
+    },
+    {
+      "name": "invalid",
+      "description": "Shows the error styling and message. Also set automatically by native validation.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Invalid"
+        },
+        "code": {
+          "prop": "isInvalid",
+          "dataAttribute": "data-invalid"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents interaction and communicates unavailability.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Disabled"
+        },
+        "code": {
+          "prop": "isDisabled",
+          "dataAttribute": "data-disabled"
+        }
+      }
+    },
+    {
+      "name": "readOnly",
+      "description": "Value can be selected and copied but not edited.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Read only"
+        },
+        "code": {
+          "prop": "isReadOnly",
+          "dataAttribute": "data-readonly"
+        }
+      }
+    },
+    {
+      "name": "onChange",
+      "description": "Called with the new value on every edit.",
+      "type": "event",
+      "bindings": {
+        "figma": null,
+        "code": {
+          "prop": "onChange"
+        }
+      }
+    }
+  ],
+  "states": [
+    "hover",
+    "focus",
+    "invalid",
+    "disabled",
+    "read-only"
+  ],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "gap": "{input.gap}"
+      },
+      "states": {
+        "disabled": {}
+      },
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      },
+      "parts": {
+        "label": {
+          "element": "label",
+          "content": {
+            "prop": "label"
+          },
+          "tokens": {
+            "font": "{input.label.type}",
+            "color": "{input.label}",
+            "letter-spacing": "{input.label.type.letter-spacing}"
+          }
+        },
+        "requiredMark": {
+          "element": "span",
+          "description": "Asterisk after the label.",
+          "tokens": {
+            "color": "{color.status.danger.foreground}"
+          },
+          "visibleWhen": {
+            "prop": "required"
+          },
+          "a11y": {
+            "ariaHidden": true
+          }
+        },
+        "description": {
+          "element": "span",
+          "content": {
+            "prop": "description"
+          },
+          "tokens": {
+            "font": "{type.caption}",
+            "color": "{color.foreground.muted}"
+          },
+          "visibleWhen": {
+            "prop": "description"
+          }
+        },
+        "errorMessage": {
+          "element": "span",
+          "content": {
+            "prop": "errorMessage"
+          },
+          "tokens": {
+            "font": "{type.caption}",
+            "color": "{color.status.danger.foreground}"
+          },
+          "visibleWhen": {
+            "prop": "invalid"
+          }
+        },
+        "inputWrap": {
+          "element": "div",
+          "description": "Bordered box around the input and adornment.",
+          "tokens": {
+            "background-color": "{input.background}",
+            "color": "{input.foreground}",
+            "border-color": "{input.border.default}",
+            "border-width": "1px",
+            "border-radius": "{input.radius}",
+            "padding-inline": "{input.padding-x}",
+            "gap": "{input.gap}"
+          },
+          "states": {
+            "hover": {
+              "border-color": "{color.foreground.secondary}"
+            },
+            "focus": {
+              "border-color": "{input.border.focus}",
+              "box-shadow": "0 0 0 1px {input.border.focus}"
+            },
+            "invalid": {
+              "border-color": "{input.border.error}"
+            },
+            "disabled": {
+              "background-color": "{input.disabled.background}",
+              "color": "{input.disabled.foreground}",
+              "border-color": "transparent"
+            }
+          }
+        },
+        "startAdornment": {
+          "element": "span",
+          "content": {
+            "prop": "startAdornment"
+          },
+          "tokens": {
+            "color": "{input.placeholder}",
+            "icon-size": "{input.icon-size}"
+          },
+          "visibleWhen": {
+            "prop": "startAdornment"
+          }
+        },
+        "input": {
+          "element": "input | textarea",
+          "tokens": {
+            "padding-block": "{input.padding-y}",
+            "font": "{input.type}",
+            "letter-spacing": "{input.type.letter-spacing}",
+            "placeholder-color": "{input.placeholder}"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "minHitArea": 44,
+    "keyboard": [
+      [
+        "Tab",
+        "Move focus in / out"
+      ]
+    ]
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "componentSetKey": null,
+      "nodeId": null,
+      "note": "No TextField component in the Figma file yet. Bindings above are the proposed property names."
+    },
+    "code": {
+      "importPath": "src/components/TextField",
+      "export": "TextField",
+      "primitive": "react-aria-components/TextField"
+    },
+    "storybook": {
+      "id": "forms-textfield"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.yo-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.yo-marquee__track { display: flex; width: max-content; animation: yo-marquee var(--marquee-duration) linear infinite; }
+.yo-marquee[data-reverse] .yo-marquee__track { animation-direction: reverse; }
+.yo-marquee:hover .yo-marquee__track { animation-play-state: paused; }
+.yo-marquee__group { display: flex; align-items: center; gap: var(--spacing-48); padding-right: var(--spacing-48); flex: none; }
+@keyframes yo-marquee { to { transform: translateX(-50%); } }

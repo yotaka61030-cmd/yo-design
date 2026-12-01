@@ -1,0 +1,11 @@
+/*
+ * Yo Design — design tokens entry point
+ * Import this one file:  @import "./tokens/index.css";
+ *
+ * Order matters: primitives → semantic → component.
+ * The font (Poppins) isn't loaded here; add it via Google Fonts or self-host.
+ */
+
+@import "./primitives.css";
+@import "./semantic.css";
+@import "./components.css";

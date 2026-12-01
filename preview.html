@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yo Design Tokens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens/index.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--color-background-canvas); }
+    body {
+      margin: 0;
+      font: var(--type-body-default);
+      color: var(--color-foreground-primary);
+      background: var(--color-background-canvas);
+    }
+    ::selection { background: var(--color-selection-background); color: var(--color-selection-foreground); }
+
+    /* ---------- page layout ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-inline-relaxed);
+      padding: var(--spacing-inset-sm) var(--spacing-inset-lg);
+      background: var(--color-background-surface);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+    .brand { display: flex; align-items: center; gap: var(--spacing-inline-default); font: var(--type-heading-h4); }
+    .brand-mark { width: 28px; height: 28px; border-radius: var(--radius-8); background: var(--color-brand-500); }
+    main { max-width: 1120px; margin: 0 auto; padding: var(--spacing-section-sm) var(--spacing-inset-md) var(--spacing-section-lg); }
+    section { margin-bottom: var(--spacing-section-md); }
+    h1 { font: var(--type-display); letter-spacing: var(--type-display-letter-spacing); margin: 0 0 var(--spacing-stack-tight); }
+    h2 { font: var(--type-heading-h3); margin: 0 0 var(--spacing-stack-tight); }
+    h3 { font: var(--type-label-default); color: var(--color-foreground-secondary); margin: var(--spacing-stack-relaxed) 0 var(--spacing-stack-tight); }
+    .lead { font: var(--type-body-large); color: var(--color-foreground-secondary); margin: 0 0 var(--spacing-section-sm); max-width: 640px; }
+    .desc { color: var(--color-foreground-secondary); margin: 0 0 var(--spacing-stack-default); }
+    code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .muted { color: var(--color-foreground-muted); }
+
+    /* theme switch */
+    .seg { display: inline-flex; padding: var(--spacing-2); gap: var(--spacing-2); border-radius: var(--radius-pill); background: var(--color-background-subtle); }
+    .seg button {
+      border: 0; cursor: pointer; font: var(--type-label-small);
+      padding: var(--spacing-6) var(--spacing-12); border-radius: var(--radius-pill);
+      background: transparent; color: var(--color-foreground-secondary);
+    }
+    .seg button[aria-pressed="true"] { background: var(--color-background-surface); color: var(--color-foreground-primary); box-shadow: var(--elevation-subtle); }
+    .seg button:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+
+    /* ---------- color ---------- */
+    .scale { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--spacing-8); }
+    .chip { border-radius: var(--radius-8); overflow: hidden; border: 1px solid var(--color-border-subtle); background: var(--color-background-surface); }
+    .chip .sw { height: 48px; }
+    .chip .meta { padding: var(--spacing-6) var(--spacing-8); }
+    .chip .meta b { display: block; font: var(--type-label-small); }
+    .chip .meta span { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--color-foreground-muted); }
+
+    .sem { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--spacing-8); }
+    .sem-item { display: flex; align-items: center; gap: var(--spacing-inline-relaxed); padding: var(--spacing-8); border-radius: var(--radius-8); background: var(--color-background-surface); border: 1px solid var(--color-border-subtle); min-width: 0; }
+    .sem-item .sw { flex: none; width: 36px; height: 36px; border-radius: var(--radius-6); border: 1px solid var(--color-border-subtle); }
+    .sem-item code { overflow-wrap: anywhere; color: var(--color-foreground-secondary); }
+
+    /* ---------- type ---------- */
+    .type-row { display: grid; grid-template-columns: 180px 1fr; gap: var(--spacing-inline-relaxed); align-items: baseline; padding: var(--spacing-stack-default) 0; border-bottom: 1px solid var(--color-border-subtle); }
+    .type-row .spec { font: var(--type-caption); color: var(--color-foreground-muted); }
+    .type-row .spec b { display: block; font: var(--type-label-small); color: var(--color-foreground-primary); }
+    .type-row .sample { min-width: 0; overflow-wrap: anywhere; }
+
+    /* ---------- spacing / radius / elevation ---------- */
+    .space-row { display: grid; grid-template-columns: 110px 56px 1fr; align-items: center; gap: var(--spacing-inline-relaxed); padding: var(--spacing-4) 0; }
+    .space-bar { height: 12px; border-radius: var(--radius-2); background: var(--color-brand-400); }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--spacing-16); }
+    .tile { height: 96px; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--spacing-inset-sm); background: var(--color-background-surface); border: 1px solid var(--color-border-subtle); }
+    .tile b { font: var(--type-label-small); }
+    .tile span { font: var(--type-caption); color: var(--color-foreground-muted); }
+    .elev-wrap { padding: var(--spacing-inset-md); border-radius: var(--radius-card); background: var(--color-background-subtle); }
+    .elev .tile { border: 0; border-radius: var(--radius-card); }
+
+    /* ---------- components (built from component tokens only) ---------- */
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-inline-relaxed); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-stack-relaxed); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: var(--button-gap);
+      padding: var(--button-md-padding-y) var(--button-md-padding-x);
+      border: 0; border-radius: var(--button-radius); cursor: pointer;
+      font: var(--button-type); letter-spacing: var(--button-type-letter-spacing);
+    }
+    .btn:focus-visible { outline: 2px solid var(--button-focus-ring); outline-offset: 2px; }
+    .btn svg { width: var(--button-icon-size); height: var(--button-icon-size); }
+    .btn-sm { padding: var(--button-sm-padding-y) var(--button-sm-padding-x); }
+    .btn-lg { padding: var(--button-lg-padding-y) var(--button-lg-padding-x); }
+    .btn-primary { background: var(--button-primary-background-default); color: var(--button-primary-foreground); }
+    .btn-primary:hover { background: var(--button-primary-background-hover); }
+    .btn-primary:active { background: var(--button-primary-background-pressed); }
+    .btn-secondary { background: var(--button-secondary-background-default); color: var(--button-secondary-foreground); }
+    .btn-secondary:hover { background: var(--button-secondary-background-hover); }
+    .btn-secondary:active { background: var(--button-secondary-background-pressed); }
+    .btn:disabled { background: var(--button-disabled-background); color: var(--button-disabled-foreground); cursor: not-allowed; }
+
+    .field { display: flex; flex-direction: column; gap: var(--input-gap); }
+    .field label { font: var(--input-label-type); color: var(--input-label); }
+    .input {
+      width: 100%;
+      padding: var(--input-padding-y) var(--input-padding-x);
+      border: 1px solid var(--input-border-default); border-radius: var(--input-radius);
+      background: var(--input-background); color: var(--input-foreground);
+      font: var(--input-type);
+    }
+    .input::placeholder { color: var(--input-placeholder); }
+    .input:focus { outline: none; border-color: var(--input-border-focus); box-shadow: 0 0 0 1px var(--input-border-focus); }
+    .input[aria-invalid="true"] { border-color: var(--input-border-error); }
+    .input:disabled { background: var(--input-disabled-background); color: var(--input-disabled-foreground); }
+    .hint-error { font: var(--type-caption); color: var(--color-status-danger-foreground); }
+
+    .card {
+      display: flex; flex-direction: column; gap: var(--card-gap);
+      padding: var(--card-padding); border-radius: var(--card-radius);
+      background: var(--card-background); color: var(--card-foreground);
+      border: 1px solid var(--card-border); box-shadow: var(--card-elevation);
+    }
+    .card-title { font: var(--card-title-type); letter-spacing: var(--card-title-type-letter-spacing); margin: 0; }
+    .card p { margin: 0; color: var(--color-foreground-secondary); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: var(--badge-gap);
+      padding: var(--badge-padding-y) var(--badge-padding-x);
+      border-radius: var(--badge-radius); border: 1px solid;
+      font: var(--badge-type);
+    }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: currentColor; }
+    .badge-success { background: var(--badge-success-background); color: var(--badge-success-foreground); border-color: var(--badge-success-border); }
+    .badge-warning { background: var(--badge-warning-background); color: var(--badge-warning-foreground); border-color: var(--badge-warning-border); }
+    .badge-danger  { background: var(--badge-danger-background);  color: var(--badge-danger-foreground);  border-color: var(--badge-danger-border); }
+    .badge-info    { background: var(--badge-info-background);    color: var(--badge-info-foreground);    border-color: var(--badge-info-border); }
+
+    .tooltip {
+      display: inline-block; padding: var(--tooltip-padding-y) var(--tooltip-padding-x);
+      border-radius: var(--tooltip-radius); background: var(--tooltip-background); color: var(--tooltip-foreground);
+      font: var(--tooltip-type); box-shadow: var(--tooltip-elevation);
+    }
+
+    .dialog-stage { position: relative; display: grid; place-items: center; padding: var(--spacing-section-sm) var(--spacing-inset-md); border-radius: var(--radius-card); background: var(--dialog-scrim); overflow: hidden; }
+    .dialog {
+      width: min(420px, 100%);
+      display: flex; flex-direction: column; gap: var(--dialog-gap);
+      padding: var(--dialog-padding); border-radius: var(--dialog-radius);
+      background: var(--dialog-background); color: var(--dialog-foreground);
+      box-shadow: var(--dialog-elevation);
+    }
+    .dialog-title { font: var(--dialog-title-type); margin: 0; }
+    .dialog p { margin: 0; color: var(--color-foreground-secondary); }
+    .dialog .row { justify-content: flex-end; }
+
+    a { color: var(--color-action-link-default); }
+    a:hover { color: var(--color-action-link-hover); }
+
+    @media (max-width: 640px) {
+      .topbar { padding: var(--spacing-inset-xs) var(--spacing-16); }
+      main { padding-left: var(--spacing-16); padding-right: var(--spacing-16); }
+      h1 { font: var(--type-heading-h1); }
+      .type-row { grid-template-columns: 1fr; gap: var(--spacing-4); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Yo Design</div>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-set-theme="system" aria-pressed="true">System</button>
+      <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Design tokens</h1>
+    <p class="lead">Generated from the Figma variables in three layers: primitives, semantic (Light / Dark) and component. Everything on this page is styled with those tokens.</p>
+
+    <section id="primitives">
+      <h2>Color primitives</h2>
+      <p class="desc">Raw scales from <code>01 · Primitives</code>. Use semantic tokens in product code.</p>
+      <div id="scales"></div>
+    </section>
+
+    <section id="semantic">
+      <h2>Semantic color</h2>
+      <p class="desc">From <code>02 · Semantic</code>. Switch the theme above to see the Dark values.</p>
+      <div id="semantic-groups"></div>
+    </section>
+
+    <section id="type">
+      <h2>Typography</h2>
+      <p class="desc">Poppins. Use the composite tokens with <code>font: var(--type-…)</code>.</p>
+      <div id="type-list"></div>
+    </section>
+
+    <section id="spacing">
+      <h2>Spacing</h2>
+      <div id="space-list"></div>
+    </section>
+
+    <section id="radius">
+      <h2>Radius</h2>
+      <div class="tiles" id="radius-list"></div>
+    </section>
+
+    <section id="elevation">
+      <h2>Elevation</h2>
+      <p class="desc">Use with <code>box-shadow: var(--elevation-…)</code>.</p>
+      <div class="elev-wrap"><div class="tiles elev" id="elev-list"></div></div>
+    </section>
+
+    <section id="components">
+      <h2>Components</h2>
+      <p class="desc">Built only from <code>03 · Component</code> tokens.</p>
+
+      <h3>Button</h3>
+      <div class="row">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+          Primary
+        </button>
+        <button class="btn btn-primary btn-lg">Large</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+      </div>
+
+      <h3>Input</h3>
+      <div class="grid-2">
+        <div class="field"><label for="f1">Email</label><input id="f1" class="input" placeholder="you@example.com" /></div>
+        <div class="field"><label for="f2">Username</label><input id="f2" class="input" value="yo design" aria-invalid="true" aria-describedby="f2e" /><span id="f2e" class="hint-error">That username is taken.</span></div>
+        <div class="field"><label for="f3">Disabled</label><input id="f3" class="input" value="Not editable" disabled /></div>
+      </div>
+
+      <h3>Badge &amp; tooltip</h3>
+      <div class="row">
+        <span class="badge badge-success">Success</span>
+        <span class="badge badge-warning">Warning</span>
+        <span class="badge badge-danger">Danger</span>
+        <span class="badge badge-info">Info</span>
+        <span class="tooltip">Tooltip text</span>
+      </div>
+
+      <h3>Card &amp; dialog</h3>
+      <div class="grid-2">
+        <article class="card">
+          <h4 class="card-title">Project overview</h4>
+          <p>Cards use the card elevation, a subtle border and the h4 title style. <a href="#components">Link style</a>.</p>
+          <div class="row"><span class="badge badge-info">In review</span></div>
+        </article>
+        <div class="dialog-stage">
+          <div class="dialog" role="dialog" aria-labelledby="dlg-t">
+            <h4 class="dialog-title" id="dlg-t">Delete file?</h4>
+            <p>The dialog sits on the scrim token and uses the dialog elevation.</p>
+            <div class="row">
+              <button class="btn btn-secondary">Cancel</button>
+              <button class="btn btn-primary">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ----- theme switch -----
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll('[data-set-theme]');
+    function applyTheme(t) {
+      if (t === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === t)));
+      try { localStorage.setItem('yo-theme', t); } catch (e) {}
+    }
+    buttons.forEach(b => b.addEventListener('click', () => { applyTheme(b.dataset.setTheme); renderSemantic(); }));
+    let saved = 'system';
+    try { saved = localStorage.getItem('yo-theme') || 'system'; } catch (e) {}
+    applyTheme(saved);
+
+    const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+    const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+    // ----- primitive scales -----
+    const scales = {
+      brand: [50,100,200,300,400,500,600,700,800,900,950],
+      neutral: [0,50,100,200,300,400,500,600,700,800,900,950,1000],
+      success: [50,100,300,500,600,700,900,950],
+      warning: [50,100,300,500,600,700,900,950],
+      danger: [50,100,300,500,600,700,900,950],
+      info: [50,100,300,500,600,700,900,950],
+    };
+    const scalesEl = document.getElementById('scales');
+    for (const [name, steps] of Object.entries(scales)) {
+      scalesEl.append(el('h3', null, name));
+      const grid = el('div', 'scale');
+      for (const s of steps) {
+        const v = `--color-${name}-${s}`;
+        const c = el('div', 'chip', `<div class="sw" style="background:var(${v})"></div><div class="meta"><b>${s}</b><span>${css(v)}</span></div>`);
+        c.title = v; grid.append(c);
+      }
+      scalesEl.append(grid);
+    }
+
+    // ----- semantic colors -----
+    const semantic = {
+      Background: ['canvas','surface','raised','subtle','inverse'].map(k => `--color-background-${k}`),
+      Foreground: ['primary','secondary','muted','disabled','inverse','brand'].map(k => `--color-foreground-${k}`),
+      Border: ['subtle','default','strong','focus'].map(k => `--color-border-${k}`),
+      Action: ['primary-default','primary-hover','primary-pressed','primary-foreground','secondary-default','secondary-hover','secondary-pressed','secondary-foreground','disabled-background','disabled-foreground','link-default','link-hover'].map(k => `--color-action-${k}`),
+      Status: ['success','warning','danger','info'].flatMap(s => ['surface','foreground','border','solid','on-solid'].map(k => `--color-status-${s}-${k}`)),
+      Other: ['--color-selection-background','--color-selection-foreground','--color-focus-ring','--color-overlay-scrim'],
+    };
+    const semEl = document.getElementById('semantic-groups');
+    function renderSemantic() {
+      semEl.innerHTML = '';
+      for (const [group, vars] of Object.entries(semantic)) {
+        semEl.append(el('h3', null, group));
+        const grid = el('div', 'sem');
+        for (const v of vars) {
+          grid.append(el('div', 'sem-item', `<div class="sw" style="background:var(${v})"></div><code>${v.replace('--color-','')}</code>`));
+        }
+        semEl.append(grid);
+      }
+    }
+    renderSemantic();
+
+    // ----- type -----
+    const types = [
+      ['display','Display'], ['heading-h1','Heading 1'], ['heading-h2','Heading 2'], ['heading-h3','Heading 3'], ['heading-h4','Heading 4'],
+      ['body-large','Body large'], ['body-default','Body default'], ['body-small','Body small'],
+      ['label-default','Label'], ['label-small','Label small'], ['caption','Caption'], ['button','Button'],
+    ];
+    const typeEl = document.getElementById('type-list');
+    for (const [k, label] of types) {
+      const row = el('div', 'type-row');
+      const spec = el('div', 'spec', `<b>${label}</b>${css(`--type-${k}-size`)} / ${css(`--type-${k}-line-height`)} · ${css(`--type-${k}-weight`)}`);
+      const sample = el('div', 'sample', 'The quick brown fox jumps over the lazy dog');
+      sample.style.font = `var(--type-${k})`;
+      sample.style.letterSpacing = `var(--type-${k}-letter-spacing)`;
+      row.append(spec, sample); typeEl.append(row);
+    }
+
+    // ----- spacing -----
+    const spaceEl = document.getElementById('space-list');
+    for (const s of [0,1,2,4,6,8,10,12,16,20,24,32,40,48,64,80,96]) {
+      const v = `--spacing-${s}`;
+      spaceEl.append(el('div', 'space-row', `<code>${v.slice(2)}</code><span class="muted mono">${css(v)}</span><div class="space-bar" style="width:var(${v})"></div>`));
+    }
+
+    // ----- radius -----
+    const radEl = document.getElementById('radius-list');
+    for (const r of ['control','card','popover','dialog','pill']) {
+      const v = `--radius-${r}`;
+      const t = el('div', 'tile', `<b>${r}</b><span>${css(v)}</span>`);
+      t.style.borderRadius = `var(${v})`; radEl.append(t);
+    }
+
+    // ----- elevation -----
+    const elevEl = document.getElementById('elev-list');
+    for (const e of ['none','subtle','card','dropdown','dialog','toast']) {
+      const t = el('div', 'tile', `<b>${e}</b><span class="mono">--elevation-${e}</span>`);
+      t.style.boxShadow = `var(--elevation-${e})`; elevEl.append(t);
+    }
+  </script>
+</body>
+</html>

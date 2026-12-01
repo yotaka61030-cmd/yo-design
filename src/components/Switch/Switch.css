@@ -1,0 +1,28 @@
+.yo-switch__track {
+  flex: none;
+  position: relative;
+  width: var(--switch-track-width);
+  height: var(--switch-track-height);
+  border-radius: var(--radius-full);
+  background: var(--switch-track-background);
+  transition: background-color 160ms ease;
+}
+.yo-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(var(--switch-track-height) - 4px);
+  height: calc(var(--switch-track-height) - 4px);
+  border-radius: var(--radius-full);
+  background: var(--switch-thumb);
+  box-shadow: var(--elevation-subtle);
+  transition: transform 160ms ease;
+}
+.yo-switch[data-selected] .yo-switch__track { background: var(--control-checked-background); }
+.yo-switch[data-selected] .yo-switch__thumb { transform: translateX(calc(var(--switch-track-width) - var(--switch-track-height))); }
+.yo-switch[data-hovered]:not([data-selected]) .yo-switch__track { background: var(--color-border-strong); }
+.yo-switch[data-hovered][data-selected] .yo-switch__track { background: var(--control-checked-background-hover); }
+.yo-switch[data-focus-visible] .yo-switch__track { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.yo-switch[data-disabled] { color: var(--control-disabled-foreground); cursor: not-allowed; }
+.yo-switch[data-disabled] .yo-switch__track { background: var(--control-disabled-background); }
+.yo-switch[data-disabled] .yo-switch__thumb { box-shadow: none; opacity: 0.7; }

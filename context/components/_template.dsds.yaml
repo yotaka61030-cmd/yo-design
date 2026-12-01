@@ -1,0 +1,125 @@
+# Component template in DSDS 0.23 format
+# Copy this file to <component-id>.dsds.yaml and replace every value in < >
+# Anything you don't know yet: write NEEDS CLARIFICATION. Don't guess
+# Props, states, anatomy and tokens go in the contract (context/contracts/<id>/), not here. This file holds usage rules
+# When done, add a refs line in context/design-system.dsds.yaml, a row in context/index.md, and run npm run check:docs
+#
+# How to write it
+# - description is the one place that says what this is and why it exists
+# - level is must, should, may, should-not or must-not (as defined in RFC 2119), in that order
+# - A statement must be checkable as pass or fail. Never write looks good, easy to use or appropriate
+# - checkedBy: automated needs checks pointing at the test or lint rule that really checks it
+# - Accessibility rules name the WCAG criterion in evidence, or link to a shared rule with same-as
+# - Never change an id once it's in use. Rename with name
+
+kind: component
+id: my-component
+name: <name in code>
+description: >-
+  <what it is>. It exists so <what the user gets>.
+
+metadata:
+  owner: <owning team>
+  updated: {date: 2026-01-01}
+  tags: [<category>]
+  since: 1.0.0
+  status: {status: beta}
+  aliases: [<Figma name, if it differs from the code name>]
+
+sections:
+  # Should I use it at all? Always comes first
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: <when to use it>
+      - level: must-not
+        statement: <when not to use it>
+        alternatives:
+          - to: <id of the component to use instead>
+        checkedBy: manual
+
+  # If so, how do I use it?
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: <a checkable rule>
+        checks:
+          - href: ./tests/<test file>
+            role: test
+        checkedBy: automated
+
+  - kind: guidelines
+    for: all
+    title: Accessibility
+    tags: [accessibility]
+    items:
+      - refs:
+          - to: shared-a11y#focus-visible
+            rel: same-as
+
+  # Rules for AI, written as IF / THEN
+  - kind: guidelines
+    for: agent
+    items:
+      - level: must
+        statement: IF <condition> THEN <do this> ELSE <do that>
+        checkedBy: assisted
+
+  - kind: definitions
+    for: all
+    context: anatomy
+    items:
+      - term: <part>
+        definition: <what it does, and which token it uses>
+
+uses:
+  - to: <token or component it uses>
+
+alternatives:
+  - to: <component that can be used instead>
+
+refs:
+  - href: ../../src/components/<Name>/<Name>.tsx
+    rel: source
+    role: <Name> source, built on <React Aria primitive>
+  - href: ../../src/components/<Name>/<Name>.stories.tsx
+    rel: demo
+    role: Storybook stories
+  - href: <Figma link with node-id, in file oO80UEUMslWzD833Ak3YkW>
+    rel: design
+    role: Figma component
+
+specs:
+  - href: ../contracts/<id>/<id>.contract.json
+    role: "Component contract: props, states, anatomy, a11y, Figma and code bindings"
+  - href: ../contracts/<id>/<id>.tokens.contract.json
+    role: "Token contract: every token the CSS reads (generated)"
+
+traits:
+  # variant = chosen by the caller, state = happens at runtime
+  - traitType: variant
+    kind: enum
+    id: variant
+    description: <what it changes>
+    values:
+      - id: <value>
+        description: <when to use it>
+  - traitType: state
+    kind: boolean
+    id: disabled
+    description: <how it looks and behaves>
+
+# Rules for using traits together
+combos:
+  - subject: <trait>
+    level: must-not
+    items: [<trait it must not be combined with>]
+    note: <why>
+
+$extensions:
+  com.figma:
+    displayName: "<Figma name>"
+    nodeId: "<node-id>"

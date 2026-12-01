@@ -1,0 +1,26 @@
+.yo-badge {
+  --_bg: var(--badge-info-background);
+  --_fg: var(--badge-info-foreground);
+  --_border: var(--badge-info-border);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--badge-gap);
+  padding: calc(var(--badge-padding-y) - 1px) calc(var(--badge-padding-x) - 1px);
+  border: 1px solid var(--_border);
+  border-radius: var(--badge-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: var(--badge-type);
+  letter-spacing: var(--badge-type-letter-spacing);
+  /* Never squeezed into two lines by siblings; truncates (with a title) only when wider than its container. */
+  flex: none;
+  max-width: 100%;
+  white-space: nowrap;
+  --icon-size: var(--badge-icon-size);
+}
+.yo-badge[data-variant="success"] { --_bg: var(--badge-success-background); --_fg: var(--badge-success-foreground); --_border: var(--badge-success-border); }
+.yo-badge[data-variant="warning"] { --_bg: var(--badge-warning-background); --_fg: var(--badge-warning-foreground); --_border: var(--badge-warning-border); }
+.yo-badge[data-variant="danger"] { --_bg: var(--badge-danger-background); --_fg: var(--badge-danger-foreground); --_border: var(--badge-danger-border); }
+.yo-badge__dot { width: 6px; height: 6px; border-radius: var(--radius-full); background: currentColor; }
+.yo-badge__dot, .yo-badge > svg { flex: none; }
+.yo-badge__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

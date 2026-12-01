@@ -1,0 +1,13 @@
+.yo-tilt { perspective: 900px; --tilt-x: 0deg; --tilt-y: 0deg; --glare-x: 50%; --glare-y: 0%; }
+.yo-tilt__inner {
+  position: relative; height: 100%; border-radius: var(--radius-card);
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transform-style: preserve-3d;
+  transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.yo-tilt__inner > :first-child { height: 100%; }
+.yo-tilt__glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 250ms;
+  background: radial-gradient(circle at var(--glare-x) var(--glare-y), color-mix(in srgb, var(--color-foreground-inverse) 35%, transparent), transparent 55%);
+  mix-blend-mode: soft-light;
+}
+.yo-tilt:hover .yo-tilt__glare { opacity: 1; }

@@ -1,0 +1,333 @@
+{
+  "$schema": "../token-contract.schema.json",
+  "id": "ds.menu.tokens",
+  "component": "ds.menu",
+  "name": "Menu tokens",
+  "version": "1.0.0",
+  "status": "draft",
+  "description": "Tokens the Menu reads, generated from its CSS. Component tokens alias semantic tokens, which resolve per theme (Light / Dark).",
+  "source": {
+    "figma": {
+      "fileKey": "oO80UEUMslWzD833Ak3YkW",
+      "collection": "03 · Component",
+      "collectionKey": "d48b843e3657f67a2cd8036beab48d5e31594119",
+      "mode": "Base"
+    },
+    "css": {
+      "figma": "tokens/components.css",
+      "extended": "src/styles/component-tokens.extended.css",
+      "component": [
+        "src/components/Popover/Popover.css"
+      ]
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "naming": {
+    "pattern": "popover.{variant|size|part}.{property}.{state}",
+    "cssVar": "--{path joined by -}"
+  },
+  "tokens": [
+    {
+      "name": "list-item.background.hover",
+      "type": "color",
+      "value": "{color.background.subtle}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-background-subtle"
+      },
+      "css": "--list-item-background-hover",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item[data-focused], .yo-list-item[data-hovered] { background }"
+      ]
+    },
+    {
+      "name": "list-item.danger.foreground",
+      "type": "color",
+      "value": "{color.status.danger.foreground}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-status-danger-foreground"
+      },
+      "css": "--list-item-danger-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item[data-danger] { color }"
+      ]
+    },
+    {
+      "name": "list-item.padding-x",
+      "type": "dimension",
+      "value": "{spacing.inset.sm}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inset-sm"
+      },
+      "css": "--list-item-padding-x",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item { padding }",
+        ".yo-list-empty { padding }",
+        ".yo-list-section-header { padding }"
+      ]
+    },
+    {
+      "name": "list-item.padding-y",
+      "type": "dimension",
+      "value": "{spacing.inline.default}",
+      "references": {
+        "layer": "semantic",
+        "css": "--spacing-inline-default"
+      },
+      "css": "--list-item-padding-y",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item { padding }",
+        ".yo-list-empty { padding }"
+      ]
+    },
+    {
+      "name": "list-item.radius",
+      "type": "borderRadius",
+      "value": "{radius.6}",
+      "references": {
+        "layer": "primitive",
+        "css": "--radius-6"
+      },
+      "css": "--list-item-radius",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item { border-radius }"
+      ],
+      "issues": [
+        "References primitive radius.6 directly; component tokens should reference a semantic token."
+      ]
+    },
+    {
+      "name": "list-item.selected.foreground",
+      "type": "color",
+      "value": "{color.foreground.brand}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-brand"
+      },
+      "css": "--list-item-selected-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-item[data-selected] { color }"
+      ]
+    },
+    {
+      "name": "popover.background",
+      "type": "color",
+      "value": "{color.background.raised}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-background-raised"
+      },
+      "css": "--popover-background",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { background }"
+      ]
+    },
+    {
+      "name": "popover.border",
+      "type": "color",
+      "value": "{color.border.subtle}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-subtle"
+      },
+      "css": "--popover-border",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { border }"
+      ]
+    },
+    {
+      "name": "popover.elevation",
+      "type": "shadow",
+      "value": "{elevation.dropdown}",
+      "references": {
+        "layer": "semantic",
+        "css": "--elevation-dropdown"
+      },
+      "css": "--popover-elevation",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { box-shadow }"
+      ]
+    },
+    {
+      "name": "popover.foreground",
+      "type": "color",
+      "value": "{color.foreground.primary}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-foreground-primary"
+      },
+      "css": "--popover-foreground",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { color }",
+        ".yo-list-item { color }"
+      ]
+    },
+    {
+      "name": "popover.padding",
+      "type": "dimension",
+      "value": "{spacing.4}",
+      "references": {
+        "layer": "primitive",
+        "css": "--spacing-4"
+      },
+      "css": "--popover-padding",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { padding }"
+      ],
+      "issues": [
+        "References primitive spacing.4 directly; component tokens should reference a semantic token."
+      ]
+    },
+    {
+      "name": "popover.radius",
+      "type": "borderRadius",
+      "value": "{radius.popover}",
+      "references": {
+        "layer": "semantic",
+        "css": "--radius-popover"
+      },
+      "css": "--popover-radius",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-popover { border-radius }"
+      ]
+    },
+    {
+      "name": "separator.color",
+      "type": "color",
+      "value": "{color.border.subtle}",
+      "references": {
+        "layer": "semantic",
+        "css": "--color-border-subtle"
+      },
+      "css": "--separator-color",
+      "origin": "extended",
+      "figma": null,
+      "usedBy": [
+        ".yo-list-separator { background }"
+      ]
+    }
+  ],
+  "composites": [],
+  "directSemantic": [
+    {
+      "name": "color.focus.ring",
+      "css": "--color-focus-ring",
+      "usedBy": [
+        ".yo-list-item[data-focus-visible] { box-shadow }"
+      ]
+    },
+    {
+      "name": "color.foreground.disabled",
+      "css": "--color-foreground-disabled",
+      "usedBy": [
+        ".yo-list-item[data-disabled] { color }"
+      ]
+    },
+    {
+      "name": "color.foreground.muted",
+      "css": "--color-foreground-muted",
+      "usedBy": [
+        ".yo-list-empty { color }",
+        ".yo-list-item__kbd { color }",
+        ".yo-list-section-header { color }"
+      ]
+    },
+    {
+      "name": "icon.size.small",
+      "css": "--icon-size-small",
+      "usedBy": [
+        ".yo-list-item { --icon-size }"
+      ]
+    },
+    {
+      "name": "spacing.inline.default",
+      "css": "--spacing-inline-default",
+      "usedBy": [
+        ".yo-list-item { gap }"
+      ]
+    },
+    {
+      "name": "type.body.small",
+      "css": "--type-body-small",
+      "usedBy": [
+        ".yo-list-item { font }",
+        ".yo-list-empty { font }"
+      ]
+    },
+    {
+      "name": "type.caption",
+      "css": "--type-caption",
+      "usedBy": [
+        ".yo-list-item__kbd { font }"
+      ]
+    },
+    {
+      "name": "type.label.small",
+      "css": "--type-label-small",
+      "usedBy": [
+        ".yo-list-section-header { font }"
+      ]
+    }
+  ],
+  "directPrimitive": [
+    {
+      "name": "spacing.2",
+      "css": "--spacing-2",
+      "usedBy": [
+        ".yo-list-section-header { padding }"
+      ]
+    },
+    {
+      "name": "spacing.4",
+      "css": "--spacing-4",
+      "usedBy": [
+        ".yo-list-separator { margin }"
+      ]
+    },
+    {
+      "name": "spacing.6",
+      "css": "--spacing-6",
+      "usedBy": [
+        ".yo-list-section-header { padding }"
+      ]
+    },
+    {
+      "name": "type.weight.500",
+      "css": "--type-weight-500",
+      "usedBy": [
+        ".yo-list-item[data-selected] { font-weight }"
+      ]
+    }
+  ],
+  "unused": [],
+  "excluded": []
+}
